@@ -556,6 +556,7 @@ class MainActivity : Activity() {
             currentContent.addView(row)
         }
         button("＋ नया सीन") { addScene(p) }
+        button("🎞️ वीडियो एक्सपोर्ट (जल्द उपलब्ध)") { Toast.makeText(this, "MP4 रेंडरर का विकास जारी है; इस संस्करण में एक्सपोर्ट उपलब्ध नहीं है।", Toast.LENGTH_LONG).show() }
         button("वापस") { showProject(p) }
     }
 
