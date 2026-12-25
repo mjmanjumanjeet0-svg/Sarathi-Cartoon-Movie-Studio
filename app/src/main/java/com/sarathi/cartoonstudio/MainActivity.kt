@@ -107,7 +107,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.9.0")
+        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.11.0")
         currentContent.addView(label("अब आप अपने प्रोजेक्ट बना सकते हैं, कहानी लिख सकते हैं और उसमें सीन जोड़ सकते हैं।"))
         button("＋ नया प्रोजेक्ट बनाएँ") { createProject() }
         button("मेरे प्रोजेक्ट देखें") { showProjects() }
@@ -180,11 +180,28 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun chooseSceneCharacters(p: JSONObject, target: EditText) {
+        val chars = p.optJSONArray("characters") ?: JSONArray()
+        val names = (0 until chars.length()).mapNotNull { index -> chars.optJSONObject(index)?.optString("name")?.trim()?.takeIf { it.isNotEmpty() } }.distinct()
+        if (names.isEmpty()) {
+            Toast.makeText(this, "पहले कैरेक्टर स्टूडियो में कैरेक्टर बनाएँ।", Toast.LENGTH_LONG).show()
+            return
+        }
+        val selectedNames = target.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        val checked = BooleanArray(names.size) { names[it] in selectedNames }
+        AlertDialog.Builder(this).setTitle("इस सीन के कैरेक्टर चुनें")
+            .setMultiChoiceItems(names.toTypedArray(), checked) { _, which, isChecked -> checked[which] = isChecked }
+            .setNegativeButton("रद्द", null)
+            .setPositiveButton("चुनें") { _, _ -> target.setText(names.filterIndexed { index, _ -> checked[index] }.joinToString(", ")) }
+            .show()
+    }
+
     private fun addScene(p: JSONObject) {
         val title = field("सीन का नाम")
         val desc = field("सीन में क्या होगा?", "", 4)
         val characterNames = field("इस सीन के कैरेक्टर के नाम (कॉमा से अलग)")
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames) }
+        val choose = Button(this).apply { text = "सेव कैरेक्टर की सूची से चुनें"; isAllCaps = false; setOnClickListener { chooseSceneCharacters(p, characterNames) } }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose) }
         AlertDialog.Builder(this).setTitle("नया सीन").setView(box)
             .setNegativeButton("रद्द", null)
             .setPositiveButton("सेव करें") { _, _ ->
@@ -208,7 +225,8 @@ class MainActivity : Activity() {
         val desc = field("सीन में क्या होगा?", scene.optString("description"), 4)
         val existingNames = scene.optJSONArray("characterNames") ?: JSONArray()
         val characterNames = field("इस सीन के कैरेक्टर के नाम (कॉमा से अलग)", (0 until existingNames.length()).map { existingNames.optString(it) }.joinToString(", "))
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames) }
+        val choose = Button(this).apply { text = "सेव कैरेक्टर की सूची से चुनें"; isAllCaps = false; setOnClickListener { chooseSceneCharacters(p, characterNames) } }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose) }
         AlertDialog.Builder(this).setTitle("सीन संपादित करें").setView(box)
             .setNegativeButton("रद्द", null)
             .setNeutralButton("हटाएँ") { _, _ ->
