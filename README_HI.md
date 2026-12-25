@@ -9,7 +9,10 @@
 
 ## अभी अधूरा / परीक्षण बाकी
 - पुराने v0.37 के सभी Studio मॉड्यूल इस scaffold में शामिल नहीं हैं।
-- Android build और वास्तविक फोन परीक्षण अभी नहीं हुए हैं।
+- Android build और वास्तविक फोन परीक्षण अभी बाकी हैं।
 
 ## APK बनाना
 GitHub में Actions खोलें, `Build Sarathi Cartoon Movie Studio APK` चुनें और `Run workflow` दबाएँ। सफल run के बाद Artifacts से APK लें।
+
+## Build retry
+2026-12-26: Trigger a fresh APK build after the previous artifact became unavailable.
