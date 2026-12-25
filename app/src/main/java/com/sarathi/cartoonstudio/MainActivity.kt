@@ -127,12 +127,14 @@ class MainActivity : Activity() {
         }
         button("＋ इस प्रोजेक्ट में सीन जोड़ें") { addScene(p) }
         button("इस प्रोजेक्ट का स्टोरीबोर्ड") { showStoryboard() }
+        button("कैरेक्टर स्टूडियो") { showCharacters(p) }
         currentContent.addView(label("सीन सूची", 18f))
         val scenes = p.optJSONArray("scenes") ?: JSONArray()
         if (scenes.length() == 0) currentContent.addView(label("अभी कोई सीन नहीं जोड़ा गया।"))
         for (i in 0 until scenes.length()) {
             val s = scenes.optJSONObject(i) ?: continue
-            currentContent.addView(label((i + 1).toString() + ". " + s.optString("title") + "\n" + s.optString("description"), 14f))
+            button((i + 1).toString() + ". " + s.optString("title") + " — संपादित करें") { editScene(p, i) }
+            currentContent.addView(label(s.optString("description"), 14f))
         }
     }
 
@@ -151,6 +153,58 @@ class MainActivity : Activity() {
                     Toast.makeText(this, "सीन सेव हो गया", Toast.LENGTH_SHORT).show()
                 } else Toast.makeText(this, "सीन का नाम लिखें", Toast.LENGTH_SHORT).show()
             }.show()
+    }
+
+
+    private fun editScene(p: JSONObject, index: Int) {
+        val scenes = p.optJSONArray("scenes") ?: return
+        val scene = scenes.optJSONObject(index) ?: return
+        val title = field("सीन का नाम", scene.optString("title"))
+        val desc = field("सीन में क्या होगा?", scene.optString("description"), 4)
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc) }
+        AlertDialog.Builder(this).setTitle("सीन संपादित करें").setView(box)
+            .setNegativeButton("रद्द", null)
+            .setNeutralButton("हटाएँ") { _, _ ->
+                val updated = JSONArray()
+                for (i in 0 until scenes.length()) if (i != index) updated.put(scenes.getJSONObject(i))
+                p.put("scenes", updated); saveProjects(); showProject(p)
+            }
+            .setPositiveButton("सेव करें") { _, _ ->
+                val t = title.text.toString().trim()
+                if (t.isNotEmpty()) {
+                    scene.put("title", t).put("description", desc.text.toString())
+                    saveProjects(); showProject(p)
+                } else Toast.makeText(this, "सीन का नाम लिखें", Toast.LENGTH_SHORT).show()
+            }.show()
+    }
+
+    private fun showCharacters(p: JSONObject) {
+        base("कैरेक्टर स्टूडियो", p.optString("name"))
+        val chars = p.optJSONArray("characters") ?: JSONArray().also { p.put("characters", it); saveProjects() }
+        button("＋ नया कैरेक्टर") {
+            val name = field("कैरेक्टर का नाम")
+            val role = field("भूमिका (हीरो, दोस्त, विलेन आदि)")
+            val look = field("दिखावट और पहचान का विवरण", "", 3)
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
+                addView(name); addView(role); addView(look)
+            }
+            AlertDialog.Builder(this).setTitle("नया कैरेक्टर").setView(box)
+                .setNegativeButton("रद्द", null)
+                .setPositiveButton("सेव करें") { _, _ ->
+                    val n = name.text.toString().trim()
+                    if (n.isNotEmpty()) {
+                        chars.put(JSONObject().put("name", n).put("role", role.text.toString()).put("look", look.text.toString()))
+                        saveProjects(); showCharacters(p)
+                    } else Toast.makeText(this, "नाम लिखें", Toast.LENGTH_SHORT).show()
+                }.show()
+        }
+        if (chars.length() == 0) currentContent.addView(label("अभी कोई कैरेक्टर नहीं है।"))
+        for (i in 0 until chars.length()) {
+            val ch = chars.optJSONObject(i) ?: continue
+            currentContent.addView(label(ch.optString("name") + " • " + ch.optString("role") + "\n" + ch.optString("look"), 15f))
+        }
+        button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
 
     private fun showStoryboard() {
