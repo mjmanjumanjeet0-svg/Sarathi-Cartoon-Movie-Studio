@@ -177,6 +177,35 @@ class MainActivity : Activity() {
             currentContent.addView(label(s.optString("description"), 14f))
             val assigned = s.optJSONArray("characterNames") ?: JSONArray()
             if (assigned.length() > 0) currentContent.addView(label("कैरेक्टर: " + (0 until assigned.length()).joinToString(", ") { assigned.optString(it) }, 13f))
+            addSceneCharacterPreviews(p, s, currentContent)
+        }
+    }
+
+    private fun addSceneCharacterPreviews(p: JSONObject, scene: JSONObject, container: LinearLayout) {
+        val assigned = scene.optJSONArray("characterNames") ?: return
+        val chars = p.optJSONArray("characters") ?: return
+        for (i in 0 until assigned.length()) {
+            val wanted = assigned.optString(i).trim()
+            if (wanted.isEmpty()) continue
+            var match: JSONObject? = null
+            for (j in 0 until chars.length()) {
+                val candidate = chars.optJSONObject(j) ?: continue
+                if (candidate.optString("name").trim() == wanted) { match = candidate; break }
+            }
+            val uriText = match?.optString("referenceImageUri").orEmpty()
+            if (uriText.isNotBlank()) {
+                container.addView(label("रेफरेंस: $wanted", 13f))
+                try {
+                    container.addView(ImageView(this).apply {
+                        setImageURI(Uri.parse(uriText))
+                        adjustViewBounds = true
+                        maxHeight = 280
+                        scaleType = ImageView.ScaleType.FIT_CENTER
+                    }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(8, 2, 8, 8) })
+                } catch (_: Exception) {
+                    container.addView(label("कैरेक्टर तस्वीर नहीं खुल सकी: $wanted", 12f))
+                }
+            }
         }
     }
 
@@ -567,6 +596,7 @@ class MainActivity : Activity() {
                 text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
+            addSceneCharacterPreviews(p, s, currentContent)
         }
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
