@@ -74,7 +74,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.2.0")
+        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.6.0")
         currentContent.addView(label("अब आप अपने प्रोजेक्ट बना सकते हैं, कहानी लिख सकते हैं और उसमें सीन जोड़ सकते हैं।"))
         button("＋ नया प्रोजेक्ट बनाएँ") { createProject() }
         button("मेरे प्रोजेक्ट देखें") { showProjects() }
@@ -132,6 +132,8 @@ class MainActivity : Activity() {
         button("कैरेक्टर स्टूडियो") { showCharacters(p) }
         button("डायलॉग स्टूडियो") { showDialogues(p) }
         button("वॉइस स्टूडियो") { showVoiceStudio(p) }
+        button("कैमरा स्टूडियो") { showCameraStudio(p) }
+        button("टाइमलाइन स्टूडियो") { showTimeline(p) }
         currentContent.addView(label("सीन सूची", 18f))
         val scenes = p.optJSONArray("scenes") ?: JSONArray()
         if (scenes.length() == 0) currentContent.addView(label("अभी कोई सीन नहीं जोड़ा गया।"))
@@ -302,6 +304,65 @@ class MainActivity : Activity() {
         button("■ आवाज़ रोकें") { voiceEngine?.stop() }
         button("डायलॉग संपादित करें") { showDialogues(p) }
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
+    }
+
+
+    private fun showCameraStudio(p: JSONObject) {
+        base("कैमरा स्टूडियो", p.optString("name"))
+        val shots = p.optJSONArray("cameraShots") ?: JSONArray().also { p.put("cameraShots", it); saveProjects() }
+        currentContent.addView(label("कैमरा शॉट की योजना सेव करें। यह वास्तविक कैमरा रिकॉर्डिंग नहीं है।"))
+        button("＋ नया शॉट") {
+            val scene = field("सीन नंबर / नाम")
+            val framing = field("फ्रेम: क्लोज-अप / मीडियम / वाइड")
+            val angle = field("एंगल: आई-लेवल / हाई / लो")
+            val movement = field("मूवमेंट: स्टैटिक / पैन / टिल्ट / ट्रैक")
+            val note = field("नोट्स", "", 3)
+            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20,4,20,4); addView(scene); addView(framing); addView(angle); addView(movement); addView(note) }
+            AlertDialog.Builder(this).setTitle("कैमरा शॉट").setView(box).setNegativeButton("रद्द", null)
+                .setPositiveButton("सेव") { _, _ ->
+                    if (scene.text.isNotBlank()) {
+                        shots.put(JSONObject().put("scene",scene.text.toString()).put("framing",framing.text.toString()).put("angle",angle.text.toString()).put("movement",movement.text.toString()).put("note",note.text.toString()))
+                        saveProjects(); showCameraStudio(p)
+                    } else Toast.makeText(this,"सीन का नाम लिखें",Toast.LENGTH_SHORT).show()
+                }.show()
+        }
+        if (shots.length()==0) currentContent.addView(label("अभी कोई शॉट नहीं है।"))
+        for (i in 0 until shots.length()) {
+            val s=shots.optJSONObject(i) ?: continue
+            currentContent.addView(label("शॉट ${i+1}: ${s.optString("scene")}\nफ्रेम: ${s.optString("framing")} • एंगल: ${s.optString("angle")}\nमूवमेंट: ${s.optString("movement")}\n${s.optString("note")}"))
+            button("शॉट ${i+1} हटाएँ") {
+                val a=JSONArray(); for(j in 0 until shots.length()) if(j!=i) a.put(shots.getJSONObject(j))
+                p.put("cameraShots",a); saveProjects(); showCameraStudio(p)
+            }
+        }
+        button("वापस") { showProject(p) }
+    }
+
+    private fun showTimeline(p: JSONObject) {
+        base("टाइमलाइन स्टूडियो",p.optString("name"))
+        val scenes=p.optJSONArray("scenes") ?: JSONArray()
+        currentContent.addView(label("सीन का क्रम बदलने के लिए ऊपर/नीचे दबाएँ। बदलाव सेव होगा।"))
+        if(scenes.length()==0) currentContent.addView(label("पहले सीन जोड़ें।"))
+        for(i in 0 until scenes.length()) {
+            val s=scenes.optJSONObject(i) ?: continue
+            currentContent.addView(label("${i+1}. ${s.optString("title")}\n${s.optString("description")}"))
+            val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
+            if(i>0) row.addView(Button(this).apply { text="↑ ऊपर"; isAllCaps=false; setOnClickListener { moveScene(p,i,i-1) } },LinearLayout.LayoutParams(0,-2,1f))
+            if(i<scenes.length()-1) row.addView(Button(this).apply { text="↓ नीचे"; isAllCaps=false; setOnClickListener { moveScene(p,i,i+1) } },LinearLayout.LayoutParams(0,-2,1f))
+            currentContent.addView(row)
+        }
+        button("＋ नया सीन") { addScene(p) }
+        button("वापस") { showProject(p) }
+    }
+
+    private fun moveScene(p: JSONObject, from: Int, to: Int) {
+        val old=p.optJSONArray("scenes") ?: return
+        if(from !in 0 until old.length() || to !in 0 until old.length()) return
+        val items=ArrayList<JSONObject>()
+        for(i in 0 until old.length()) items.add(old.getJSONObject(i))
+        val moved=items.removeAt(from); items.add(to,moved)
+        val updated=JSONArray(); items.forEach { updated.put(it) }
+        p.put("scenes",updated); saveProjects(); showTimeline(p)
     }
 
     private fun showStoryboard() {
