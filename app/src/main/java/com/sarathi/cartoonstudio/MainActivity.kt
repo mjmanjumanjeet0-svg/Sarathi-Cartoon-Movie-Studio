@@ -112,7 +112,7 @@ class MainActivity : Activity() {
         button("＋ नया प्रोजेक्ट बनाएँ") { createProject() }
         button("मेरे प्रोजेक्ट देखें") { showProjects() }
         button("स्टोरीबोर्ड खोलें") { showStoryboard() }
-        currentContent.addView(label("प्रोजेक्ट और कहानी इसी फोन में सेव होंगे। AI चित्र/वीडियो जनरेशन, वास्तविक रेंडरिंग और MP4 एक्सपोर्ट अभी उपलब्ध नहीं हैं।", 13f))
+        currentContent.addView(label("प्रोजेक्ट और कहानी इसी फोन में सेव होंगे। AI से चित्र और एनिमेटेड वीडियो बनाना अभी उपलब्ध नहीं है। स्टोरीबोर्ड के स्थिर दृश्यों से MP4 वीडियो बनाने की सुविधा टेस्ट के लिए जोड़ी गई है।", 13f))
     }
 
     private fun createProject() {
