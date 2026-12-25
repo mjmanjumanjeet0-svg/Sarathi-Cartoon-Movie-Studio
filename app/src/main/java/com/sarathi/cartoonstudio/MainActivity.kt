@@ -19,6 +19,8 @@ class MainActivity : Activity() {
     private val projects = JSONArray()
     private var activeId = ""
     private val referenceImageRequest = 7401
+    private val characterImageRequest = 7402
+    private var pendingCharacterIndex = -1
     private lateinit var currentContent: LinearLayout
     private val green = Color.rgb(28, 112, 82)
     private val ink = Color.rgb(35, 45, 40)
@@ -41,7 +43,16 @@ class MainActivity : Activity() {
             try {
                 contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 val p = getActive()
-                if (p != null) {
+                if (p != null && requestCode == characterImageRequest) {
+                    val chars = p.optJSONArray("characters")
+                    val ch = chars?.optJSONObject(pendingCharacterIndex)
+                    if (ch != null) {
+                        ch.put("referenceImageUri", uri.toString())
+                        saveProjects()
+                        showCharacters(p)
+                    }
+                    pendingCharacterIndex = -1
+                } else if (p != null) {
                     p.put("referenceImageUri", uri.toString())
                     saveProjects()
                     showAiFilmStudio(p)
@@ -96,7 +107,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.8.0")
+        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.9.0")
         currentContent.addView(label("अब आप अपने प्रोजेक्ट बना सकते हैं, कहानी लिख सकते हैं और उसमें सीन जोड़ सकते हैं।"))
         button("＋ नया प्रोजेक्ट बनाएँ") { createProject() }
         button("मेरे प्रोजेक्ट देखें") { showProjects() }
@@ -232,6 +243,30 @@ class MainActivity : Activity() {
         for (i in 0 until chars.length()) {
             val ch = chars.optJSONObject(i) ?: continue
             currentContent.addView(label(ch.optString("name") + " • " + ch.optString("role") + "\n" + ch.optString("look"), 15f))
+            val ref = ch.optString("referenceImageUri")
+            if (ref.isNotBlank()) {
+                try {
+                    currentContent.addView(ImageView(this).apply {
+                        setImageURI(Uri.parse(ref))
+                        adjustViewBounds = true
+                        maxHeight = 360
+                    }, LinearLayout.LayoutParams(-1, -2))
+                } catch (_: Exception) { currentContent.addView(label("रेफरेंस तस्वीर का प्रीव्यू उपलब्ध नहीं।")) }
+            }
+            button("कैरेक्टर की रेफरेंस तस्वीर चुनें") {
+                pendingCharacterIndex = i
+                val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "image/*"
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                }
+                startActivityForResult(pick, characterImageRequest)
+            }
+            if (ref.isNotBlank()) button("इस कैरेक्टर की तस्वीर हटाएँ") {
+                ch.remove("referenceImageUri")
+                saveProjects()
+                showCharacters(p)
+            }
         }
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
