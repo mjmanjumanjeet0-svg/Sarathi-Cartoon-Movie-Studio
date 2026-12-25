@@ -38,7 +38,7 @@ class MainActivity : Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == referenceImageRequest && resultCode == RESULT_OK) {
+        if ((requestCode == referenceImageRequest || requestCode == characterImageRequest) && resultCode == RESULT_OK) {
             val uri = data?.data ?: return
             try {
                 contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -175,20 +175,25 @@ class MainActivity : Activity() {
             val s = scenes.optJSONObject(i) ?: continue
             button((i + 1).toString() + ". " + s.optString("title") + " — संपादित करें") { editScene(p, i) }
             currentContent.addView(label(s.optString("description"), 14f))
+            val assigned = s.optJSONArray("characterNames") ?: JSONArray()
+            if (assigned.length() > 0) currentContent.addView(label("कैरेक्टर: " + (0 until assigned.length()).joinToString(", ") { assigned.optString(it) }, 13f))
         }
     }
 
     private fun addScene(p: JSONObject) {
         val title = field("सीन का नाम")
         val desc = field("सीन में क्या होगा?", "", 4)
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc) }
+        val characterNames = field("इस सीन के कैरेक्टर के नाम (कॉमा से अलग)")
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames) }
         AlertDialog.Builder(this).setTitle("नया सीन").setView(box)
             .setNegativeButton("रद्द", null)
             .setPositiveButton("सेव करें") { _, _ ->
                 val t = title.text.toString().trim()
                 if (t.isNotEmpty()) {
                     val scenes = p.optJSONArray("scenes") ?: JSONArray().also { p.put("scenes", it) }
-                    scenes.put(JSONObject().put("title", t).put("description", desc.text.toString()))
+                    val names = JSONArray()
+                    characterNames.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct().forEach { names.put(it) }
+                    scenes.put(JSONObject().put("title", t).put("description", desc.text.toString()).put("characterNames", names))
                     saveProjects(); showProject(p)
                     Toast.makeText(this, "सीन सेव हो गया", Toast.LENGTH_SHORT).show()
                 } else Toast.makeText(this, "सीन का नाम लिखें", Toast.LENGTH_SHORT).show()
@@ -201,7 +206,9 @@ class MainActivity : Activity() {
         val scene = scenes.optJSONObject(index) ?: return
         val title = field("सीन का नाम", scene.optString("title"))
         val desc = field("सीन में क्या होगा?", scene.optString("description"), 4)
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc) }
+        val existingNames = scene.optJSONArray("characterNames") ?: JSONArray()
+        val characterNames = field("इस सीन के कैरेक्टर के नाम (कॉमा से अलग)", (0 until existingNames.length()).map { existingNames.optString(it) }.joinToString(", "))
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames) }
         AlertDialog.Builder(this).setTitle("सीन संपादित करें").setView(box)
             .setNegativeButton("रद्द", null)
             .setNeutralButton("हटाएँ") { _, _ ->
@@ -212,7 +219,9 @@ class MainActivity : Activity() {
             .setPositiveButton("सेव करें") { _, _ ->
                 val t = title.text.toString().trim()
                 if (t.isNotEmpty()) {
-                    scene.put("title", t).put("description", desc.text.toString())
+                    val names = JSONArray()
+                    characterNames.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct().forEach { names.put(it) }
+                    scene.put("title", t).put("description", desc.text.toString()).put("characterNames", names)
                     saveProjects(); showProject(p)
                 } else Toast.makeText(this, "सीन का नाम लिखें", Toast.LENGTH_SHORT).show()
             }.show()
@@ -503,6 +512,13 @@ class MainActivity : Activity() {
         button("वापस") { showProject(p) }
     }
 
+    override fun onDestroy() {
+        voiceEngine?.stop()
+        voiceEngine?.shutdown()
+        voiceEngine = null
+        super.onDestroy()
+    }
+
     private fun moveScene(p: JSONObject, from: Int, to: Int) {
         val old=p.optJSONArray("scenes") ?: return
         if(from !in 0 until old.length() || to !in 0 until old.length()) return
@@ -528,7 +544,9 @@ class MainActivity : Activity() {
         for (i in 0 until scenes.length()) {
             val s = scenes.optJSONObject(i) ?: continue
             currentContent.addView(TextView(this).apply {
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description")
+                val assigned = s.optJSONArray("characterNames") ?: JSONArray()
+                val names = if (assigned.length() > 0) "\nकैरेक्टर: " + (0 until assigned.length()).joinToString(", ") { assigned.optString(it) } else ""
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
         }
