@@ -556,7 +556,7 @@ class MainActivity : Activity() {
             currentContent.addView(row)
         }
         button("＋ नया सीन") { addScene(p) }
-        button("🎞️ वीडियो एक्सपोर्ट (जल्द उपलब्ध)") { Toast.makeText(this, "MP4 रेंडरर का विकास जारी है; इस संस्करण में एक्सपोर्ट उपलब्ध नहीं है।", Toast.LENGTH_LONG).show() }
+        button("🎞️ स्टोरीबोर्ड से MP4 वीडियो बनाएँ") {\n            val snapshot = JSONArray(scenes.toString())\n            Toast.makeText(this, "वीडियो बन रहा है… कृपया ऐप खुला रखें।", Toast.LENGTH_LONG).show()\n            StoryboardVideoExporter.export(this, snapshot) { result, error ->\n                runOnUiThread {\n                    if (result != null) {\n                        val saved = result.uri?.toString() ?: result.file?.absolutePath.orEmpty()\n                        Toast.makeText(this, "MP4 वीडियो सेव हो गया: " + saved, Toast.LENGTH_LONG).show()\n                    } else {\n                        Toast.makeText(this, error ?: "वीडियो नहीं बन सका।", Toast.LENGTH_LONG).show()\n                    }\n                }\n            }\n        }
         button("वापस") { showProject(p) }
     }
 
