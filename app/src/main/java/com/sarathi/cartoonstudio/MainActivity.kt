@@ -1,34 +1,177 @@
 package com.sarathi.cartoonstudio
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.os.Bundle
 import android.graphics.Typeface
+import android.graphics.Color
 import android.view.Gravity
-import android.widget.LinearLayout
-import android.widget.TextView
+import android.widget.*
+import org.json.JSONArray
+import org.json.JSONObject
 
 class MainActivity : Activity() {
+    private val prefs by lazy { getSharedPreferences("sarathi_studio", MODE_PRIVATE) }
+    private val projects = JSONArray()
+    private var activeId = ""
+    private lateinit var currentContent: LinearLayout
+    private val green = Color.rgb(28, 112, 82)
+    private val ink = Color.rgb(35, 45, 40)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        try {
+            val saved = JSONArray(prefs.getString("projects", "[]") ?: "[]")
+            for (i in 0 until saved.length()) projects.put(saved.getJSONObject(i))
+        } catch (_: Exception) { }
+        showHome()
+    }
+
+    private fun saveProjects() { prefs.edit().putString("projects", projects.toString()).apply() }
+
+    private fun base(title: String, subtitle: String? = null) {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(24, 36, 24, 24)
+            setBackgroundColor(Color.rgb(248, 250, 248))
+            setPadding(18, 18, 18, 18)
         }
-        fun heading(text: String, size: Float, bold: Boolean = false) = TextView(this).apply {
-            this.text = text
-            textSize = size
-            if (bold) typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER
-            setPadding(8, 12, 8, 12)
+        val scroll = ScrollView(this)
+        currentContent = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        currentContent.addView(TextView(this).apply {
+            text = title; textSize = 23f; setTextColor(green)
+            typeface = Typeface.DEFAULT_BOLD; setPadding(4, 8, 4, 8)
+        })
+        if (subtitle != null) currentContent.addView(label(subtitle, 14f))
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+        scroll.addView(currentContent)
+        val nav = LinearLayout(this).apply { gravity = Gravity.CENTER; orientation = LinearLayout.HORIZONTAL }
+        listOf("होम", "प्रोजेक्ट", "स्टोरीबोर्ड").forEachIndexed { index, name ->
+            nav.addView(Button(this).apply {
+                text = name; isAllCaps = false
+                setOnClickListener { when(index) { 0 -> showHome(); 1 -> showProjects(); else -> showStoryboard() } }
+            }, LinearLayout.LayoutParams(0, -2, 1f))
         }
-        root.addView(heading("🎬 सारथी Cartoon Movie Studio", 24f, true))
-        root.addView(heading("आपकी कहानी, आपका स्टूडियो", 17f))
-        root.addView(heading("शुरुआती परीक्षण संस्करण 0.1.0", 14f))
-        listOf("प्रोजेक्ट लाइब्रेरी", "स्टोरी और स्टोरीबोर्ड", "कैरेक्टर स्टूडियो", "सीन एडिटर", "डायलॉग और वॉइस", "टाइमलाइन और VFX", "कैमरा स्टूडियो", "बैकअप और सुरक्षा").forEach {
-            root.addView(heading("•  $it", 16f))
-        }
-        root.addView(heading("ध्यान दें: ये शुरुआती स्क्रीन विकल्प हैं। AI जनरेशन, वीडियो रेंडरिंग और एक्सपोर्ट अभी लागू नहीं हैं।", 13f))
+        root.addView(nav)
         setContentView(root)
+    }
+
+    private fun label(text: String, size: Float = 16f) =
+        TextView(this).apply { this.text = text; textSize = size; setTextColor(ink); setPadding(4, 8, 4, 8) }
+
+    private fun button(text: String, action: () -> Unit) {
+        currentContent.addView(Button(this).apply {
+            this.text = text; isAllCaps = false; setOnClickListener { action() }
+        }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 5, 0, 5) })
+    }
+
+    private fun field(hint: String, value: String = "", minLines: Int = 1) =
+        EditText(this).apply {
+            this.hint = hint; setText(value); textSize = 16f; setTextColor(ink)
+            setPadding(12, 8, 12, 8)
+            if (minLines > 1) { setMinLines(minLines); gravity = Gravity.TOP }
+        }
+
+    private fun showHome() {
+        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.2.0")
+        currentContent.addView(label("अब आप अपने प्रोजेक्ट बना सकते हैं, कहानी लिख सकते हैं और उसमें सीन जोड़ सकते हैं।"))
+        button("＋ नया प्रोजेक्ट बनाएँ") { createProject() }
+        button("मेरे प्रोजेक्ट देखें") { showProjects() }
+        button("स्टोरीबोर्ड खोलें") { showStoryboard() }
+        currentContent.addView(label("प्रोजेक्ट और कहानी इसी फोन में सेव होंगे। AI चित्र/वीडियो जनरेशन, वास्तविक रेंडरिंग और MP4 एक्सपोर्ट अभी उपलब्ध नहीं हैं।", 13f))
+    }
+
+    private fun createProject() {
+        val name = field("प्रोजेक्ट का नाम")
+        val genre = field("कहानी का प्रकार (जैसे कॉमेडी, एडवेंचर)")
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(name); addView(genre) }
+        AlertDialog.Builder(this).setTitle("नया प्रोजेक्ट").setView(box)
+            .setNegativeButton("रद्द", null)
+            .setPositiveButton("बनाएँ") { _, _ ->
+                val n = name.text.toString().trim()
+                if (n.isNotEmpty()) {
+                    val p = JSONObject().put("id", System.currentTimeMillis().toString())
+                        .put("name", n).put("genre", genre.text.toString()).put("story", "")
+                        .put("scenes", JSONArray())
+                    projects.put(p); activeId = p.getString("id"); saveProjects(); showProject(p)
+                } else Toast.makeText(this, "प्रोजेक्ट का नाम लिखें", Toast.LENGTH_SHORT).show()
+            }.show()
+    }
+
+    private fun showProjects() {
+        base("मेरे प्रोजेक्ट", "आपके फोन में सेव प्रोजेक्ट")
+        button("＋ नया प्रोजेक्ट") { createProject() }
+        if (projects.length() == 0) currentContent.addView(label("अभी कोई प्रोजेक्ट नहीं है। नया प्रोजेक्ट बनाएँ।"))
+        for (i in projects.length() - 1 downTo 0) {
+            val p = projects.optJSONObject(i) ?: continue
+            button(p.optString("name", "बिना नाम") + "  ›") { showProject(p) }
+        }
+    }
+
+    private fun getActive(): JSONObject? {
+        for (i in 0 until projects.length()) {
+            val p = projects.optJSONObject(i)
+            if (p?.optString("id") == activeId) return p
+        }
+        return projects.optJSONObject(0)
+    }
+
+    private fun showProject(p: JSONObject) {
+        activeId = p.optString("id")
+        base(p.optString("name", "प्रोजेक्ट"), p.optString("genre"))
+        currentContent.addView(label("कहानी / कहानी का सार"))
+        val story = field("अपनी कहानी यहाँ लिखें…", p.optString("story"), 6)
+        currentContent.addView(story)
+        button("कहानी सेव करें") {
+            p.put("story", story.text.toString()); saveProjects()
+            Toast.makeText(this, "कहानी सेव हो गई", Toast.LENGTH_SHORT).show()
+        }
+        button("＋ इस प्रोजेक्ट में सीन जोड़ें") { addScene(p) }
+        button("इस प्रोजेक्ट का स्टोरीबोर्ड") { showStoryboard() }
+        currentContent.addView(label("सीन सूची", 18f))
+        val scenes = p.optJSONArray("scenes") ?: JSONArray()
+        if (scenes.length() == 0) currentContent.addView(label("अभी कोई सीन नहीं जोड़ा गया।"))
+        for (i in 0 until scenes.length()) {
+            val s = scenes.optJSONObject(i) ?: continue
+            currentContent.addView(label((i + 1).toString() + ". " + s.optString("title") + "\n" + s.optString("description"), 14f))
+        }
+    }
+
+    private fun addScene(p: JSONObject) {
+        val title = field("सीन का नाम")
+        val desc = field("सीन में क्या होगा?", "", 4)
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc) }
+        AlertDialog.Builder(this).setTitle("नया सीन").setView(box)
+            .setNegativeButton("रद्द", null)
+            .setPositiveButton("सेव करें") { _, _ ->
+                val t = title.text.toString().trim()
+                if (t.isNotEmpty()) {
+                    val scenes = p.optJSONArray("scenes") ?: JSONArray().also { p.put("scenes", it) }
+                    scenes.put(JSONObject().put("title", t).put("description", desc.text.toString()))
+                    saveProjects(); showProject(p)
+                    Toast.makeText(this, "सीन सेव हो गया", Toast.LENGTH_SHORT).show()
+                } else Toast.makeText(this, "सीन का नाम लिखें", Toast.LENGTH_SHORT).show()
+            }.show()
+    }
+
+    private fun showStoryboard() {
+        val p = getActive()
+        base("स्टोरीबोर्ड", p?.optString("name") ?: "पहले प्रोजेक्ट बनाएँ")
+        if (p == null) {
+            currentContent.addView(label("स्टोरीबोर्ड बनाने के लिए पहले प्रोजेक्ट बनाएँ।"))
+            button("प्रोजेक्ट बनाएँ") { createProject() }
+            return
+        }
+        val scenes = p.optJSONArray("scenes") ?: JSONArray()
+        currentContent.addView(label("कुल सीन: " + scenes.length()))
+        button("＋ नया सीन जोड़ें") { addScene(p) }
+        if (scenes.length() == 0) currentContent.addView(label("सीन जोड़ने पर वे यहाँ क्रम से दिखाई देंगे।"))
+        for (i in 0 until scenes.length()) {
+            val s = scenes.optJSONObject(i) ?: continue
+            currentContent.addView(TextView(this).apply {
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description")
+                textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
+            }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
+        }
+        button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
 }
