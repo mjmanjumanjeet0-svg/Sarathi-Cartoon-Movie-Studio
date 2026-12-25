@@ -2,6 +2,8 @@ package com.sarathi.cartoonstudio
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.graphics.Typeface
 import android.graphics.Color
@@ -16,6 +18,7 @@ class MainActivity : Activity() {
     private val prefs by lazy { getSharedPreferences("sarathi_studio", MODE_PRIVATE) }
     private val projects = JSONArray()
     private var activeId = ""
+    private val referenceImageRequest = 7401
     private lateinit var currentContent: LinearLayout
     private val green = Color.rgb(28, 112, 82)
     private val ink = Color.rgb(35, 45, 40)
@@ -30,6 +33,25 @@ class MainActivity : Activity() {
     }
 
     private fun saveProjects() { prefs.edit().putString("projects", projects.toString()).apply() }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == referenceImageRequest && resultCode == RESULT_OK) {
+            val uri = data?.data ?: return
+            try {
+                contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                val p = getActive()
+                if (p != null) {
+                    p.put("referenceImageUri", uri.toString())
+                    saveProjects()
+                    showAiFilmStudio(p)
+                }
+            } catch (_: Exception) {
+                Toast.makeText(this, "तस्वीर की अनुमति सेव नहीं हो सकी। दोबारा चुनें।", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
 
     private fun base(title: String, subtitle: String? = null) {
         val root = LinearLayout(this).apply {
@@ -74,7 +96,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.7.0")
+        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.8.0")
         currentContent.addView(label("अब आप अपने प्रोजेक्ट बना सकते हैं, कहानी लिख सकते हैं और उसमें सीन जोड़ सकते हैं।"))
         button("＋ नया प्रोजेक्ट बनाएँ") { createProject() }
         button("मेरे प्रोजेक्ट देखें") { showProjects() }
@@ -318,6 +340,34 @@ class MainActivity : Activity() {
         }
         currentContent.addView(label("जनरेशन मोड"))
         currentContent.addView(mode)
+        button("＋ रेफरेंस तस्वीर चुनें") {
+            val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "image/*"
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+            }
+            startActivityForResult(pick, referenceImageRequest)
+        }
+        val savedReference = p.optString("referenceImageUri")
+        if (savedReference.isNotBlank()) {
+            currentContent.addView(label("रेफरेंस तस्वीर चुनी गई है। यह योजना के साथ फोन में लिंक के रूप में सेव रहेगी।"))
+            try {
+                currentContent.addView(ImageView(this).apply {
+                    setImageURI(Uri.parse(savedReference))
+                    adjustViewBounds = true
+                    maxHeight = 420
+                }, LinearLayout.LayoutParams(-1, -2))
+            } catch (_: Exception) {
+                currentContent.addView(label("तस्वीर का प्रीव्यू उपलब्ध नहीं है; दोबारा चुनें।"))
+            }
+            button("रेफरेंस तस्वीर हटाएँ") {
+                p.remove("referenceImageUri")
+                saveProjects()
+                showAiFilmStudio(p)
+            }
+        } else {
+            currentContent.addView(label("अभी कोई रेफरेंस तस्वीर नहीं चुनी गई।"))
+        }
         val prompt = field("सीन का विस्तार से वर्णन करें: किरदार, जगह, गतिविधि, माहौल…", "", 6)
         currentContent.addView(label("सीन प्रॉम्प्ट"))
         currentContent.addView(prompt)
