@@ -128,6 +128,7 @@ class MainActivity : Activity() {
         button("＋ इस प्रोजेक्ट में सीन जोड़ें") { addScene(p) }
         button("इस प्रोजेक्ट का स्टोरीबोर्ड") { showStoryboard() }
         button("कैरेक्टर स्टूडियो") { showCharacters(p) }
+        button("डायलॉग स्टूडियो") { showDialogues(p) }
         currentContent.addView(label("सीन सूची", 18f))
         val scenes = p.optJSONArray("scenes") ?: JSONArray()
         if (scenes.length() == 0) currentContent.addView(label("अभी कोई सीन नहीं जोड़ा गया।"))
@@ -204,6 +205,58 @@ class MainActivity : Activity() {
             val ch = chars.optJSONObject(i) ?: continue
             currentContent.addView(label(ch.optString("name") + " • " + ch.optString("role") + "\n" + ch.optString("look"), 15f))
         }
+        button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
+    }
+
+
+    private fun showDialogues(p: JSONObject) {
+        base("डायलॉग स्टूडियो", p.optString("name"))
+        val lines = p.optJSONArray("dialogues") ?: JSONArray().also { p.put("dialogues", it); saveProjects() }
+        button("＋ नया डायलॉग") {
+            val speaker = field("किस कैरेक्टर का डायलॉग?")
+            val words = field("डायलॉग यहाँ लिखें…", "", 4)
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
+                addView(speaker); addView(words)
+            }
+            AlertDialog.Builder(this).setTitle("नया डायलॉग").setView(box)
+                .setNegativeButton("रद्द", null)
+                .setPositiveButton("सेव करें") { _, _ ->
+                    val text = words.text.toString().trim()
+                    if (text.isNotEmpty()) {
+                        lines.put(JSONObject().put("speaker", speaker.text.toString()).put("text", text))
+                        saveProjects(); showDialogues(p)
+                    } else Toast.makeText(this, "डायलॉग लिखें", Toast.LENGTH_SHORT).show()
+                }.show()
+        }
+        if (lines.length() == 0) currentContent.addView(label("अभी कोई डायलॉग नहीं है।"))
+        for (i in 0 until lines.length()) {
+            val item = lines.optJSONObject(i) ?: continue
+            button((i + 1).toString() + ". " + item.optString("speaker", "कैरेक्टर") + " — संपादित करें") {
+                val speaker = field("किस कैरेक्टर का डायलॉग?", item.optString("speaker"))
+                val words = field("डायलॉग यहाँ लिखें…", item.optString("text"), 4)
+                val box = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
+                    addView(speaker); addView(words)
+                }
+                AlertDialog.Builder(this).setTitle("डायलॉग संपादित करें").setView(box)
+                    .setNegativeButton("रद्द", null)
+                    .setNeutralButton("हटाएँ") { _, _ ->
+                        val updated = JSONArray()
+                        for (j in 0 until lines.length()) if (j != i) updated.put(lines.getJSONObject(j))
+                        p.put("dialogues", updated); saveProjects(); showDialogues(p)
+                    }
+                    .setPositiveButton("सेव करें") { _, _ ->
+                        val t = words.text.toString().trim()
+                        if (t.isNotEmpty()) {
+                            item.put("speaker", speaker.text.toString()).put("text", t)
+                            saveProjects(); showDialogues(p)
+                        } else Toast.makeText(this, "डायलॉग लिखें", Toast.LENGTH_SHORT).show()
+                    }.show()
+            }
+            currentContent.addView(label(item.optString("text"), 14f))
+        }
+        currentContent.addView(label("नोट: इस संस्करण में डायलॉग लिखना और सेव करना उपलब्ध है। आवाज़ रिकॉर्डिंग, AI वॉइस और ऑडियो एक्सपोर्ट अभी नहीं हैं।", 13f))
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
 
