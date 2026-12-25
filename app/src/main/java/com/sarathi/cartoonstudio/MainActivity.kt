@@ -7,6 +7,8 @@ import android.graphics.Typeface
 import android.graphics.Color
 import android.view.Gravity
 import android.widget.*
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -129,6 +131,7 @@ class MainActivity : Activity() {
         button("इस प्रोजेक्ट का स्टोरीबोर्ड") { showStoryboard() }
         button("कैरेक्टर स्टूडियो") { showCharacters(p) }
         button("डायलॉग स्टूडियो") { showDialogues(p) }
+        button("वॉइस स्टूडियो") { showVoiceStudio(p) }
         currentContent.addView(label("सीन सूची", 18f))
         val scenes = p.optJSONArray("scenes") ?: JSONArray()
         if (scenes.length() == 0) currentContent.addView(label("अभी कोई सीन नहीं जोड़ा गया।"))
@@ -257,6 +260,47 @@ class MainActivity : Activity() {
             currentContent.addView(label(item.optString("text"), 14f))
         }
         currentContent.addView(label("नोट: इस संस्करण में डायलॉग लिखना और सेव करना उपलब्ध है। आवाज़ रिकॉर्डिंग, AI वॉइस और ऑडियो एक्सपोर्ट अभी नहीं हैं।", 13f))
+        button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
+    }
+
+
+    private var voiceEngine: TextToSpeech? = null
+
+    private fun showVoiceStudio(p: JSONObject) {
+        base("वॉइस स्टूडियो", p.optString("name"))
+        currentContent.addView(label("यह फोन के उपलब्ध Text-to-Speech इंजन से आपके लिखे डायलॉग पढ़ेगा। इंटरनेट या AI वॉइस की गारंटी नहीं है।"))
+        val lines = p.optJSONArray("dialogues") ?: JSONArray()
+        if (lines.length() == 0) {
+            currentContent.addView(label("पहले डायलॉग स्टूडियो में डायलॉग जोड़ें।"))
+        } else {
+            for (i in 0 until lines.length()) {
+                val item = lines.optJSONObject(i) ?: continue
+                currentContent.addView(label(item.optString("speaker", "कैरेक्टर") + ": " + item.optString("text"), 15f))
+                button("▶ डायलॉग " + (i + 1) + " सुनें") {
+                    val words = item.optString("text")
+                    if (words.isBlank()) {
+                        Toast.makeText(this, "डायलॉग खाली है", Toast.LENGTH_SHORT).show()
+                    } else {
+                        if (voiceEngine == null) {
+                            voiceEngine = TextToSpeech(this) { status ->
+                                if (status == TextToSpeech.SUCCESS) {
+                                    val result = voiceEngine?.setLanguage(Locale("hi", "IN"))
+                                    if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                                        voiceEngine?.language = Locale.getDefault()
+                                    }
+                                    voiceEngine?.speak(words, TextToSpeech.QUEUE_FLUSH, null, "dialogue_" + i)
+                                } else Toast.makeText(this, "फोन का वॉइस इंजन उपलब्ध नहीं है", Toast.LENGTH_LONG).show()
+                            }
+                        } else {
+                            voiceEngine?.stop()
+                            voiceEngine?.speak(words, TextToSpeech.QUEUE_FLUSH, null, "dialogue_" + i)
+                        }
+                    }
+                }
+            }
+        }
+        button("■ आवाज़ रोकें") { voiceEngine?.stop() }
+        button("डायलॉग संपादित करें") { showDialogues(p) }
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
 
