@@ -74,7 +74,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.6.0")
+        base("🎬 सारथी Cartoon Movie Studio", "आपकी कहानी, आपका स्टूडियो • संस्करण 0.7.0")
         currentContent.addView(label("अब आप अपने प्रोजेक्ट बना सकते हैं, कहानी लिख सकते हैं और उसमें सीन जोड़ सकते हैं।"))
         button("＋ नया प्रोजेक्ट बनाएँ") { createProject() }
         button("मेरे प्रोजेक्ट देखें") { showProjects() }
@@ -131,6 +131,7 @@ class MainActivity : Activity() {
         button("इस प्रोजेक्ट का स्टोरीबोर्ड") { showStoryboard() }
         button("कैरेक्टर स्टूडियो") { showCharacters(p) }
         button("डायलॉग स्टूडियो") { showDialogues(p) }
+        button("✨ AI फिल्म स्टूडियो") { showAiFilmStudio(p) }
         button("वॉइस स्टूडियो") { showVoiceStudio(p) }
         button("कैमरा स्टूडियो") { showCameraStudio(p) }
         button("टाइमलाइन स्टूडियो") { showTimeline(p) }
@@ -306,6 +307,68 @@ class MainActivity : Activity() {
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
 
+
+    private fun showAiFilmStudio(p: JSONObject) {
+        base("AI फिल्म स्टूडियो", p.optString("name"))
+        currentContent.addView(label("अपनी फिल्म के लिए AI जनरेशन निर्देश तैयार करें और सेव करें।", 16f))
+        currentContent.addView(label("अभी AI मॉडल/सर्वर जुड़ा नहीं है। यह स्क्रीन केवल क्रिएशन योजना सेव करती है; वीडियो या तस्वीर जनरेट नहीं करती।", 13f))
+        val modes = listOf("टेक्स्ट से वीडियो", "रेफरेंस तस्वीर से वीडियो", "तस्वीर से वीडियो")
+        val mode = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, modes)
+        }
+        currentContent.addView(label("जनरेशन मोड"))
+        currentContent.addView(mode)
+        val prompt = field("सीन का विस्तार से वर्णन करें: किरदार, जगह, गतिविधि, माहौल…", "", 6)
+        currentContent.addView(label("सीन प्रॉम्प्ट"))
+        currentContent.addView(prompt)
+        val style = field("विजुअल स्टाइल (जैसे 3D कार्टून, सिनेमैटिक)")
+        val camera = field("कैमरा/मूवमेंट (जैसे धीमा ट्रैक-इन)")
+        val duration = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, listOf("5 सेकंड", "8 सेकंड", "10 सेकंड"))
+        }
+        val ratio = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, listOf("16:9 लैंडस्केप", "9:16 पोर्ट्रेट", "1:1 स्क्वायर"))
+        }
+        currentContent.addView(label("विजुअल स्टाइल")); currentContent.addView(style)
+        currentContent.addView(label("कैमरा मूवमेंट")); currentContent.addView(camera)
+        currentContent.addView(label("क्लिप अवधि")); currentContent.addView(duration)
+        currentContent.addView(label("वीडियो अनुपात")); currentContent.addView(ratio)
+        button("क्रिएशन योजना सेव करें") {
+            val text = prompt.text.toString().trim()
+            if (text.isEmpty()) {
+                Toast.makeText(this, "पहले सीन का प्रॉम्प्ट लिखें", Toast.LENGTH_SHORT).show()
+            } else {
+                val plans = p.optJSONArray("generationBriefs") ?: JSONArray().also { p.put("generationBriefs", it) }
+                plans.put(JSONObject()
+                    .put("mode", mode.selectedItem.toString())
+                    .put("prompt", text)
+                    .put("style", style.text.toString())
+                    .put("camera", camera.text.toString())
+                    .put("duration", duration.selectedItem.toString())
+                    .put("ratio", ratio.selectedItem.toString())
+                    .put("createdAt", System.currentTimeMillis()))
+                saveProjects()
+                Toast.makeText(this, "क्रिएशन योजना सेव हो गई", Toast.LENGTH_SHORT).show()
+                showAiFilmStudio(p)
+            }
+        }
+        currentContent.addView(label("सेव की गई क्रिएशन योजनाएँ", 18f))
+        val plans = p.optJSONArray("generationBriefs") ?: JSONArray()
+        if (plans.length() == 0) currentContent.addView(label("अभी कोई योजना सेव नहीं है।"))
+        for (i in 0 until plans.length()) {
+            val item = plans.optJSONObject(i) ?: continue
+            currentContent.addView(label("योजना ${i + 1} • ${item.optString("mode")}\n${item.optString("prompt")}\nस्टाइल: ${item.optString("style")} • कैमरा: ${item.optString("camera")}\n${item.optString("duration")} • ${item.optString("ratio")}", 14f))
+            button("योजना ${i + 1} हटाएँ") {
+                val updated = JSONArray()
+                for (j in 0 until plans.length()) if (j != i) updated.put(plans.getJSONObject(j))
+                p.put("generationBriefs", updated)
+                saveProjects()
+                showAiFilmStudio(p)
+            }
+        }
+        button("＋ पहले सीन जोड़ें") { addScene(p) }
+        button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
+    }
 
     private fun showCameraStudio(p: JSONObject) {
         base("कैमरा स्टूडियो", p.optString("name"))
