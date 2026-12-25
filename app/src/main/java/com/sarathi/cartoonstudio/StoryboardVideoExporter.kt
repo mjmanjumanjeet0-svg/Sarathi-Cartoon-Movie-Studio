@@ -8,7 +8,8 @@ import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.net.Uri
 import android.os.Build
-import android.os.Environment\nimport android.os.ParcelFileDescriptor
+import android.os.Environment
+import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.graphics.Canvas
 import android.graphics.Color
@@ -58,9 +59,9 @@ object StoryboardVideoExporter {
                     }
                     outputUri = context.contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
                         ?: throw IllegalStateException("फोन में वीडियो फाइल बनाने की जगह नहीं मिली।")
-                    outputFd = context.contentResolver.openFileDescriptor(outputUri, "w")?.fileDescriptor
+                    outputPfd = context.contentResolver.openFileDescriptor(outputUri, "w")
                         ?: throw IllegalStateException("वीडियो फाइल खुल नहीं सकी।")
-                    muxer = MediaMuxer(outputFd, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+                    muxer = MediaMuxer(outputPfd!!.fileDescriptor, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
                 } else {
                     val dir = context.getExternalFilesDir(Environment.DIRECTORY_MOVIES)
                         ?: throw IllegalStateException("फोन में वीडियो सेव करने की जगह नहीं मिली।")
@@ -134,8 +135,9 @@ object StoryboardVideoExporter {
                 muxer!!.stop()
                 muxer!!.release()
                 muxer = null
-                try { outputFd?.let { it.sync() } } catch (_: Exception) { }
-                outputFd = null
+                try { outputPfd?.fileDescriptor?.sync() } catch (_: Exception) { }
+                try { outputPfd?.close() } catch (_: Exception) { }
+                outputPfd = null
                 callback(Result(outputUri, outputFile), null)
             } catch (e: Exception) {
                 try { codec?.stop() } catch (_: Exception) { }
@@ -143,6 +145,8 @@ object StoryboardVideoExporter {
                 try { surface?.release() } catch (_: Exception) { }
                 try { if (muxerStarted) muxer?.stop() } catch (_: Exception) { }
                 try { muxer?.release() } catch (_: Exception) { }
+                try { outputPfd?.close() } catch (_: Exception) { }
+                outputPfd = null
                 if (outputUri != null) try { context.contentResolver.delete(outputUri!!, null, null) } catch (_: Exception) { }
                 outputFile?.delete()
                 callback(null, e.message ?: "वीडियो बनाते समय समस्या आई।")
