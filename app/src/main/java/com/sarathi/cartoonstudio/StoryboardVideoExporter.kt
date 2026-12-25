@@ -8,7 +8,7 @@ import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.net.Uri
 import android.os.Build
-import android.os.Environment
+import android.os.Environment\nimport android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.graphics.Canvas
 import android.graphics.Color
@@ -37,7 +37,7 @@ object StoryboardVideoExporter {
             var outputUri: Uri? = null
             var muxerStarted = false
             var muxerTrack = -1
-            var outputFd: java.io.FileDescriptor? = null
+            var outputPfd: ParcelFileDescriptor? = null
             try {
                 val width = 1280
                 val height = 720
