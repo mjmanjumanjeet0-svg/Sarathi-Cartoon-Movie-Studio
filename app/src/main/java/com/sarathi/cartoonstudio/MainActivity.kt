@@ -556,7 +556,20 @@ class MainActivity : Activity() {
             currentContent.addView(row)
         }
         button("＋ नया सीन") { addScene(p) }
-        button("🎞️ स्टोरीबोर्ड से MP4 वीडियो बनाएँ") {\n            val snapshot = JSONArray(scenes.toString())\n            Toast.makeText(this, "वीडियो बन रहा है… कृपया ऐप खुला रखें।", Toast.LENGTH_LONG).show()\n            StoryboardVideoExporter.export(this, snapshot) { result, error ->\n                runOnUiThread {\n                    if (result != null) {\n                        val saved = result.uri?.toString() ?: result.file?.absolutePath.orEmpty()\n                        Toast.makeText(this, "MP4 वीडियो सेव हो गया: " + saved, Toast.LENGTH_LONG).show()\n                    } else {\n                        Toast.makeText(this, error ?: "वीडियो नहीं बन सका।", Toast.LENGTH_LONG).show()\n                    }\n                }\n            }\n        }
+        button("🎞️ स्टोरीबोर्ड से MP4 वीडियो बनाएँ") {
+            val snapshot = JSONArray(scenes.toString())
+            Toast.makeText(this, "वीडियो बन रहा है… कृपया ऐप खुला रखें।", Toast.LENGTH_LONG).show()
+            StoryboardVideoExporter.export(this, snapshot) { result, error ->
+                runOnUiThread {
+                    if (result != null) {
+                        val saved = result.uri?.toString() ?: result.file?.absolutePath.orEmpty()
+                        Toast.makeText(this, "MP4 वीडियो सेव हो गया: " + saved, Toast.LENGTH_LONG).show()
+                    } else {
+                        Toast.makeText(this, error ?: "वीडियो नहीं बन सका।", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
         button("वापस") { showProject(p) }
     }
 
