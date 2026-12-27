@@ -152,6 +152,18 @@ class MainActivity : Activity() {
         return projects.optJSONObject(0)
     }
 
+    private fun applyPlannedSceneDurations(scenes: JSONArray, targetSeconds: Int): Int {
+        val count = scenes.length()
+        if (count == 0) return 0
+        val safeTarget = targetSeconds.coerceAtLeast(600)
+        val baseSeconds = safeTarget / count
+        val remainder = safeTarget % count
+        for (i in 0 until count) {
+            scenes.optJSONObject(i)?.put("plannedDurationSeconds", baseSeconds + if (i < remainder) 1 else 0)
+        }
+        return safeTarget
+    }
+
     private fun showProject(p: JSONObject) {
         activeId = p.optString("id")
         base(p.optString("name", "मेरी फिल्म"), "बस पूरी कहानी लिखें — बाकी योजना सारथी बनाएगा")
@@ -197,6 +209,7 @@ class MainActivity : Activity() {
                         .put("description", text).put("characterNames", JSONArray()))
                 }
                 p.put("scenes", scenes)
+                applyPlannedSceneDurations(scenes, p.optInt("targetDurationSeconds", 600))
                 saveProjects()
                 Toast.makeText(this, "${scenes.length()} सीन तैयार हुए", Toast.LENGTH_SHORT).show()
                 showProject(p)
@@ -595,11 +608,14 @@ class MainActivity : Activity() {
     private fun showTimeline(p: JSONObject) {
         base("टाइमलाइन स्टूडियो",p.optString("name"))
         val scenes=p.optJSONArray("scenes") ?: JSONArray()
+        val plannedTotal = applyPlannedSceneDurations(scenes, p.optInt("targetDurationSeconds", 600))
+        saveProjects()
         currentContent.addView(label("सीन का क्रम बदलने के लिए ऊपर/नीचे दबाएँ। बदलाव सेव होगा।"))
         if(scenes.length()==0) currentContent.addView(label("पहले सीन जोड़ें।"))
+        else currentContent.addView(label("कुल नियोजित अवधि: ${plannedTotal / 60} मिनट ${plannedTotal % 60} सेकंड। यह केवल टाइमलाइन योजना है; MP4 प्रीव्यू अभी हर सीन को 3 सेकंड दिखाता है।", 14f))
         for(i in 0 until scenes.length()) {
             val s=scenes.optJSONObject(i) ?: continue
-            currentContent.addView(label("${i+1}. ${s.optString("title")}\n${s.optString("description")}"))
+            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\\n${s.optString("description")}"))
             val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
             if(i>0) row.addView(Button(this).apply { text="↑ ऊपर"; isAllCaps=false; setOnClickListener { moveScene(p,i,i-1) } },LinearLayout.LayoutParams(0,-2,1f))
             if(i<scenes.length()-1) row.addView(Button(this).apply { text="↓ नीचे"; isAllCaps=false; setOnClickListener { moveScene(p,i,i+1) } },LinearLayout.LayoutParams(0,-2,1f))
