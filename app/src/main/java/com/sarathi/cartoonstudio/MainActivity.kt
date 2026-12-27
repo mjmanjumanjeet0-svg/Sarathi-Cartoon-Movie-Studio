@@ -224,10 +224,20 @@ class MainActivity : Activity() {
                     parsed.first.filter { name ->
                         Regex("(?<![\\p{L}])" + Regex.escape(name) + "(?![\\p{L}])").containsMatchIn(part)
                     }.forEach { sceneNames.put(it) }
+                    val sceneDialogues = JSONArray()
+                    for (d in 0 until parsed.second.length()) {
+                        val line = parsed.second.optJSONObject(d) ?: continue
+                        val speaker = line.optString("speaker")
+                        if (speaker.isNotBlank() && (sceneNames.toString().contains(JSONObject.quote(speaker)) ||
+                                part.contains(speaker, ignoreCase = true))) {
+                            sceneDialogues.put(JSONObject(line.toString()))
+                        }
+                    }
                     scenes.put(JSONObject()
                         .put("title", "सीन " + (index + 1))
                         .put("description", part)
-                        .put("characterNames", sceneNames))
+                        .put("characterNames", sceneNames)
+                        .put("dialogues", sceneDialogues))
                 }
                 if (scenes.length() == 0) {
                     val sceneNames = JSONArray()
@@ -702,7 +712,12 @@ class MainActivity : Activity() {
             currentContent.addView(TextView(this).apply {
                 val assigned = s.optJSONArray("characterNames") ?: JSONArray()
                 val names = if (assigned.length() > 0) "\nकैरेक्टर: " + (0 until assigned.length()).joinToString(", ") { assigned.optString(it) } else ""
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names
+                val sceneLines = s.optJSONArray("dialogues") ?: JSONArray()
+                val dialogueText = if (sceneLines.length() > 0) "\nडायलॉग:\n" + (0 until sceneLines.length()).joinToString("\n") { d ->
+                    val line = sceneLines.optJSONObject(d)
+                    (line?.optString("speaker") ?: "कैरेक्टर") + ": " + (line?.optString("text") ?: "")
+                } else ""
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
