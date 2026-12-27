@@ -158,7 +158,8 @@ class MainActivity : Activity() {
         currentContent.addView(label("1. अपनी पूरी कहानी यहाँ लिखें", 19f))
         val story = field("पूरी कहानी लिखें। जैसे: आरव (लाल कमीज़ वाला लड़का) जंगल जाता है, वहाँ मीरा से मिलता है, दोनों...", p.optString("story"), 9)
         currentContent.addView(story)
-        currentContent.addView(label("कहानी में ही नाम, रूप, बोलने वाली बातें, हर कैरेक्टर का काम, जगह और घटनाएँ लिख दें। अलग-अलग कैरेक्टर भरना जरूरी नहीं।", 15f))\n        currentContent.addView(label("फिल्म की न्यूनतम अवधि: 10 मिनट (600 सेकंड) — यह लक्ष्य सेव रहेगा।", 16f))\n        p.put("targetDurationSeconds", 600)
+        currentContent.addView(label("कहानी में ही नाम, रूप, बोलने वाली बातें, हर कैरेक्टर का काम, जगह और घटनाएँ लिख दें। अलग-अलग कैरेक्टर भरना जरूरी नहीं।", 15f))
+        currentContent.addView(label("फिल्म की न्यूनतम अवधि: 10 मिनट (600 सेकंड) — यह लक्ष्य सेव रहेगा।", 16f)\n        p.put("targetDurationSeconds", 600)
         val mode = Spinner(this).apply {
             adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item,
                 listOf("3D कार्टून", "2D कार्टून", "रियलिस्टिक"))
