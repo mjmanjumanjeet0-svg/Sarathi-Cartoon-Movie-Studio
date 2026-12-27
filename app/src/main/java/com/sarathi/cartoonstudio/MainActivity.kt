@@ -164,6 +164,26 @@ class MainActivity : Activity() {
         return safeTarget
     }
 
+    private fun extractStoryDetails(text: String): Pair<List<String>, JSONArray> {
+        val names = linkedSetOf<String>()
+        val dialogues = JSONArray()
+        val patterns = listOf(
+            Regex("""([\p{L}][\p{L} .'-]{0,28}?)\s+(?:ने कहा|बोला|बोली|कहता है|कहती है)\s*[:：]?\s*[“"']([^”"']{1,300})[”"']"""),
+            Regex("""([\p{L}][\p{L} .'-]{0,28}?)\s*[:：]\s*[“"']([^”"']{1,300})[”"']""")
+        )
+        for (pattern in patterns) {
+            for (match in pattern.findAll(text)) {
+                val speaker = match.groupValues[1].trim().trim('.', ',', '।', ' ')
+                val words = match.groupValues[2].trim()
+                if (speaker.isNotEmpty() && words.isNotEmpty()) {
+                    names.add(speaker)
+                    dialogues.put(JSONObject().put("speaker", speaker).put("text", words).put("source", "story-parser"))
+                }
+            }
+        }
+        return Pair(names.toList(), dialogues)
+    }
+
     private fun showProject(p: JSONObject) {
         activeId = p.optString("id")
         base(p.optString("name", "मेरी फिल्म"), "बस पूरी कहानी लिखें — बाकी योजना सारथी बनाएगा")
@@ -197,17 +217,26 @@ class MainActivity : Activity() {
                 p.put("mode", if (mode.selectedItemPosition == 2) "realistic" else "cartoon")
                 val parts = text.split(Regex("(?<=[.!?।])\\s+|\\n+"))
                     .map { it.trim() }.filter { it.length > 12 }
+                val parsed = extractStoryDetails(text)
                 val scenes = JSONArray()
                 parts.forEachIndexed { index, part ->
+                    val sceneNames = JSONArray()
+                    parsed.first.filter { name ->
+                        Regex("(?<![\\p{L}])" + Regex.escape(name) + "(?![\\p{L}])").containsMatchIn(part)
+                    }.forEach { sceneNames.put(it) }
                     scenes.put(JSONObject()
-                        .put("title", "सीन ${index + 1}")
+                        .put("title", "सीन " + (index + 1))
                         .put("description", part)
-                        .put("characterNames", JSONArray()))
+                        .put("characterNames", sceneNames))
                 }
                 if (scenes.length() == 0) {
+                    val sceneNames = JSONArray()
+                    parsed.first.forEach { sceneNames.put(it) }
                     scenes.put(JSONObject().put("title", "सीन 1")
-                        .put("description", text).put("characterNames", JSONArray()))
+                        .put("description", text).put("characterNames", sceneNames))
                 }
+                p.put("dialogues", parsed.second)
+                p.put("storyParseNote", "basic-pattern-parser")
                 p.put("scenes", scenes)
                 applyPlannedSceneDurations(scenes, p.optInt("targetDurationSeconds", 600))
                 saveProjects()
