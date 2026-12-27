@@ -154,69 +154,79 @@ class MainActivity : Activity() {
 
     private fun showProject(p: JSONObject) {
         activeId = p.optString("id")
-        base(p.optString("name", "मेरी फिल्म"), "आसान फिल्म एडिटर")
-        currentContent.addView(label("चरण 1 — अपनी कहानी", 18f))
-        val story = field("यहाँ पूरी कहानी लिखें…", p.optString("story"), 5)
+        base(p.optString("name", "मेरी फिल्म"), "बस कहानी लिखें और सेव करें")
+        currentContent.addView(label("1. अपनी पूरी कहानी यहाँ लिखें", 19f))
+        val story = field("उदाहरण: एक जंगल में आरव को रहस्यमयी नक्शा मिलता है…", p.optString("story"), 7)
         currentContent.addView(story)
-        button("कहानी सेव करें") {
-            p.put("story", story.text.toString())
-            saveProjects()
-            Toast.makeText(this, "कहानी सेव हो गई", Toast.LENGTH_SHORT).show()
-        }
-
-        currentContent.addView(label("चरण 2 — सीन", 18f))
-        val scenes = p.optJSONArray("scenes") ?: JSONArray().also { p.put("scenes", it); saveProjects() }
-        button("＋ कहानी में नया सीन जोड़ें") { addScene(p) }
-        if (scenes.length() == 0) currentContent.addView(label("अभी कोई सीन नहीं है। पहले सीन जोड़ें।", 14f))
-        for (i in 0 until scenes.length()) {
-            val s = scenes.optJSONObject(i) ?: continue
-            button("सीन " + (i + 1) + " • " + s.optString("title") + "  ✎") { editScene(p, i) }
-            currentContent.addView(label(s.optString("description"), 13f))
-        }
-
-        currentContent.addView(label("चरण 3 — कैरेक्टर", 18f))
-        button("कैरेक्टर जोड़ें / बदलें") { showCharacters(p) }
-
-        currentContent.addView(label("चरण 4 — फिल्म का रूप", 18f))
-        currentContent.addView(label("फिल्म का प्रकार चुनें", 14f))
+        currentContent.addView(label("2. फिल्म कैसी हो?", 17f))
         val mode = Spinner(this).apply {
             adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item,
-                listOf("कार्टून फिल्म", "रियलिस्टिक फिल्म"))
-            setSelection(if (p.optString("mode") == "realistic") 1 else 0)
+                listOf("3D कार्टून", "2D कार्टून", "रियलिस्टिक"))
+            val saved = p.optString("visualStyle", "3D कार्टून")
+            setSelection(listOf("3D कार्टून", "2D कार्टून", "रियलिस्टिक").indexOf(saved).coerceAtLeast(0))
         }
         currentContent.addView(mode)
-        currentContent.addView(label("विजुअल स्टाइल", 14f))
-        val style = Spinner(this).apply {
-            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item,
-                listOf("3D कार्टून", "2D कार्टून", "सिनेमैटिक रियलिस्टिक"))
-            val savedStyle = p.optString("visualStyle", "3D कार्टून")
-            setSelection(listOf("3D कार्टून", "2D कार्टून", "सिनेमैटिक रियलिस्टिक").indexOf(savedStyle).coerceAtLeast(0))
-        }
-        currentContent.addView(style)
-        button("फिल्म की सेटिंग सेव करें") {
-            p.put("mode", if (mode.selectedItemPosition == 1) "realistic" else "cartoon")
-            p.put("visualStyle", style.selectedItem.toString())
+        button("✓ कहानी सेव करें") {
+            p.put("story", story.text.toString())
+            p.put("visualStyle", mode.selectedItem.toString())
+            p.put("mode", if (mode.selectedItemPosition == 2) "realistic" else "cartoon")
             saveProjects()
-            Toast.makeText(this, "फिल्म की सेटिंग सेव हो गई", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "आपकी कहानी सेव हो गई", Toast.LENGTH_SHORT).show()
         }
-
-        currentContent.addView(label("चरण 5 — प्रीव्यू", 18f))
-        button("स्टोरीबोर्ड प्रीव्यू देखें") { showStoryboard() }
-        button("सीन क्रम / MP4 प्रीव्यू") { showTimeline(p) }
-
-        button("⚙ अधिक विकल्प (डायलॉग, वॉइस, कैमरा, AI निर्देश)") {
-            val choices = arrayOf("डायलॉग", "वॉइस", "कैमरा", "AI फिल्म निर्देश")
+        button("✦ कहानी से सीन बाँटें") {
+            val text = story.text.toString().trim()
+            if (text.isEmpty()) {
+                Toast.makeText(this, "पहले अपनी कहानी लिखें", Toast.LENGTH_SHORT).show()
+            } else {
+                p.put("story", text)
+                p.put("visualStyle", mode.selectedItem.toString())
+                p.put("mode", if (mode.selectedItemPosition == 2) "realistic" else "cartoon")
+                val parts = text.split(Regex("(?<=[.!?।])\\s+|\\n+"))
+                    .map { it.trim() }.filter { it.length > 12 }
+                val scenes = JSONArray()
+                parts.forEachIndexed { index, part ->
+                    scenes.put(JSONObject()
+                        .put("title", "सीन ${index + 1}")
+                        .put("description", part)
+                        .put("characterNames", JSONArray()))
+                }
+                if (scenes.length() == 0) {
+                    scenes.put(JSONObject().put("title", "सीन 1")
+                        .put("description", text).put("characterNames", JSONArray()))
+                }
+                p.put("scenes", scenes)
+                saveProjects()
+                Toast.makeText(this, "${scenes.length()} सीन तैयार हुए", Toast.LENGTH_SHORT).show()
+                showProject(p)
+            }
+        }
+        val count = p.optJSONArray("scenes")?.length() ?: 0
+        currentContent.addView(label(if (count == 0) "अभी सीन नहीं बने हैं।" else "आपकी कहानी में $count सीन हैं।", 15f))
+        if (count > 0) button("सीन देखें और बदलें") {
+            val scenes = p.optJSONArray("scenes") ?: JSONArray()
+            val labels = Array(scenes.length()) { i ->
+                val scene = scenes.optJSONObject(i)
+                "${scene?.optString("title")} — ${scene?.optString("description")}"
+            }
+            AlertDialog.Builder(this).setTitle("आपकी फिल्म के सीन")
+                .setItems(labels) { _, which -> editScene(p, which) }.show()
+        }
+        button("मेरी फिल्मों में वापस जाएँ") { showProjects() }
+        button("अधिक विकल्प") {
+            val choices = arrayOf("कैरेक्टर", "डायलॉग", "वॉइस", "कैमरा", "स्टोरीबोर्ड", "AI फिल्म निर्देश", "MP4 प्रीव्यू")
             AlertDialog.Builder(this).setTitle("अधिक विकल्प")
                 .setItems(choices) { _, which ->
                     when (which) {
-                        0 -> showDialogues(p)
-                        1 -> showVoiceStudio(p)
-                        2 -> showCameraStudio(p)
-                        3 -> showAiFilmStudio(p)
+                        0 -> showCharacters(p)
+                        1 -> showDialogues(p)
+                        2 -> showVoiceStudio(p)
+                        3 -> showCameraStudio(p)
+                        4 -> showStoryboard()
+                        5 -> showAiFilmStudio(p)
+                        6 -> showTimeline(p)
                     }
                 }.show()
         }
-        button("प्रोजेक्ट सूची में वापस जाएँ") { showProjects() }
     }
 
     private fun addSceneCharacterPreviews(p: JSONObject, scene: JSONObject, container: LinearLayout) {
