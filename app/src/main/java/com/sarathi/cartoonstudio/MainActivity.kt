@@ -727,6 +727,23 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun suggestMusicMood(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        return when {
+            listOf("खुश", "हँसा", "जश्न", "जीत", "happy", "celebration", "victory").any { t.contains(it) } ->
+                "संगीत का मूड: हल्का खुशमिजाज और उत्साह भरा बैकग्राउंड संगीत।"
+            listOf("दुख", "रोया", "अकेला", "बिछड़", "sad", "cry", "lonely", "goodbye").any { t.contains(it) } ->
+                "संगीत का मूड: धीमा और शांत भावनात्मक संगीत; संवाद साफ सुनाई दें।"
+            listOf("रहस्य", "डर", "अंधेरा", "खतरा", "mystery", "scary", "dark", "danger").any { t.contains(it) } ->
+                "संगीत का मूड: हल्का रहस्यमय तनाव; आवाज बहुत तेज न रखें।"
+            listOf("दौड़", "पीछा", "लड़ाई", "युद्ध", "भाग", "chase", "fight", "battle").any { t.contains(it) } ->
+                "संगीत का मूड: तेज गति वाला एक्शन रिदम; जरूरी ध्वनि प्रभावों के लिए जगह रखें।"
+            listOf("प्यार", "दोस्ती", "मिलन", "परिवार", "love", "friend", "reunion", "family").any { t.contains(it) } ->
+                "संगीत का मूड: गर्मजोशी भरी मधुर धुन; संवाद के नीचे धीमी आवाज रखें।"
+            else -> "संगीत का मूड: दृश्य के भाव के अनुसार हल्का बैकग्राउंड संगीत; संवाद सबसे साफ रहें।"
+        }
+    }
+
     private fun suggestSceneTransition(description: String): String {
         val t = description.lowercase(Locale.ROOT)
         return when {
@@ -832,7 +849,8 @@ class MainActivity : Activity() {
                 val visualFocus = suggestVisualFocus(s.optString("description"))
                 val characterAction = suggestCharacterAction(s.optString("description"))
                 val transition = suggestSceneTransition(s.optString("description"))
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook + "\n" + transition
+                val musicMood = suggestMusicMood(s.optString("description"))
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook + "\n" + musicMood + "\n" + transition
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
