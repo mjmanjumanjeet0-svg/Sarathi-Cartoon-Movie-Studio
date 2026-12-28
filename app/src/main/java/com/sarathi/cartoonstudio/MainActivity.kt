@@ -193,10 +193,14 @@ class MainActivity : Activity() {
     }
 
     private fun buildSceneTitle(description: String, index: Int): String {
-        // Give each storyboard card a short, readable title drawn from the user's own story.
-        val words = description.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-        val summary = words.take(6).joinToString(" ").take(48).trim()
-        return "सीन ${index + 1}: " + summary.ifBlank { "कहानी का दृश्य" }
+        // Keep titles short and remove a leading transition phrase so the scene subject stands out.
+        val clean = description.trim().replace(
+            Regex("""^(?:फिर|इसके बाद|उसके बाद|तभी|उसी समय|कुछ देर बाद|थोड़ी देर बाद|अगले दिन|अगली सुबह|next day|after that|then|meanwhile|later|however|finally)\s+""", RegexOption.IGNORE_CASE),
+            ""
+        )
+        val words = clean.split(Regex("\\s+")).filter { it.isNotBlank() }
+        val summary = words.take(5).joinToString(" ").take(42).trim().trim(',', '।', '.', ':', ';')
+        return "सीन \${index + 1}: " + summary.ifBlank { "कहानी का दृश्य" }
     }
 
     private fun extractCharacterLook(text: String, name: String): String {
