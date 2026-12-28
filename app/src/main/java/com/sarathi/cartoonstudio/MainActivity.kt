@@ -311,6 +311,18 @@ class MainActivity : Activity() {
                     val look = extractCharacterLook(text, candidate)
                     if (look.isNotBlank()) detectedLooks.put(candidate, look)
                 }
+                // Attach the same explicit look notes to every scene where that character appears.
+                for (sceneIndex in 0 until scenes.length()) {
+                    val scene = scenes.optJSONObject(sceneIndex) ?: continue
+                    val sceneLooks = JSONObject()
+                    val sceneNames = scene.optJSONArray("characterNames") ?: JSONArray()
+                    for (nameIndex in 0 until sceneNames.length()) {
+                        val characterName = sceneNames.optString(nameIndex)
+                        val look = detectedLooks.optString(characterName)
+                        if (look.isNotBlank()) sceneLooks.put(characterName, look)
+                    }
+                    scene.put("characterAppearanceNotes", sceneLooks)
+                }
                 p.put("detectedCharacterLooks", detectedLooks)
                 p.put("detectedCharacterCandidates", JSONArray(parsed.first))
                 p.put("dialogues", parsed.second)
