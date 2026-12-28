@@ -192,6 +192,13 @@ class MainActivity : Activity() {
         return safeTarget
     }
 
+    private fun buildSceneTitle(description: String, index: Int): String {
+        // Give each storyboard card a short, readable title drawn from the user's own story.
+        val words = description.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        val summary = words.take(6).joinToString(" ").take(48).trim()
+        return "सीन ${index + 1}: " + summary.ifBlank { "कहानी का दृश्य" }
+    }
+
     private fun extractStoryDetails(text: String): Pair<List<String>, JSONArray> {
         val names = linkedSetOf<String>()
         val dialogues = JSONArray()
@@ -269,7 +276,7 @@ class MainActivity : Activity() {
                         }
                     }
                     scenes.put(JSONObject()
-                        .put("title", "सीन " + (index + 1))
+                        .put("title", buildSceneTitle(part, index))
                         .put("description", part)
                         .put("characterNames", sceneNames)
                         .put("dialogues", sceneDialogues))
