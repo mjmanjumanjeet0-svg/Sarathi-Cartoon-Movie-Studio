@@ -200,7 +200,7 @@ class MainActivity : Activity() {
         )
         val words = clean.split(Regex("\\s+")).filter { it.isNotBlank() }
         val summary = words.take(5).joinToString(" ").take(42).trim().trim(',', '।', '.', ':', ';')
-        return "सीन \${index + 1}: " + summary.ifBlank { "कहानी का दृश्य" }
+        return "सीन ${index + 1}: " + summary.ifBlank { "कहानी का दृश्य" }
     }
 
     private fun extractCharacterLook(text: String, name: String): String {
