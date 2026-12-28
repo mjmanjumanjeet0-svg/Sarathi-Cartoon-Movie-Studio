@@ -447,11 +447,7 @@ class MainActivity : Activity() {
         val desc = field("सीन में क्या होगा?", "", 4)
         val characterNames = field("इस सीन के कैरेक्टर के नाम (कॉमा से अलग)")
         val choose = Button(this).apply { text = "सेव कैरेक्टर की सूची से चुनें"; isAllCaps = false; setOnClickListener { chooseSceneCharacters(p, characterNames) } }
-        val appearanceNotes = scene.optJSONObject("characterAppearanceNotes") ?: JSONObject()
-        val continuityText = if (appearanceNotes.length() == 0) "इस सीन के पात्रों की दिखावट का विवरण कहानी में नहीं मिला।" else
-            appearanceNotes.keys().asSequence().map { name -> "$name: ${appearanceNotes.optString(name)}" }.joinToString("\\n")
-        val continuity = label("कैरेक्टर की पहचान बनाए रखें:\\n$continuityText", 13f)
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose); addView(continuity) }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose) }
         AlertDialog.Builder(this).setTitle("नया सीन").setView(box)
             .setNegativeButton("रद्द", null)
             .setPositiveButton("सेव करें") { _, _ ->
@@ -476,7 +472,11 @@ class MainActivity : Activity() {
         val existingNames = scene.optJSONArray("characterNames") ?: JSONArray()
         val characterNames = field("इस सीन के कैरेक्टर के नाम (कॉमा से अलग)", (0 until existingNames.length()).map { existingNames.optString(it) }.joinToString(", "))
         val choose = Button(this).apply { text = "सेव कैरेक्टर की सूची से चुनें"; isAllCaps = false; setOnClickListener { chooseSceneCharacters(p, characterNames) } }
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose) }
+        val appearanceNotes = scene.optJSONObject("characterAppearanceNotes") ?: JSONObject()
+        val continuityText = if (appearanceNotes.length() == 0) "इस सीन के पात्रों की दिखावट का विवरण कहानी में नहीं मिला।" else
+            appearanceNotes.keys().asSequence().map { name -> "$name: ${appearanceNotes.optString(name)}" }.joinToString("\\n")
+        val continuity = label("कैरेक्टर की पहचान बनाए रखें:\\n$continuityText", 13f)
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose); addView(continuity) }
         AlertDialog.Builder(this).setTitle("सीन संपादित करें").setView(box)
             .setNegativeButton("रद्द", null)
             .setNeutralButton("हटाएँ") { _, _ ->
