@@ -208,6 +208,15 @@ class MainActivity : Activity() {
         val boundary = """(?:^|[.!?।,;:\n]\s*)"""
         val speaker = """([\p{L}][\p{L}.'-]*(?:\s+[\p{L}][\p{L}.'-]*){0,2})"""
         val quote = """\s*[:：]?\s*[“"']([^”"']{1,300})[”"']"""
+        // Also collect names used in simple action sentences, not only quoted dialogue.
+        // This is a conservative keyword heuristic; it is not full natural-language understanding.
+        val actionWords = """(?:ने|गया|गई|गए|था|थी|थे|है|हैं|जाता है|जाती है|आया|आई|आए|देखा|देखी|मिला|मिली|बोला|बोली|पूछा|दौड़ा|दौड़ी|खड़ा हुआ|खड़ी हुई|निकला|निकली|went|walked|ran|runs|came|arrived|looked|met|saw|stood|entered|left|said|asked)"""
+        val mentionPattern = Regex(boundary + """(?:एक दिन\\s+|फिर\\s+|तभी\\s+|इसके बाद\\s+)?""" + speaker + """\\s+""" + actionWords, RegexOption.IGNORE_CASE)
+        val nonCharacterStarts = setOf("एक", "फिर", "तभी", "इसके", "उसके", "वह", "वे", "मैं", "हम", "the", "a", "an", "he", "she", "they")
+        for (match in mentionPattern.findAll(text)) {
+            val name = match.groupValues[1].trim().trim('.', ',', '।', ' ')
+            if (name.isNotEmpty() && name.lowercase(Locale.ROOT) !in nonCharacterStarts) names.add(name)
+        }
         val patterns = listOf(
             Regex(boundary + speaker + """\s+(?:ने\s+(?:कहा|पूछा|जवाब दिया|चिल्लाया|फुसफुसाया)|बोला|बोली|कहता है|कहती है|पूछा|जवाब दिया|said|says|asked|replied|shouted|whispered)""" + quote),
             Regex(boundary + speaker + quote)
