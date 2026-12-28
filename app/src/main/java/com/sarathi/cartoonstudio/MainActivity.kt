@@ -170,7 +170,7 @@ class MainActivity : Activity() {
         val seen = linkedSetOf<String>()
         // Speaker labels are deliberately limited to one to three words and must
         // begin at a sentence/line boundary, reducing accidental capture of prose.
-        val boundary = """(?:^|[.!?।,;:\n]\\s*)"""
+        val boundary = """(?:^|[.!?।,;:\n]\s*)"""
         val speaker = """([\p{L}][\p{L}.'-]*(?:\s+[\p{L}][\p{L}.'-]*){0,2})"""
         val quote = """\s*[:：]?\s*[“"']([^”"']{1,300})[”"']"""
         val patterns = listOf(
