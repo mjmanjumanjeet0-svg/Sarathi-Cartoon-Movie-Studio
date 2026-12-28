@@ -170,11 +170,11 @@ class MainActivity : Activity() {
         val seen = linkedSetOf<String>()
         // Speaker labels are deliberately limited to one to three words and must
         // begin at a sentence/line boundary, reducing accidental capture of prose.
-        val boundary = """(?:^|[.!?।,;:\\n]\\s*)"""
-        val speaker = """([\\p{L}][\\p{L}.'-]*(?:\\s+[\\p{L}][\\p{L}.'-]*){0,2})"""
-        val quote = """\\s*[:：]?\\s*[“"']([^”"']{1,300})[”"']"""
+        val boundary = """(?:^|[.!?।,;:\n]\\s*)"""
+        val speaker = """([\p{L}][\p{L}.'-]*(?:\s+[\p{L}][\p{L}.'-]*){0,2})"""
+        val quote = """\s*[:：]?\s*[“"']([^”"']{1,300})[”"']"""
         val patterns = listOf(
-            Regex(boundary + speaker + """\\s+(?:ने कहा|बोला|बोली|कहता है|कहती है)""" + quote),
+            Regex(boundary + speaker + """\s+(?:ने कहा|बोला|बोली|कहता है|कहती है)""" + quote),
             Regex(boundary + speaker + quote)
         )
         for (pattern in patterns) {
@@ -267,7 +267,7 @@ class MainActivity : Activity() {
             (0 until lines.length()).mapNotNull { lines.optJSONObject(it)?.optString("speaker")?.trim()?.takeIf { name -> name.isNotEmpty() } }.distinct().size
         } ?: 0
         val detectedLines = p.optJSONArray("dialogues")?.length() ?: 0
-        currentContent.addView(label("कहानी से पहचाने गए पात्र: $detectedNames • संवाद: $detectedLines", 14f))
+        currentContent.addView(label("संवाद बोलने वाले पहचाने गए पात्र: $detectedNames • संवाद: $detectedLines", 14f))
         if (count > 0 && detectedLines == 0) {
             currentContent.addView(label("नोट: संवाद अपने-आप नहीं पहचाने गए। उदाहरण: आरव ने कहा: \"चलो चलते हैं।\" पहचान अभी सामान्य लिखावट के नियमों पर आधारित है।", 13f))
         }
