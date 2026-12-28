@@ -167,17 +167,24 @@ class MainActivity : Activity() {
     private fun extractStoryDetails(text: String): Pair<List<String>, JSONArray> {
         val names = linkedSetOf<String>()
         val dialogues = JSONArray()
+        val seen = linkedSetOf<String>()
+        // Speaker labels are deliberately limited to one to three words and must
+        // begin at a sentence/line boundary, reducing accidental capture of prose.
+        val boundary = """(?:^|[.!?।,;:\\n]\\s*)"""
+        val speaker = """([\\p{L}][\\p{L}.'-]*(?:\\s+[\\p{L}][\\p{L}.'-]*){0,2})"""
+        val quote = """\\s*[:：]?\\s*[“"']([^”"']{1,300})[”"']"""
         val patterns = listOf(
-            Regex("""([\p{L}][\p{L} .'-]{0,28}?)\s+(?:ने कहा|बोला|बोली|कहता है|कहती है)\s*[:：]?\s*[“"']([^”"']{1,300})[”"']"""),
-            Regex("""([\p{L}][\p{L} .'-]{0,28}?)\s*[:：]\s*[“"']([^”"']{1,300})[”"']""")
+            Regex(boundary + speaker + """\\s+(?:ने कहा|बोला|बोली|कहता है|कहती है)""" + quote),
+            Regex(boundary + speaker + quote)
         )
         for (pattern in patterns) {
             for (match in pattern.findAll(text)) {
-                val speaker = match.groupValues[1].trim().trim('.', ',', '।', ' ')
+                val name = match.groupValues[1].trim().trim('.', ',', '।', ' ')
                 val words = match.groupValues[2].trim()
-                if (speaker.isNotEmpty() && words.isNotEmpty()) {
-                    names.add(speaker)
-                    dialogues.put(JSONObject().put("speaker", speaker).put("text", words).put("source", "story-parser"))
+                val key = name.lowercase(Locale.ROOT) + "|" + words
+                if (name.isNotEmpty() && words.isNotEmpty() && seen.add(key)) {
+                    names.add(name)
+                    dialogues.put(JSONObject().put("speaker", name).put("text", words).put("source", "story-parser"))
                 }
             }
         }
