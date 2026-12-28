@@ -199,6 +199,16 @@ class MainActivity : Activity() {
         return "सीन ${index + 1}: " + summary.ifBlank { "कहानी का दृश्य" }
     }
 
+    private fun extractCharacterLook(text: String, name: String): String {
+        // Only keep explicit nearby descriptions; avoid inventing visual traits.
+        val escaped = Regex.escape(name)
+        val parenthetical = Regex(escaped + """\\s*[（(]([^）)]{2,100})[）)]""", RegexOption.IGNORE_CASE)
+        val match = parenthetical.find(text)
+        if (match != null) return match.groupValues[1].trim()
+        val clothing = Regex(escaped + """\\s+((?:लाल|नीली|नीला|हरा|हरी|काली|काला|सफेद|पीली|पीला|भूरी|भूरा)\\s+(?:कमीज़|कुर्ता|साड़ी|कपड़े|ड्रेस|शर्ट|पैंट)[^।,!;]{0,45})""", RegexOption.IGNORE_CASE)
+        return clothing.find(text)?.groupValues?.get(1)?.trim().orEmpty()
+    }
+
     private fun extractStoryDetails(text: String): Pair<List<String>, JSONArray> {
         val names = linkedSetOf<String>()
         val dialogues = JSONArray()
@@ -296,6 +306,12 @@ class MainActivity : Activity() {
                     scenes.put(JSONObject().put("title", "सीन 1")
                         .put("description", text).put("characterNames", sceneNames))
                 }
+                val detectedLooks = JSONObject()
+                parsed.first.forEach { candidate ->
+                    val look = extractCharacterLook(text, candidate)
+                    if (look.isNotBlank()) detectedLooks.put(candidate, look)
+                }
+                p.put("detectedCharacterLooks", detectedLooks)
                 p.put("detectedCharacterCandidates", JSONArray(parsed.first))
                 p.put("dialogues", parsed.second)
                 p.put("storyParseNote", "basic-pattern-parser")
@@ -322,13 +338,15 @@ class MainActivity : Activity() {
                 val exists = (0 until savedCharacters.length()).any { j ->
                     savedCharacters.optJSONObject(j)?.optString("name")?.trim()?.equals(candidateName, ignoreCase = true) == true
                 }
+                val lookHint = p.optJSONObject("detectedCharacterLooks")?.optString(candidateName).orEmpty()
                 currentContent.addView(label("• $candidateName" + if (exists) "  ✓ पहले से जोड़ा है" else "", 14f))
+                if (lookHint.isNotBlank()) currentContent.addView(label("कहानी में दिखावट: $lookHint", 13f))
                 if (!exists) button("＋ $candidateName को कैरेक्टर में जोड़ें") {
                     val updated = p.optJSONArray("characters") ?: JSONArray().also { p.put("characters", it) }
                     val duplicate = (0 until updated.length()).any { j ->
                         updated.optJSONObject(j)?.optString("name")?.trim()?.equals(candidateName, ignoreCase = true) == true
                     }
-                    if (!duplicate) updated.put(JSONObject().put("name", candidateName).put("role", "").put("look", ""))
+                    if (!duplicate) updated.put(JSONObject().put("name", candidateName).put("role", "").put("look", lookHint))
                     saveProjects()
                     showProject(p)
                 }
