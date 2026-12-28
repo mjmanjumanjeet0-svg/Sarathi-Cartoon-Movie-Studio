@@ -828,6 +828,30 @@ class MainActivity : Activity() {
         return notes
     }
 
+    private fun auditCharacterSceneFlow(scenes: JSONArray, index: Int): List<String> {
+        val current = scenes.optJSONObject(index)?.optJSONArray("characterNames") ?: JSONArray()
+        val currentNames = (0 until current.length()).map { current.optString(it).trim() }
+            .filter { it.isNotBlank() }.distinct()
+        if (currentNames.isEmpty()) return listOf("कैरेक्टर क्रम: इस सीन में कैरेक्टर सूची खाली है।")
+        val previous = scenes.optJSONObject(index - 1)?.optJSONArray("characterNames") ?: JSONArray()
+        val previousNames = (0 until previous.length()).map { previous.optString(it).trim() }.toSet()
+        val appearedEarlier = mutableSetOf<String>()
+        for (sceneIndex in 0 until index) {
+            val names = scenes.optJSONObject(sceneIndex)?.optJSONArray("characterNames") ?: continue
+            for (nameIndex in 0 until names.length()) {
+                names.optString(nameIndex).trim().takeIf { it.isNotBlank() }?.let { appearedEarlier.add(it) }
+            }
+        }
+        val firstTime = currentNames.filter { it !in appearedEarlier }
+        val returning = currentNames.filter { it in appearedEarlier && it !in previousNames }
+        val continuing = currentNames.filter { it in previousNames }
+        val notes = mutableListOf<String>()
+        if (firstTime.isNotEmpty()) notes.add("पहली बार आने वाले कैरेक्टर: " + firstTime.joinToString(", "))
+        if (returning.isNotEmpty()) notes.add("पहले आ चुके, अब लौटे कैरेक्टर: " + returning.joinToString(", "))
+        if (continuing.isNotEmpty()) notes.add("पिछले सीन से जारी कैरेक्टर: " + continuing.joinToString(", "))
+        return notes
+    }
+
     private fun auditSceneContinuity(scene: JSONObject): List<String> {
         val notes = mutableListOf<String>()
         val assigned = scene.optJSONArray("characterNames") ?: JSONArray()
@@ -883,6 +907,7 @@ class MainActivity : Activity() {
             out.append("सीन ").append(i + 1).append(": ").append(scene.optString("title")).append("\n")
             out.append(describeSceneSequence(scenes, i)).append("\n")
             auditSceneSettingContinuity(scenes, i).forEach { out.append(it).append("\n") }
+            auditCharacterSceneFlow(scenes, i).forEach { out.append(it).append("\n") }
             out.append("समय: ").append(scene.optInt("plannedDurationSeconds", 0)).append(" सेकंड\n")
             out.append("कहानी: ").append(description).append("\n")
             auditSceneNotes(p, scene).forEach { out.append(it).append("\n") }
@@ -925,6 +950,7 @@ class MainActivity : Activity() {
             val continuityNotes = auditSceneContinuity(s).joinToString("\n")
             val sequenceNote = describeSceneSequence(scenes, i)
             val settingNotes = auditSceneSettingContinuity(scenes, i).joinToString("\n")
+            val characterFlowNotes = auditCharacterSceneFlow(scenes, i).joinToString("\n")
             val productionNotes = listOf(
                 suggestCharacterAction(description),
                 suggestVisualFocus(description),
@@ -935,7 +961,7 @@ class MainActivity : Activity() {
                 suggestMusicMood(description),
                 suggestSceneTransition(description)
             ).joinToString("\n")
-            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${description}\n\n${sequenceNote}\n${settingNotes}\n${auditNotes}\n${continuityNotes}\n\n${productionNotes}"))
+            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${description}\n\n${sequenceNote}\n${settingNotes}\n${characterFlowNotes}\n${auditNotes}\n${continuityNotes}\n\n${productionNotes}"))
             val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
             if(i>0) row.addView(Button(this).apply { text="↑ ऊपर"; isAllCaps=false; setOnClickListener { moveScene(p,i,i-1) } },LinearLayout.LayoutParams(0,-2,1f))
             if(i<scenes.length()-1) row.addView(Button(this).apply { text="↓ नीचे"; isAllCaps=false; setOnClickListener { moveScene(p,i,i+1) } },LinearLayout.LayoutParams(0,-2,1f))
