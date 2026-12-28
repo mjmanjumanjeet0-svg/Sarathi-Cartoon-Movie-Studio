@@ -697,7 +697,16 @@ class MainActivity : Activity() {
         else currentContent.addView(label("कुल नियोजित अवधि: ${plannedTotal / 60} मिनट ${plannedTotal % 60} सेकंड। हर सीन को कम-से-कम 10 सेकंड मिलेंगे; बाकी समय कहानी और संवाद के हिसाब से बाँटा जाएगा। यह योजना है; MP4 प्रीव्यू अभी हर सीन को 3 सेकंड दिखाता है।", 14f))
         for(i in 0 until scenes.length()) {
             val s=scenes.optJSONObject(i) ?: continue
-            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${s.optString("description")}"))
+            val description = s.optString("description")
+            val productionNotes = listOf(
+                suggestCharacterAction(description),
+                suggestVisualFocus(description),
+                suggestShotDirection(description),
+                suggestSceneLook(description),
+                suggestMusicMood(description),
+                suggestSceneTransition(description)
+            ).joinToString("\\n")
+            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\\n${description}\\n\\n${productionNotes}"))
             val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
             if(i>0) row.addView(Button(this).apply { text="↑ ऊपर"; isAllCaps=false; setOnClickListener { moveScene(p,i,i-1) } },LinearLayout.LayoutParams(0,-2,1f))
             if(i<scenes.length()-1) row.addView(Button(this).apply { text="↓ नीचे"; isAllCaps=false; setOnClickListener { moveScene(p,i,i+1) } },LinearLayout.LayoutParams(0,-2,1f))
