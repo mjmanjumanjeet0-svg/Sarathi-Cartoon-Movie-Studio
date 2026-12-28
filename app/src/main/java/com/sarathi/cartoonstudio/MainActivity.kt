@@ -710,6 +710,23 @@ class MainActivity : Activity() {
         p.put("scenes",updated); saveProjects(); showTimeline(p)
     }
 
+    private fun suggestShotDirection(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        return when {
+            listOf("दौड़", "भाग", "chase", "running", "दौड़ता", "दौड़ती").any { t.contains(it) } ->
+                "कैमरा सुझाव: पात्र के साथ साइड ट्रैकिंग शॉट; गति दिखाने के लिए हल्का वाइड फ्रेम।"
+            listOf("बात", "संवाद", "कहा", "पूछा", "dialogue", "talk", "बोला").any { t.contains(it) } ->
+                "कैमरा सुझाव: बोलने वाले पात्र का मीडियम क्लोज-अप; जवाब पर दूसरे पात्र का रिएक्शन शॉट।"
+            listOf("पहाड़", "जंगल", "शहर", "गाँव", "समुद्र", "mountain", "forest", "city", "village", "ocean").any { t.contains(it) } ->
+                "कैमरा सुझाव: जगह दिखाने के लिए एस्टैब्लिशिंग वाइड शॉट; फिर धीरे-धीरे पात्र की ओर बढ़ें।"
+            listOf("रोया", "दुख", "उदास", "sad", "cry").any { t.contains(it) } ->
+                "कैमरा सुझाव: भाव दिखाने के लिए स्थिर क्लोज-अप और धीमा पुश-इन।"
+            listOf("लड़ाई", "युद्ध", "टकराव", "fight", "battle").any { t.contains(it) } ->
+                "कैमरा सुझाव: दोनों पात्रों का वाइड शॉट; एक्शन साफ दिखाने के लिए स्थिर फ्रेम।"
+            else -> "कैमरा सुझाव: पहले वाइड शॉट से जगह दिखाएँ, फिर पात्र और गतिविधि पर मीडियम शॉट लें।"
+        }
+    }
+
     private fun showStoryboard() {
         val p = getActive()
         base("स्टोरीबोर्ड", p?.optString("name") ?: "पहले प्रोजेक्ट बनाएँ")
@@ -732,7 +749,8 @@ class MainActivity : Activity() {
                     val line = sceneLines.optJSONObject(d)
                     (line?.optString("speaker") ?: "कैरेक्टर") + ": " + (line?.optString("text") ?: "")
                 } else ""
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText
+                val shotSuggestion = suggestShotDirection(s.optString("description"))
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + shotSuggestion
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
