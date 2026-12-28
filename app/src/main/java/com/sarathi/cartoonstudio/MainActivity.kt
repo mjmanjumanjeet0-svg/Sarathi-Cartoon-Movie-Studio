@@ -790,6 +790,44 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun auditSceneSettingContinuity(scenes: JSONArray, index: Int): List<String> {
+        if (index <= 0) return listOf("स्थान/समय जाँच: पहला सीन है।")
+        val previous = scenes.optJSONObject(index - 1)?.optString("description").orEmpty().lowercase(Locale.ROOT)
+        val current = scenes.optJSONObject(index)?.optString("description").orEmpty().lowercase(Locale.ROOT)
+        fun detect(text: String, groups: List<Pair<String, List<String>>>): String? =
+            groups.firstOrNull { group -> group.second.any { text.contains(it) } }?.first
+        val places = listOf(
+            "जंगल" to listOf("जंगल", "वन", "forest"),
+            "गाँव" to listOf("गाँव", "गांव", "village"),
+            "शहर" to listOf("शहर", "city"),
+            "घर" to listOf("घर", "मकान", "house", "home"),
+            "स्कूल" to listOf("स्कूल", "विद्यालय", "school"),
+            "बाजार" to listOf("बाजार", "बाज़ार", "market"),
+            "पहाड़" to listOf("पहाड़", "पर्वत", "mountain"),
+            "नदी" to listOf("नदी", "river"),
+            "समुद्र" to listOf("समुद्र", "समुद्र तट", "beach", "ocean", "sea")
+        )
+        val times = listOf(
+            "सुबह" to listOf("सुबह", "भोर", "morning", "sunrise", "dawn"),
+            "दोपहर" to listOf("दोपहर", "noon", "afternoon"),
+            "शाम" to listOf("शाम", "सूर्यास्त", "evening", "sunset"),
+            "रात" to listOf("रात", "आधी रात", "night", "midnight")
+        )
+        val oldPlace = detect(previous, places)
+        val newPlace = detect(current, places)
+        val oldTime = detect(previous, times)
+        val newTime = detect(current, times)
+        val notes = mutableListOf<String>()
+        if (oldPlace != null && newPlace != null && oldPlace != newPlace) {
+            notes.add("स्थान बदला दिख रहा है: $oldPlace → $newPlace। कहानी में यात्रा/स्थान बदलने का संकेत जाँचें।")
+        }
+        if (oldTime != null && newTime != null && oldTime != newTime) {
+            notes.add("समय बदला दिख रहा है: $oldTime → $newTime। समय-क्रम कहानी के अनुसार है या नहीं जाँचें।")
+        }
+        if (notes.isEmpty()) notes.add("स्थान/समय जाँच: पिछले सीन से कोई स्पष्ट बदलाव नहीं मिला; यह नियम-आधारित जाँच है।")
+        return notes
+    }
+
     private fun auditSceneContinuity(scene: JSONObject): List<String> {
         val notes = mutableListOf<String>()
         val assigned = scene.optJSONArray("characterNames") ?: JSONArray()
@@ -844,6 +882,7 @@ class MainActivity : Activity() {
             val description = scene.optString("description")
             out.append("सीन ").append(i + 1).append(": ").append(scene.optString("title")).append("\n")
             out.append(describeSceneSequence(scenes, i)).append("\n")
+            auditSceneSettingContinuity(scenes, i).forEach { out.append(it).append("\n") }
             out.append("समय: ").append(scene.optInt("plannedDurationSeconds", 0)).append(" सेकंड\n")
             out.append("कहानी: ").append(description).append("\n")
             auditSceneNotes(p, scene).forEach { out.append(it).append("\n") }
@@ -885,6 +924,7 @@ class MainActivity : Activity() {
             val auditNotes = auditSceneNotes(p, s).joinToString("\n")
             val continuityNotes = auditSceneContinuity(s).joinToString("\n")
             val sequenceNote = describeSceneSequence(scenes, i)
+            val settingNotes = auditSceneSettingContinuity(scenes, i).joinToString("\n")
             val productionNotes = listOf(
                 suggestCharacterAction(description),
                 suggestVisualFocus(description),
@@ -895,7 +935,7 @@ class MainActivity : Activity() {
                 suggestMusicMood(description),
                 suggestSceneTransition(description)
             ).joinToString("\n")
-            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${description}\n\n${sequenceNote}\n${auditNotes}\n${continuityNotes}\n\n${productionNotes}"))
+            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${description}\n\n${sequenceNote}\n${settingNotes}\n${auditNotes}\n${continuityNotes}\n\n${productionNotes}"))
             val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
             if(i>0) row.addView(Button(this).apply { text="↑ ऊपर"; isAllCaps=false; setOnClickListener { moveScene(p,i,i-1) } },LinearLayout.LayoutParams(0,-2,1f))
             if(i<scenes.length()-1) row.addView(Button(this).apply { text="↓ नीचे"; isAllCaps=false; setOnClickListener { moveScene(p,i,i+1) } },LinearLayout.LayoutParams(0,-2,1f))
