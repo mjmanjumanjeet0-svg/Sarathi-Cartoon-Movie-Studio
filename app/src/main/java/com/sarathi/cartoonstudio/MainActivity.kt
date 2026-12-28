@@ -727,6 +727,35 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun suggestSceneLook(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        val lighting = when {
+            listOf("रात", "अंधेरा", "night", "dark").any { t.contains(it) } ->
+                "रोशनी: रात का नीला/हल्का चाँदनी वाला प्रकाश।"
+            listOf("सुबह", "सूर्योदय", "sunrise", "morning").any { t.contains(it) } ->
+                "रोशनी: सुबह की नरम सुनहरी रोशनी।"
+            listOf("शाम", "सूर्यास्त", "sunset", "evening").any { t.contains(it) } ->
+                "रोशनी: सूर्यास्त की गर्म नारंगी रोशनी।"
+            listOf("बारिश", "वर्षा", "rain", "storm").any { t.contains(it) } ->
+                "रोशनी: बादलों वाली ठंडी, मुलायम रोशनी।"
+            else -> "रोशनी: दृश्य के अनुसार प्राकृतिक संतुलित रोशनी।"
+        }
+        val ambience = when {
+            listOf("जंगल", "पेड़", "forest", "trees").any { t.contains(it) } ->
+                "माहौल की ध्वनि: हल्की हवा और पक्षियों की आवाज़।"
+            listOf("समुद्र", "नदी", "झील", "ocean", "river", "lake").any { t.contains(it) } ->
+                "माहौल की ध्वनि: पानी की हल्की लहरें।"
+            listOf("बारिश", "वर्षा", "rain").any { t.contains(it) } ->
+                "माहौल की ध्वनि: हल्की बारिश और दूर की गरज।"
+            listOf("शहर", "बाजार", "सड़क", "city", "market", "street").any { t.contains(it) } ->
+                "माहौल की ध्वनि: हल्की शहर/बाजार की पृष्ठभूमि।"
+            listOf("गाँव", "खेत", "village", "farm").any { t.contains(it) } ->
+                "माहौल की ध्वनि: हवा और दूर के ग्रामीण परिवेश की आवाज़ें।"
+            else -> "माहौल की ध्वनि: दृश्य के अनुरूप हल्की पृष्ठभूमि ध्वनि।"
+        }
+        return lighting + "\n" + ambience
+    }
+
     private fun showStoryboard() {
         val p = getActive()
         base("स्टोरीबोर्ड", p?.optString("name") ?: "पहले प्रोजेक्ट बनाएँ")
@@ -750,7 +779,8 @@ class MainActivity : Activity() {
                     (line?.optString("speaker") ?: "कैरेक्टर") + ": " + (line?.optString("text") ?: "")
                 } else ""
                 val shotSuggestion = suggestShotDirection(s.optString("description"))
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + shotSuggestion
+                val sceneLook = suggestSceneLook(s.optString("description"))
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + shotSuggestion + "\n" + sceneLook
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
