@@ -263,6 +263,14 @@ class MainActivity : Activity() {
         }
         val count = p.optJSONArray("scenes")?.length() ?: 0
         currentContent.addView(label(if (count == 0) "अभी सीन नहीं बने हैं।" else "आपकी कहानी में $count सीन हैं।", 15f))
+        val detectedNames = p.optJSONArray("dialogues")?.let { lines ->
+            (0 until lines.length()).mapNotNull { lines.optJSONObject(it)?.optString("speaker")?.trim()?.takeIf { name -> name.isNotEmpty() } }.distinct().size
+        } ?: 0
+        val detectedLines = p.optJSONArray("dialogues")?.length() ?: 0
+        currentContent.addView(label("कहानी से पहचाने गए पात्र: $detectedNames • संवाद: $detectedLines", 14f))
+        if (count > 0 && detectedLines == 0) {
+            currentContent.addView(label("नोट: संवाद अपने-आप नहीं पहचाने गए। उदाहरण: आरव ने कहा: \"चलो चलते हैं।\" पहचान अभी सामान्य लिखावट के नियमों पर आधारित है।", 13f))
+        }
         if (count > 0) button("सीन देखें और बदलें") {
             val scenes = p.optJSONArray("scenes") ?: JSONArray()
             val labels = Array(scenes.length()) { i ->
