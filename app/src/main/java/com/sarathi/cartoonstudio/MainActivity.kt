@@ -214,7 +214,7 @@ class MainActivity : Activity() {
             .map { it.trim() }.filter { it.length > 12 }
         if (sentences.isEmpty()) return emptyList()
         val transition = Regex(
-            """^(?:फिर|इसके बाद|उसके बाद|तभी|उसी समय|कुछ देर बाद|थोड़ी देर बाद|अगले दिन|अगली सुबह|सुबह|शाम|रात|लेकिन|हालाँकि|इस बीच|आखिरकार|दूसरी ओर|next day|after that|then|meanwhile|later|however|finally|the next morning)\b""",
+            """^(?:फिर|इसके बाद|उसके बाद|तभी|उसी समय|कुछ देर बाद|थोड़ी देर बाद|अगले दिन|अगली सुबह|सुबह|शाम|रात|लेकिन|हालाँकि|इस बीच|आखिरकार|दूसरी ओर|next day|after that|then|meanwhile|later|however|finally|the next morning)(?:\s|[,،:：-])""",
             RegexOption.IGNORE_CASE
         )
         val scenes = mutableListOf<String>()
