@@ -727,6 +727,23 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun suggestVisualFocus(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        return when {
+            listOf("दरवाजा", "खिड़की", "door", "window").any { t.contains(it) } ->
+                "दृश्य का मुख्य फोकस: दरवाज़ा/खिड़की और उसे इस्तेमाल करता पात्र साफ दिखे।"
+            listOf("पत्र", "किताब", "चिट्ठी", "नक्शा", "book", "letter", "map").any { t.contains(it) } ->
+                "दृश्य का मुख्य फोकस: जरूरी वस्तु का क्लोज-अप, फिर उसे देखते पात्र का चेहरा।"
+            listOf("चेहरा", "आँख", "मुस्कुर", "रोया", "face", "eyes", "smile").any { t.contains(it) } ->
+                "दृश्य का मुख्य फोकस: पात्र के चेहरे के भाव स्पष्ट दिखाएँ।"
+            listOf("दौड़", "भाग", "चलता", "चलती", "running", "walk").any { t.contains(it) } ->
+                "दृश्य का मुख्य फोकस: पात्र का पूरा शरीर और उसकी चलने/दौड़ने की दिशा दिखाएँ।"
+            listOf("उठाया", "पकड़ा", "खोला", "रखा", "picked", "opened", "held").any { t.contains(it) } ->
+                "दृश्य का मुख्य फोकस: हाथ की गतिविधि और संबंधित वस्तु एक ही फ्रेम में दिखाएँ।"
+            else -> "दृश्य का मुख्य फोकस: कहानी में इस पल सबसे जरूरी पात्र और उसकी गतिविधि को साफ रखें।"
+        }
+    }
+
     private fun suggestSceneLook(description: String): String {
         val t = description.lowercase(Locale.ROOT)
         val lighting = when {
@@ -780,7 +797,8 @@ class MainActivity : Activity() {
                 } else ""
                 val shotSuggestion = suggestShotDirection(s.optString("description"))
                 val sceneLook = suggestSceneLook(s.optString("description"))
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + shotSuggestion + "\n" + sceneLook
+                val visualFocus = suggestVisualFocus(s.optString("description"))
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
