@@ -727,6 +727,23 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun suggestCharacterAction(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        return when {
+            listOf("दौड़", "भाग", "running", "chase").any { t.contains(it) } ->
+                "पात्र की गतिविधि: शरीर को आगे झुकाकर दौड़ने की दिशा में स्वाभाविक कदम दिखाएँ।"
+            listOf("बैठ", "कुर्सी", "बैठा", "बैठी", "sit", "sitting").any { t.contains(it) } ->
+                "पात्र की गतिविधि: बैठने की मुद्रा और दूसरे पात्र/वस्तु की ओर ध्यान दिखाएँ।"
+            listOf("देखा", "निहार", "देखती", "देखता", "look", "watch").any { t.contains(it) } ->
+                "पात्र की गतिविधि: पहले नजर लक्ष्य की ओर जाए, फिर चेहरा उसी दिशा में मुड़े।"
+            listOf("कहा", "बोला", "पूछा", "जवाब", "said", "asked", "replied").any { t.contains(it) } ->
+                "पात्र की गतिविधि: बोलते समय हल्के चेहरे के भाव और स्वाभाविक हाथ के इशारे रखें।"
+            listOf("उठाया", "पकड़ा", "खोला", "रखा", "picked", "held", "opened").any { t.contains(it) } ->
+                "पात्र की गतिविधि: हाथ वस्तु तक पहुँचे, उसे पकड़े और काम पूरा करे—गतिविधि स्पष्ट दिखाएँ।"
+            else -> "पात्र की गतिविधि: कहानी में लिखे काम को साफ, क्रमबद्ध और स्वाभाविक रूप से दिखाएँ।"
+        }
+    }
+
     private fun suggestVisualFocus(description: String): String {
         val t = description.lowercase(Locale.ROOT)
         return when {
@@ -798,7 +815,8 @@ class MainActivity : Activity() {
                 val shotSuggestion = suggestShotDirection(s.optString("description"))
                 val sceneLook = suggestSceneLook(s.optString("description"))
                 val visualFocus = suggestVisualFocus(s.optString("description"))
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook
+                val characterAction = suggestCharacterAction(s.optString("description"))
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
