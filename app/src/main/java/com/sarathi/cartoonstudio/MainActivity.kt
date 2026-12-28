@@ -447,7 +447,11 @@ class MainActivity : Activity() {
         val desc = field("सीन में क्या होगा?", "", 4)
         val characterNames = field("इस सीन के कैरेक्टर के नाम (कॉमा से अलग)")
         val choose = Button(this).apply { text = "सेव कैरेक्टर की सूची से चुनें"; isAllCaps = false; setOnClickListener { chooseSceneCharacters(p, characterNames) } }
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose) }
+        val appearanceNotes = scene.optJSONObject("characterAppearanceNotes") ?: JSONObject()
+        val continuityText = if (appearanceNotes.length() == 0) "इस सीन के पात्रों की दिखावट का विवरण कहानी में नहीं मिला।" else
+            appearanceNotes.keys().asSequence().map { name -> "$name: ${appearanceNotes.optString(name)}" }.joinToString("\\n")
+        val continuity = label("कैरेक्टर की पहचान बनाए रखें:\\n$continuityText", 13f)
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4); addView(title); addView(desc); addView(characterNames); addView(choose); addView(continuity) }
         AlertDialog.Builder(this).setTitle("नया सीन").setView(box)
             .setNegativeButton("रद्द", null)
             .setPositiveButton("सेव करें") { _, _ ->
@@ -485,7 +489,15 @@ class MainActivity : Activity() {
                 if (t.isNotEmpty()) {
                     val names = JSONArray()
                     characterNames.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct().forEach { names.put(it) }
+                    val refreshedAppearance = JSONObject()
+                    val detectedLooks = p.optJSONObject("detectedCharacterLooks") ?: JSONObject()
+                    for (nameIndex in 0 until names.length()) {
+                        val characterName = names.optString(nameIndex)
+                        val look = detectedLooks.optString(characterName)
+                        if (look.isNotBlank()) refreshedAppearance.put(characterName, look)
+                    }
                     scene.put("title", t).put("description", desc.text.toString()).put("characterNames", names)
+                        .put("characterAppearanceNotes", refreshedAppearance)
                     saveProjects(); showProject(p)
                 } else Toast.makeText(this, "सीन का नाम लिखें", Toast.LENGTH_SHORT).show()
             }.show()
