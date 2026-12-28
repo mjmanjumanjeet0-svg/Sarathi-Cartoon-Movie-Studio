@@ -209,6 +209,28 @@ class MainActivity : Activity() {
         return clothing.find(text)?.groupValues?.get(1)?.trim().orEmpty()
     }
 
+    private fun splitStoryIntoSceneParts(story: String): List<String> {
+        val sentences = story.split(Regex("(?<=[.!?।])\\s+|\\n+"))
+            .map { it.trim() }.filter { it.length > 12 }
+        if (sentences.isEmpty()) return emptyList()
+        val transition = Regex(
+            """^(?:फिर|इसके बाद|उसके बाद|तभी|उसी समय|कुछ देर बाद|थोड़ी देर बाद|अगले दिन|अगली सुबह|सुबह|शाम|रात|लेकिन|हालाँकि|इस बीच|आखिरकार|दूसरी ओर|next day|after that|then|meanwhile|later|however|finally|the next morning)\b""",
+            RegexOption.IGNORE_CASE
+        )
+        val scenes = mutableListOf<String>()
+        var current = mutableListOf<String>()
+        for (sentence in sentences) {
+            val startsNewEvent = transition.containsMatchIn(sentence)
+            if (current.isNotEmpty() && (startsNewEvent || current.size >= 3)) {
+                scenes.add(current.joinToString(" "))
+                current = mutableListOf()
+            }
+            current.add(sentence)
+        }
+        if (current.isNotEmpty()) scenes.add(current.joinToString(" "))
+        return scenes
+    }
+
     private fun extractStoryDetails(text: String): Pair<List<String>, JSONArray> {
         val names = linkedSetOf<String>()
         val dialogues = JSONArray()
@@ -276,8 +298,7 @@ class MainActivity : Activity() {
                 p.put("story", text)
                 p.put("visualStyle", mode.selectedItem.toString())
                 p.put("mode", if (mode.selectedItemPosition == 2) "realistic" else "cartoon")
-                val parts = text.split(Regex("(?<=[.!?।])\\s+|\\n+"))
-                    .map { it.trim() }.filter { it.length > 12 }
+                val parts = splitStoryIntoSceneParts(text)
                 val parsed = extractStoryDetails(text)
                 val scenes = JSONArray()
                 parts.forEachIndexed { index, part ->
