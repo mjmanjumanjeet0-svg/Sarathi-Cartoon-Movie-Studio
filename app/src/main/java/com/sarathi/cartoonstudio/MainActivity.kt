@@ -174,7 +174,7 @@ class MainActivity : Activity() {
         val speaker = """([\p{L}][\p{L}.'-]*(?:\s+[\p{L}][\p{L}.'-]*){0,2})"""
         val quote = """\s*[:：]?\s*[“"']([^”"']{1,300})[”"']"""
         val patterns = listOf(
-            Regex(boundary + speaker + """\s+(?:ने कहा|बोला|बोली|कहता है|कहती है)""" + quote),
+            Regex(boundary + speaker + """\s+(?:ने\s+(?:कहा|पूछा|जवाब दिया|चिल्लाया|फुसफुसाया)|बोला|बोली|कहता है|कहती है|पूछा|जवाब दिया|said|says|asked|replied|shouted|whispered)""" + quote),
             Regex(boundary + speaker + quote)
         )
         for (pattern in patterns) {
