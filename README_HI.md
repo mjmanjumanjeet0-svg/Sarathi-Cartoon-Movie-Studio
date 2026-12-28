@@ -1,18 +1,28 @@
 # सारथी Cartoon Movie Studio
 
-यह एक नया Android starter scaffold है। यह v0.37 के पुराने पूर्ण स्रोत का विकल्प नहीं है; वह ZIP इस चैट में उपलब्ध नहीं थी।
+यह Android starter app है। यह अभी Google Flow जैसा वास्तविक AI video generator नहीं है।
 
-## अभी उपलब्ध
-- Kotlin Android app shell
-- प्रोजेक्ट लाइब्रेरी का शुरुआती होम स्क्रीन
-- GitHub Actions से Debug APK बनाने की workflow
+## मौजूदा ऐप में उपलब्ध
+- Kotlin Android app shell और प्रोजेक्ट लाइब्रेरी
+- कहानी लिखना और फोन में सेव करना
+- सीन जोड़ना, संपादित करना, हटाना और क्रम बदलना
+- कैरेक्टर विवरण और reference image चुनना
+- डायलॉग लिखना और फोन के Text-to-Speech से सुनना
+- AI फिल्म के लिए generation brief सेव करना (यह AI वीडियो जनरेट नहीं करता)
+- कैमरा शॉट की योजना
+- storyboard के text cards से basic MP4 preview
 
-## अभी अधूरा / परीक्षण बाकी
-- पुराने v0.37 के सभी Studio मॉड्यूल इस scaffold में शामिल नहीं हैं।
-- Android build और वास्तविक फोन परीक्षण अभी बाकी हैं।
+## v0.37 groundwork
+- Shot, Scene और MovieProject के Kotlin data models
+- adjacent shots में location, clothing और prop continuity की शुरुआती review warnings
+- ये नई classes अभी मौजूदा UI/timeline से जुड़ी नहीं हैं; integration अगला विकास चरण है।
 
-## APK बनाना
-GitHub में Actions खोलें, `Build Sarathi Cartoon Movie Studio APK` चुनें और `Run workflow` दबाएँ। सफल run के बाद Artifacts से APK लें।
+## सीमाएँ और परीक्षण
+- कोई AI image/video model या remote generation service जुड़ी नहीं है।
+- MP4 preview वास्तविक animation नहीं; हर scene को title/description card के रूप में दिखाता है।
+- APK build और Vivo Y16 पर installation/performance का सत्यापित परिणाम अभी उपलब्ध नहीं है।
+- प्रोजेक्ट डेटा app-private SharedPreferences में रहता है; अलग backup/restore UI अभी उपलब्ध नहीं है।
+- पुराने project data को सुरक्षित रखने के लिए बदलाव अलग branch `audit-fixes-v037` में किए जा रहे हैं; main branch को सीधे नहीं बदला गया।
 
-## Build retry
-2026-12-26: Trigger a fresh APK build after the previous artifact became unavailable.
+## APK build
+GitHub Actions में `Build Sarathi Cartoon Movie Studio APK` workflow को चलाएँ। सफल run के बाद Artifacts में debug APK मिलेगा।
