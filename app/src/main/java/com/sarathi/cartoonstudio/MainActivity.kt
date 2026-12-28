@@ -296,6 +296,7 @@ class MainActivity : Activity() {
                     scenes.put(JSONObject().put("title", "सीन 1")
                         .put("description", text).put("characterNames", sceneNames))
                 }
+                p.put("detectedCharacterCandidates", JSONArray(parsed.first))
                 p.put("dialogues", parsed.second)
                 p.put("storyParseNote", "basic-pattern-parser")
                 p.put("scenes", scenes)
@@ -310,6 +311,31 @@ class MainActivity : Activity() {
         val detectedNames = p.optJSONArray("dialogues")?.let { lines ->
             (0 until lines.length()).mapNotNull { lines.optJSONObject(it)?.optString("speaker")?.trim()?.takeIf { name -> name.isNotEmpty() } }.distinct().size
         } ?: 0
+        val candidateNames = p.optJSONArray("detectedCharacterCandidates") ?: JSONArray()
+        val savedCharacters = p.optJSONArray("characters") ?: JSONArray()
+        if (candidateNames.length() > 0) {
+            currentContent.addView(label("कहानी से मिले संभावित कैरेक्टर", 16f))
+            currentContent.addView(label("नाम अपने-आप पहचाने गए हैं; जाँच लें। सही नाम को कैरेक्टर सूची में जोड़ सकते हैं।", 13f))
+            for (i in 0 until candidateNames.length()) {
+                val candidateName = candidateNames.optString(i).trim()
+                if (candidateName.isBlank()) continue
+                val exists = (0 until savedCharacters.length()).any { j ->
+                    savedCharacters.optJSONObject(j)?.optString("name")?.trim()?.equals(candidateName, ignoreCase = true) == true
+                }
+                currentContent.addView(label("• $candidateName" + if (exists) "  ✓ पहले से जोड़ा है" else "", 14f))
+                if (!exists) button("＋ $candidateName को कैरेक्टर में जोड़ें") {
+                    val updated = p.optJSONArray("characters") ?: JSONArray().also { p.put("characters", it) }
+                    val duplicate = (0 until updated.length()).any { j ->
+                        updated.optJSONObject(j)?.optString("name")?.trim()?.equals(candidateName, ignoreCase = true) == true
+                    }
+                    if (!duplicate) updated.put(JSONObject().put("name", candidateName).put("role", "").put("look", ""))
+                    saveProjects()
+                    showProject(p)
+                }
+            }
+        } else if (count > 0) {
+            currentContent.addView(label("कहानी से कैरेक्टर के नाम साफ़ तौर पर नहीं मिले। कहानी में नाम के साथ काम लिखें, जैसे: आरव जंगल गया।", 13f))
+        }
         val detectedLines = p.optJSONArray("dialogues")?.length() ?: 0
         currentContent.addView(label("संवाद बोलने वाले पहचाने गए पात्र: $detectedNames • संवाद: $detectedLines", 14f))
         if (count > 0 && detectedLines == 0) {
