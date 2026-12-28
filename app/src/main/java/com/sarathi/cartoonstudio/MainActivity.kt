@@ -743,6 +743,8 @@ class MainActivity : Activity() {
             out.append(suggestCharacterAction(description)).append("\n")
             out.append(suggestVisualFocus(description)).append("\n")
             out.append(suggestShotDirection(description)).append("\n")
+            out.append(suggestSceneLocation(description)).append("\\n")
+            out.append(suggestTimeOfDay(description)).append("\\n")
             out.append(suggestSceneLook(description)).append("\n")
             out.append(suggestMusicMood(description)).append("\n")
             out.append(suggestSceneTransition(description)).append("\n\n")
@@ -766,6 +768,8 @@ class MainActivity : Activity() {
                 suggestCharacterAction(description),
                 suggestVisualFocus(description),
                 suggestShotDirection(description),
+                suggestSceneLocation(description),
+                suggestTimeOfDay(description),
                 suggestSceneLook(description),
                 suggestMusicMood(description),
                 suggestSceneTransition(description)
@@ -901,6 +905,39 @@ class MainActivity : Activity() {
                 "दृश्य का मुख्य फोकस: हाथ की गतिविधि और संबंधित वस्तु एक ही फ्रेम में दिखाएँ।"
             else -> "दृश्य का मुख्य फोकस: कहानी में इस पल सबसे जरूरी पात्र और उसकी गतिविधि को साफ रखें।"
         }
+    }
+
+    private fun suggestSceneLocation(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        val places = listOf(
+            "जंगल" to listOf("जंगल", "वन", "forest"),
+            "गाँव" to listOf("गाँव", "गांव", "village"),
+            "शहर" to listOf("शहर", "city"),
+            "बाजार" to listOf("बाजार", "बाज़ार", "market"),
+            "घर/कमरा" to listOf("घर", "कमरा", "आँगन", "room", "home", "house"),
+            "स्कूल" to listOf("स्कूल", "विद्यालय", "school"),
+            "पहाड़" to listOf("पहाड़", "पर्वत", "mountain"),
+            "नदी/तालाब" to listOf("नदी", "तालाब", "झील", "river", "lake", "pond"),
+            "समुद्र/समुद्र तट" to listOf("समुद्र", "समुद्र तट", "beach", "ocean", "sea"),
+            "खेत" to listOf("खेत", "farm", "field"),
+            "महल" to listOf("महल", "किला", "palace", "castle")
+        )
+        val found = places.firstOrNull { entry -> entry.second.any { t.contains(it) } }
+        return if (found != null) "जगह का सुझाव: ${found.first} (कहानी के शब्दों से पहचाना गया)।"
+        else "जगह का सुझाव: कहानी में जगह साफ नहीं मिली; सीन संपादित करके जगह जोड़ें।"
+    }
+
+    private fun suggestTimeOfDay(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        val time = when {
+            listOf("आधी रात", "midnight").any { t.contains(it) } -> "आधी रात"
+            listOf("सुबह", "भोर", "सूर्योदय", "morning", "sunrise", "dawn").any { t.contains(it) } -> "सुबह"
+            listOf("दोपहर", "noon", "afternoon").any { t.contains(it) } -> "दोपहर"
+            listOf("शाम", "सूर्यास्त", "evening", "sunset").any { t.contains(it) } -> "शाम"
+            listOf("रात", "अंधेरा", "night", "dark").any { t.contains(it) } -> "रात"
+            else -> "समय स्पष्ट नहीं"
+        }
+        return "समय: ${time} (कहानी के शब्दों से पहचाना गया)।"
     }
 
     private fun suggestSceneLook(description: String): String {
