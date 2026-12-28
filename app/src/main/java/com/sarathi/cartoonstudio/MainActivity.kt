@@ -727,6 +727,21 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun suggestSceneTransition(description: String): String {
+        val t = description.lowercase(Locale.ROOT)
+        return when {
+            listOf("अचानक", "तभी", "लेकिन", "मगर", "सामने", "suddenly", "but", "however").any { t.contains(it) } ->
+                "सीन बदलाव: कहानी के इस मोड़ पर छोटा कट रखें, ताकि घटना का असर साफ रहे।"
+            listOf("फिर", "इसके बाद", "अगले दिन", "सुबह", "बाद में", "then", "next day", "later").any { t.contains(it) } ->
+                "सीन बदलाव: समय आगे बढ़ने का संकेत देने के लिए सॉफ्ट फेड या छोटा टाइम-जंप रखें।"
+            listOf("जंगल", "शहर", "गाँव", "महल", "कमरा", "समुद्र", "forest", "city", "village", "castle", "room", "ocean").any { t.contains(it) } ->
+                "सीन बदलाव: नई जगह दिखाने के लिए पहले लोकेशन का छोटा वाइड शॉट रखें।"
+            listOf("सपना", "याद", "बीता हुआ", "dream", "memory", "flashback").any { t.contains(it) } ->
+                "सीन बदलाव: सपना/याद दिखाने के लिए हल्का फेड और अलग रंग-टोन रखें।"
+            else -> "सीन बदलाव: कहानी की गति के अनुसार साफ कट रखें; अनावश्यक ट्रांज़िशन न जोड़ें।"
+        }
+    }
+
     private fun suggestCharacterAction(description: String): String {
         val t = description.lowercase(Locale.ROOT)
         return when {
@@ -816,7 +831,8 @@ class MainActivity : Activity() {
                 val sceneLook = suggestSceneLook(s.optString("description"))
                 val visualFocus = suggestVisualFocus(s.optString("description"))
                 val characterAction = suggestCharacterAction(s.optString("description"))
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook
+                val transition = suggestSceneTransition(s.optString("description"))
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook + "\n" + transition
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
