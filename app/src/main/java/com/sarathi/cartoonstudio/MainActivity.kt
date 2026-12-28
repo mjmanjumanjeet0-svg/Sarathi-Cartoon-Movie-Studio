@@ -696,7 +696,7 @@ class MainActivity : Activity() {
         out.append("नियोजित अवधि: ").append(totalSeconds / 60).append(" मिनट ")
             .append(totalSeconds % 60).append(" सेकंड\n")
         out.append("नोट: यह निर्माण योजना है, तैयार AI वीडियो नहीं।\n\n")
-        out.append("मूल कहानी:\\n").append(p.optString("story", "कहानी उपलब्ध नहीं है")).append("\\n\\n")
+        out.append("मूल कहानी:\n").append(p.optString("story", "कहानी उपलब्ध नहीं है")).append("\n\n")
         for (i in 0 until scenes.length()) {
             val scene = scenes.optJSONObject(i) ?: continue
             val description = scene.optString("description")
