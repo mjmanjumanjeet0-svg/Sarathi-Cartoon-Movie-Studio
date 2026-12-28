@@ -771,6 +771,27 @@ class MainActivity : Activity() {
         button("वापस") { showProject(p) }
     }
 
+    private fun auditSceneContinuity(scene: JSONObject): List<String> {
+        val notes = mutableListOf<String>()
+        val assigned = scene.optJSONArray("characterNames") ?: JSONArray()
+        val assignedNames = (0 until assigned.length()).map { assigned.optString(it).trim() }
+            .filter { it.isNotBlank() }.toSet()
+        val dialogues = scene.optJSONArray("dialogues") ?: JSONArray()
+        val unassignedSpeakers = (0 until dialogues.length()).mapNotNull { index ->
+            dialogues.optJSONObject(index)?.optString("speaker")?.trim()?.takeIf { it.isNotBlank() && it !in assignedNames }
+        }.distinct()
+        if (unassignedSpeakers.isNotEmpty()) {
+            notes.add("कहानी-जाँच: डायलॉग बोलने वाले कैरेक्टर इस सीन की सूची में नहीं हैं — " + unassignedSpeakers.joinToString(", "))
+        }
+        val appearance = scene.optJSONObject("characterAppearanceNotes") ?: JSONObject()
+        val missingAppearance = assignedNames.filter { name -> appearance.optString(name).isBlank() }
+        if (missingAppearance.isNotEmpty()) {
+            notes.add("पहचान-जाँच: इन पात्रों की दिखावट का नोट इस सीन में उपलब्ध नहीं — " + missingAppearance.joinToString(", "))
+        }
+        if (notes.isEmpty()) notes.add("कहानी-जाँच: डायलॉग और कैरेक्टर सूची में कोई साफ़ अंतर नहीं मिला।")
+        return notes
+    }
+
     private fun auditSceneNotes(p: JSONObject, scene: JSONObject): List<String> {
         val notes = mutableListOf<String>()
         val title = scene.optString("title").trim()
@@ -806,6 +827,7 @@ class MainActivity : Activity() {
             out.append("समय: ").append(scene.optInt("plannedDurationSeconds", 0)).append(" सेकंड\n")
             out.append("कहानी: ").append(description).append("\n")
             auditSceneNotes(p, scene).forEach { out.append(it).append("\n") }
+            auditSceneContinuity(scene).forEach { out.append(it).append("\n") }
             val names = scene.optJSONArray("characterNames") ?: JSONArray()
             if (names.length() > 0) {
                 out.append("कैरेक्टर: ")
@@ -841,6 +863,7 @@ class MainActivity : Activity() {
             val s=scenes.optJSONObject(i) ?: continue
             val description = s.optString("description")
             val auditNotes = auditSceneNotes(p, s).joinToString("\n")
+            val continuityNotes = auditSceneContinuity(s).joinToString("\n")
             val productionNotes = listOf(
                 suggestCharacterAction(description),
                 suggestVisualFocus(description),
@@ -851,7 +874,7 @@ class MainActivity : Activity() {
                 suggestMusicMood(description),
                 suggestSceneTransition(description)
             ).joinToString("\n")
-            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${description}\n\n${auditNotes}\n\n${productionNotes}"))
+            currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${description}\n\n${auditNotes}\n${continuityNotes}\n\n${productionNotes}"))
             val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
             if(i>0) row.addView(Button(this).apply { text="↑ ऊपर"; isAllCaps=false; setOnClickListener { moveScene(p,i,i-1) } },LinearLayout.LayoutParams(0,-2,1f))
             if(i<scenes.length()-1) row.addView(Button(this).apply { text="↓ नीचे"; isAllCaps=false; setOnClickListener { moveScene(p,i,i+1) } },LinearLayout.LayoutParams(0,-2,1f))
