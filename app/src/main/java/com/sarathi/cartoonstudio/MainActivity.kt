@@ -155,7 +155,10 @@ class MainActivity : Activity() {
     private fun applyPlannedSceneDurations(scenes: JSONArray, targetSeconds: Int): Int {
         val count = scenes.length()
         if (count == 0) return 0
-        val safeTarget = targetSeconds.coerceAtLeast(600)
+        // Give every scene a usable minimum slot, while preserving the 10-minute floor.
+        val safeTarget = maxOf(targetSeconds.coerceAtLeast(600), count * 10)
+        val minimumPerScene = 10
+        val distributableSeconds = safeTarget - (count * minimumPerScene)
         val weights = (0 until count).map { i ->
             val scene = scenes.optJSONObject(i)
             val descriptionLength = (scene?.optString("title").orEmpty().length +
@@ -172,7 +175,8 @@ class MainActivity : Activity() {
         val totalWeight = weights.sum().coerceAtLeast(1)
         var assigned = 0
         for (i in 0 until count) {
-            val seconds = (safeTarget.toLong() * weights[i] / totalWeight).toInt()
+            val extraSeconds = (distributableSeconds.toLong() * weights[i] / totalWeight).toInt()
+            val seconds = minimumPerScene + extraSeconds
             scenes.optJSONObject(i)?.put("plannedDurationSeconds", seconds)
             assigned += seconds
         }
@@ -690,7 +694,7 @@ class MainActivity : Activity() {
         saveProjects()
         currentContent.addView(label("सीन का क्रम बदलने के लिए ऊपर/नीचे दबाएँ। बदलाव सेव होगा।"))
         if(scenes.length()==0) currentContent.addView(label("पहले सीन जोड़ें।"))
-        else currentContent.addView(label("कुल नियोजित अवधि: ${plannedTotal / 60} मिनट ${plannedTotal % 60} सेकंड। हर सीन का समय कहानी और संवाद की लंबाई के हिसाब से बाँटा गया है। यह योजना है; MP4 प्रीव्यू अभी हर सीन को 3 सेकंड दिखाता है।", 14f))
+        else currentContent.addView(label("कुल नियोजित अवधि: ${plannedTotal / 60} मिनट ${plannedTotal % 60} सेकंड। हर सीन को कम-से-कम 10 सेकंड मिलेंगे; बाकी समय कहानी और संवाद के हिसाब से बाँटा जाएगा। यह योजना है; MP4 प्रीव्यू अभी हर सीन को 3 सेकंड दिखाता है।", 14f))
         for(i in 0 until scenes.length()) {
             val s=scenes.optJSONObject(i) ?: continue
             currentContent.addView(label("${i+1}. ${s.optString("title")} • नियोजित समय: ${s.optInt("plannedDurationSeconds", 0)} सेकंड\n${s.optString("description")}"))
