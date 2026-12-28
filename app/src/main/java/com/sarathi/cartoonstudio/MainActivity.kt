@@ -690,35 +690,35 @@ class MainActivity : Activity() {
     private fun buildProductionPlanText(p: JSONObject, scenes: JSONArray): String {
         val totalSeconds = applyPlannedSceneDurations(scenes, p.optInt("targetDurationSeconds", 600))
         val out = StringBuilder()
-        out.append("SARATHI FILM PRODUCTION PLAN\\n")
-        out.append("फिल्म: ").append(p.optString("name", "बिना नाम")).append("\\n")
-        out.append("स्टाइल: ").append(p.optString("visualStyle", "3D कार्टून")).append("\\n")
+        out.append("SARATHI FILM PRODUCTION PLAN\n")
+        out.append("फिल्म: ").append(p.optString("name", "बिना नाम")).append("\n")
+        out.append("स्टाइल: ").append(p.optString("visualStyle", "3D कार्टून")).append("\n")
         out.append("नियोजित अवधि: ").append(totalSeconds / 60).append(" मिनट ")
-            .append(totalSeconds % 60).append(" सेकंड\\n")
-        out.append("नोट: यह निर्माण योजना है, तैयार AI वीडियो नहीं।\\n\\n")
+            .append(totalSeconds % 60).append(" सेकंड\n")
+        out.append("नोट: यह निर्माण योजना है, तैयार AI वीडियो नहीं।\n\n")
         for (i in 0 until scenes.length()) {
             val scene = scenes.optJSONObject(i) ?: continue
             val description = scene.optString("description")
-            out.append("सीन ").append(i + 1).append(": ").append(scene.optString("title")).append("\\n")
-            out.append("समय: ").append(scene.optInt("plannedDurationSeconds", 0)).append(" सेकंड\\n")
-            out.append("कहानी: ").append(description).append("\\n")
+            out.append("सीन ").append(i + 1).append(": ").append(scene.optString("title")).append("\n")
+            out.append("समय: ").append(scene.optInt("plannedDurationSeconds", 0)).append(" सेकंड\n")
+            out.append("कहानी: ").append(description).append("\n")
             val names = scene.optJSONArray("characterNames") ?: JSONArray()
             if (names.length() > 0) {
                 out.append("कैरेक्टर: ")
-                out.append((0 until names.length()).joinToString(", ") { names.optString(it) }).append("\\n")
+                out.append((0 until names.length()).joinToString(", ") { names.optString(it) }).append("\n")
             }
             val lines = scene.optJSONArray("dialogues") ?: JSONArray()
             for (d in 0 until lines.length()) {
                 val line = lines.optJSONObject(d) ?: continue
                 out.append("डायलॉग — ").append(line.optString("speaker")).append(": ")
-                    .append(line.optString("text")).append("\\n")
+                    .append(line.optString("text")).append("\n")
             }
-            out.append(suggestCharacterAction(description)).append("\\n")
-            out.append(suggestVisualFocus(description)).append("\\n")
-            out.append(suggestShotDirection(description)).append("\\n")
-            out.append(suggestSceneLook(description)).append("\\n")
-            out.append(suggestMusicMood(description)).append("\\n")
-            out.append(suggestSceneTransition(description)).append("\\n\\n")
+            out.append(suggestCharacterAction(description)).append("\n")
+            out.append(suggestVisualFocus(description)).append("\n")
+            out.append(suggestShotDirection(description)).append("\n")
+            out.append(suggestSceneLook(description)).append("\n")
+            out.append(suggestMusicMood(description)).append("\n")
+            out.append(suggestSceneTransition(description)).append("\n\n")
         }
         return out.toString()
     }
