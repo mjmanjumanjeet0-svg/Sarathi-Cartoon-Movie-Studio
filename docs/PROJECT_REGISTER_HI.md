@@ -4,19 +4,22 @@
 रिपॉजिटरी: https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio
 
 ## वर्तमान संस्करण
-- ऐप संस्करण: **v0.50.0** (versionCode 50)
-- v0.50 continuity audit में हर कैरेक्टर के लिए reference image URI मौजूद/नहीं होने की स्थिति अलग दिखाई जाती है।
-- तस्वीर न होने पर रिपोर्ट बताती है कि तस्वीर हटाई गई हो सकती है या अभी जोड़ी नहीं गई; बिना कैरेक्टर वाले सीन की संख्या भी दिखती है।
-- v0.50 commits:
-  - continuity audit: `b50674f186a2639ec4c84dc55e27181b349e1e24`
-  - version metadata: `9f3b6599c4b62a73cf1b79fcaba7da5b46a75616`
-  - Home version label: `c9b54d2153c2c598103cc3c9e9a584d8893dbdd9`
+- ऐप संस्करण: **v0.51.0** (versionCode 51)
+- v0.51 में reference image को पढ़ने योग्य bitmap के रूप में खोलने की जाँच है; बड़ी तस्वीरों को preview के लिए downsample किया जाता है।
+- तस्वीर की फाइल/पढ़ने की अनुमति उपलब्ध न हो तो स्पष्ट चेतावनी दिखाई जाती है और उपयोगकर्ता मौजूदा “तस्वीर चुनें / बदलें” बटन से दूसरी तस्वीर चुन सकता है।
+- URI permission save fail होने पर pending character selection reset होती है।
+- v0.51 commits:
+  - readable image preview: `b0d34f8183e76e3b5fb2c2ffb9d2e4f6163b2a0c`
+  - bounds decode fix: `7f8de9b79c972f9d1b77f99981c238b8ca81d3b1`
+  - permission failure reset: `f2c6a19b213fdcb409f42c80b81847db086b3a1c`
+  - version metadata: `45130d576708b869a176e909dac755896bcdb118`
+  - Home version label: `6d3bdfae9ab596d9a1433604cd5ac991a086720f`
 
 ## बिल्ड और डिवाइस टेस्ट
-- v0.47 मुख्य फीचर build: [52674400681 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674400681).
-- v0.48 feature build [52674543660 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674543660), metadata [52674556311 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674556311), home label [52674564608 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674564608).
-- v0.49 feature build [52674653291 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674653291), metadata [52674664128 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674664128), home label [52674668690 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674668690).
-- v0.50 feature build [52674763871 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674763871), metadata build [52674775272 — queued](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674775272); home label commit भी push हो चुका है, उसका Actions run अभी सूची में नहीं आया।
+- v0.48 feature [52674543660 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674543660), metadata [52674556311 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674556311), home [52674564608 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674564608).
+- v0.49 feature [52674653291 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674653291), metadata [52674664128 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674664128), home [52674668690 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674668690).
+- v0.50 feature [52674763871 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674763871), metadata [52674775272 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674775272), home [52674780942 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674780942).
+- v0.51 feature build [52674967135 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674967135); decode fix [52674976276 — queued](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674976276); permission reset [52674986426 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674986426); version metadata [52674996672 — queued](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674996672). Home label commit भी push है; उसका Actions run अभी सूची में नहीं आया।
 - Vivo Y16 पर install/phone test की पुष्टि नहीं है।
 - Final signed APK / release readiness घोषित नहीं है।
 
@@ -30,14 +33,15 @@
 - v0.45 scene में character profile/reference image preview।
 - v0.46 missing look/reference image continuity warnings।
 - v0.47 scene से character profile edit।
-- v0.48 scene से character reference image choose/replace; build success।
-- v0.49 scene से reference image remove; picker cancellation/launch failure handling (build pending)।
-- v0.50 continuity audit में missing reference image की स्पष्ट स्थिति और बिना कैरेक्टर वाले सीन की गिनती (build pending)।
+- v0.48 scene से character reference image choose/replace; CI build success।
+- v0.49 scene से reference image remove; picker cancellation/launch failure handling; CI builds success।
+- v0.50 continuity audit में missing reference image की स्पष्ट स्थिति और बिना कैरेक्टर वाले सीन की गिनती; CI builds success।
+- v0.51 unreadable/missing permission image preview warning और reselect मार्ग; CI build pending।
 
 ## अधूरा / आंशिक
 - Story-to-scenes parsing heuristic/rule-based है, पूर्ण AI story understanding नहीं।
 - Character reference image/profile सेव और preview होता है, पर AI video में automatic visual consistency लागू नहीं होती।
-- Continuity audit केवल सेव URI की मौजूदगी जाँचता है; तस्वीर वास्तव में खुलती है या visual identity match करती है, यह verify नहीं करता।
+- Continuity audit सेव URI की मौजूदगी जाँचता है; image visual identity match नहीं जाँचता।
 - Camera/VFX/music/transition अभी planning/text स्तर पर; वास्तविक cinematic rendering नहीं।
 - MP4 export storyboard-card preview है, AI animated movie नहीं।
 - Voice studio phone TTS पर निर्भर; per-character recorded voice workflow पूर्ण नहीं।
@@ -56,9 +60,9 @@
 - final signed release APK और user acceptance test।
 
 ## अगला काम
-1. v0.49 और v0.50 के सभी build results complete होने पर verify करना; failure आए तो fix करना।
-2. v0.50 continuity report को वास्तविक project data के साथ test करना (missing URI, present URI, unknown character, empty scene)।
-3. उसके बाद storyboard में reference image permission/read error की पहचान और उपयोगकर्ता को सुधारने का आसान विकल्प देना।
+1. v0.51 के सभी CI build results verify करना; failure हो तो पहले fix करना।
+2. reference image read success, missing file, revoked permission और oversized image के लिए automated/manual checks जोड़ना।
+3. इसके बाद scene editor में image status को साफ दिखाना और जरूरत पर फिर से चुनने का आसान flow जाँचना।
 
 ## काम के नियम
 - हर बदलाव के बाद commit, build, device test, blocker और next step अलग दर्ज होंगे।
