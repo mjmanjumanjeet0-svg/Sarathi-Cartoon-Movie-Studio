@@ -547,3 +547,11 @@
 - CI run `52718368731` failed at Kotlin compile: `ProgressDialog.max` expects Int, while total frame count is Long.
 - Fixed by using a 0–1000 progress scale and converting the callback frame ratio to that range. Displayed frame counts remain actual counts.
 - Fix commit: `65307fa1c979356ccfda82d475de563d80d4222f`. Rebuild pending.
+
+
+### v0.86 CI और APK archive सत्यापन (30 दिसंबर 2026)
+
+- सुधार commit `65307fa1c979356ccfda82d475de563d80d4222f` के बाद CI run `52719332405` सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18227826624`; ZIP आकार 932,041 bytes; ZIP SHA256 `05351c0fa4fbd79c4247e20a7d1624130dda4cbe9424a6691a26180921808c7e`।
+- ZIP integrity test PASS; इसमें `app-debug.apk` 939,824 bytes मौजूद है।
+- यह CI build और archive verification है। Vivo Y16 पर install, वास्तविक MP4 export, playback, progress accuracy और performance परीक्षण अभी बाकी हैं। ऐप final release नहीं है।
