@@ -88,7 +88,7 @@ object StoryboardVideoExporter {
                             savedCharacter?.optString("colorPalette").orEmpty())
                     }
                     sceneData.add(Scene(item.optString("title", "सीन ${i + 1}"), description, dialogue,
-                        listOf("खरगोश", "rabbit", "hare").any { description.contains(it, true) }, location, looks))
+                        listOf("खरगोश", "rabbit", "hare").any { description.contains(it, true) }, location, looks, item.optInt("durationSeconds", 4).coerceIn(1, 30)))
                 }
                 if (sceneData.isEmpty()) throw IllegalArgumentException("वीडियो बनाने के लिए पहले कम-से-कम एक सीन जोड़ें।")
 
@@ -125,9 +125,9 @@ object StoryboardVideoExporter {
 
                 val info = MediaCodec.BufferInfo()
                 var frameCount = 0
-                val framesPerScene = fps * 4
                 for (sceneIndex in sceneData.indices) {
                     val scene = sceneData[sceneIndex]
+                    val framesPerScene = fps * scene.durationSeconds
                     for (frame in 0 until framesPerScene) {
                         val canvas = surface!!.lockCanvas(null)
                         try {
