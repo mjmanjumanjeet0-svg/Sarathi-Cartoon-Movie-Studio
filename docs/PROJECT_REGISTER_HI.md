@@ -169,3 +169,5 @@
 - यह procedural 2D vector preview है, फोटो-आधारित पहचान या generative AI नहीं।
 - Documentation: `docs/V0.69_CHARACTER_EYE_COLOR_CUES_HI.md`; Android workflow में v0.69 branch शामिल।
 - CI build/APK artifact अभी लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
+
+- Character editor में आँखों के रंग के supported शब्दों का hint जोड़ा गया; उपयोगकर्ता को cue लिखने में मदद मिलेगी।
