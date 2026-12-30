@@ -342,3 +342,14 @@
 - APK 932,624 bytes; APK SHA256 `4238cd896878658edbe9e20ea9a00841d2ee32f6276250f505068de18d80cde8`।
 - ZIP SHA256 `30f3deed46d393f4559763ef4572260abccda7ce8453d949c67e41c06796e389`।
 - फोन परीक्षण बाकी; final release नहीं।
+
+
+### v0.77 दिन/रात दृश्य संकेत — CI और APK सत्यापन सफल
+
+- CI run `52713579155` सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18225546048`; ZIP size 925,326 bytes; ZIP integrity PASS।
+- `app-debug.apk`: 933,132 bytes।
+- APK SHA256: `b3c07edc5d171187819344e42e4f265b162f84579a7608868d19b3fc26777bef`।
+- ZIP SHA256: `dd39e8172cbd1e8a0986961cb8a5fd81fc07f38bf614cf52e80512348b18636f`।
+- दिन/रात cues वाला procedural 2D preview build में शामिल है; यह generative AI video नहीं।
+- Vivo Y16 पर install, playback, export और performance परीक्षण बाकी हैं; यह final release नहीं है।
