@@ -532,3 +532,11 @@
 - Documentation: `docs/V0.86_EXPORT_PROGRESS_FEEDBACK_HI.md`.
 - CI build/APK verification pending; Vivo Y16 पर install, real MP4 export, playback और performance test बाकी।
 - यह procedural 2D export सुविधा है; generative AI video नहीं और final release नहीं।
+
+
+### v0.85 CI/APK verification follow-up
+
+- CI run `52718238382` completed the APK build and uploaded artifact `18225709695`.
+- Artifact ZIP: 930,907 bytes; ZIP integrity PASS; SHA256 `b2e6003f48c00241c95d14025ad8be368e7c97c1049f097ea1a63296f4d5e445`.
+- APK `app-debug.apk`: 938,660 bytes; SHA256 `89c6439f707501974dc530c1a8325da7873540e7192cf22e402b69f9418bb42e`.
+- This verifies the CI artifact only. Vivo Y16 installation and real MP4 export/storage tests remain pending.
