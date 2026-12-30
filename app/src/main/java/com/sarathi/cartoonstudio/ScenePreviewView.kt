@@ -347,6 +347,23 @@ class ScenePreviewView(
                 } else c.drawLine(x - 5f, headY + 13f, x + 5f, headY + 13f, paint)
             }
         }
+        // Nose style can be described in the saved character look.
+        val noseStyle = lookDetails.lowercase()
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 2f
+        paint.color = Color.rgb(135, 85, 65)
+        when {
+            listOf("लंबी नाक", "नुकीली नाक", "long nose", "pointed nose").any { noseStyle.contains(it) } -> {
+                c.drawLine(x, headY - 1f, x + 1f, headY + 9f, paint)
+                c.drawLine(x + 1f, headY + 9f, x + 5f, headY + 8f, paint)
+            }
+            listOf("छोटी नाक", "small nose").any { noseStyle.contains(it) } ->
+                c.drawCircle(x, headY + 5f, 1.8f, paint)
+            listOf("गोल नाक", "round nose", "button nose").any { noseStyle.contains(it) } ->
+                c.drawCircle(x, headY + 6f, 3.2f, paint)
+            else -> c.drawLine(x, headY + 2f, x + 2f, headY + 7f, paint)
+        }
+        paint.style = Paint.Style.FILL
         // Optional simple accessory cues from the saved character look description.
         paint.style = Paint.Style.FILL
         val accessoryText = lookDetails.lowercase()
