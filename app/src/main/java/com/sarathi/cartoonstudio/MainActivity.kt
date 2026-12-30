@@ -286,6 +286,27 @@ class MainActivity : Activity() {
         return clothing.find(text)?.groupValues?.get(1)?.trim().orEmpty()
     }
 
+    private fun detectSceneSetting(description: String): Pair<String, String> {
+        val placeRules = listOf(
+            Regex("""(?:जंगल|वन|पेड़|वन में)""") to "जंगल",
+            Regex("""(?:घर|कमरा|रसोई|आँगन)""") to "घर",
+            Regex("""(?:स्कूल|विद्यालय|कक्षा)""") to "स्कूल",
+            Regex("""(?:बाजार|दुकान|हाट)""") to "बाजार",
+            Regex("""(?:नदी|तालाब|झील|समुद्र|किनारा)""") to "पानी के पास",
+            Regex("""(?:सड़क|रास्ता|हाइवे|गली)""") to "सड़क",
+            Regex("""(?:महल|किला)""") to "महल या किला"
+        )
+        val timeRules = listOf(
+            Regex("""(?:सुबह|सवेरा|भोर)""") to "सुबह",
+            Regex("""(?:दोपहर)""") to "दोपहर",
+            Regex("""(?:शाम|सूर्यास्त)""") to "शाम",
+            Regex("""(?:रात|आधी रात|अंधेरा)""") to "रात"
+        )
+        val place = placeRules.firstOrNull { it.first.containsMatchIn(description) }?.second ?: "कहानी में स्पष्ट नहीं"
+        val time = timeRules.firstOrNull { it.first.containsMatchIn(description) }?.second ?: "कहानी में स्पष्ट नहीं"
+        return Pair(place, time)
+    }
+
     private fun splitStoryIntoSceneParts(story: String): List<String> {
         val sentences = story.split(Regex("(?<=[.!?।])\\s+|\\n+"))
             .map { it.trim() }.filter { it.length > 12 }
@@ -392,9 +413,12 @@ class MainActivity : Activity() {
                             sceneDialogues.put(JSONObject(line.toString()))
                         }
                     }
+                    val setting = detectSceneSetting(part)
                     scenes.put(JSONObject()
                         .put("title", buildSceneTitle(part, index))
                         .put("description", part)
+                        .put("locationHint", setting.first)
+                        .put("timeHint", setting.second)
                         .put("characterNames", sceneNames)
                         .put("dialogues", sceneDialogues))
                 }
@@ -1282,7 +1306,7 @@ class MainActivity : Activity() {
                 val characterAction = suggestCharacterAction(s.optString("description"))
                 val transition = suggestSceneTransition(s.optString("description"))
                 val musicMood = suggestMusicMood(s.optString("description"))
-                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook + "\n" + musicMood + "\n" + transition
+                text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + "\nस्थान: " + s.optString("locationHint", "कहानी में स्पष्ट नहीं") + " | समय: " + s.optString("timeHint", "कहानी में स्पष्ट नहीं") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook + "\n" + musicMood + "\n" + transition
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
