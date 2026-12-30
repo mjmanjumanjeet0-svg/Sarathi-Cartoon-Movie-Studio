@@ -468,13 +468,18 @@ class MainActivity : Activity() {
     }
 
     private fun addSceneCharacterPreviews(p: JSONObject, scene: JSONObject, container: LinearLayout) {
-        val assigned = scene.optJSONArray("characterNames") ?: return
+        val assigned = scene.optJSONArray("characterNames") ?: JSONArray()
+        val dialogues = scene.optJSONArray("dialogues") ?: JSONArray()
+        val dialogueSpeakers = (0 until dialogues.length()).mapNotNull { index ->
+            dialogues.optJSONObject(index)?.optString("speaker")?.trim()?.takeIf { it.isNotEmpty() }
+        }.distinct()
+        val visibleNames = (dialogueSpeakers + (0 until assigned.length()).map { assigned.optString(it).trim() })
+            .filter { it.isNotEmpty() }.distinct().take(3)
+        if (visibleNames.isEmpty()) return
         val chars = p.optJSONArray("characters") ?: JSONArray()
         val appearanceNotes = scene.optJSONObject("characterAppearanceNotes") ?: JSONObject()
-        container.addView(label("🧩 कैरेक्टर पहचान और निरंतरता", 14f))
-        for (i in 0 until assigned.length()) {
-            val wanted = assigned.optString(i).trim()
-            if (wanted.isEmpty()) continue
+        container.addView(label("🧩 कैरेक्टर पहचान और निरंतरता (अधिकतम 3)", 14f))
+        for (wanted in visibleNames) {
             var match: JSONObject? = null
             for (j in 0 until chars.length()) {
                 val candidate = chars.optJSONObject(j) ?: continue
@@ -1325,9 +1330,13 @@ class MainActivity : Activity() {
             }.joinToString("\n")
             val assignedNames = s.optJSONArray("characterNames") ?: JSONArray()
             val savedCharacters = p.optJSONArray("characters") ?: JSONArray()
+            val dialogueSpeakerNames = (0 until previewLines.length()).mapNotNull { d ->
+                previewLines.optJSONObject(d)?.optString("speaker")?.trim()?.takeIf { it.isNotEmpty() }
+            }
+            val previewCharacterNames = (dialogueSpeakerNames + (0 until assignedNames.length()).map { assignedNames.optString(it).trim() })
+                .filter { it.isNotEmpty() }.distinct().take(3)
             val referenceUris = mutableMapOf<String, String>()
-            for (nameIndex in 0 until assignedNames.length()) {
-                val wantedName = assignedNames.optString(nameIndex).trim()
+            for (wantedName in previewCharacterNames) {
                 if (wantedName.isBlank()) continue
                 for (characterIndex in 0 until savedCharacters.length()) {
                     val character = savedCharacters.optJSONObject(characterIndex) ?: continue
@@ -1341,7 +1350,7 @@ class MainActivity : Activity() {
             val perCharacterExpressions = s.optJSONObject("characterExpressions")?.let { obj ->
                 obj.keys().asSequence().associateWith { key -> obj.optString(key) }
             } ?: emptyMap()
-            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, referenceUris, s.optString("expressionOverride"), perCharacterExpressions, (0 until assignedNames.length()).map { assignedNames.optString(it) })
+            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, referenceUris, s.optString("expressionOverride"), perCharacterExpressions, previewCharacterNames)
             currentContent.addView(label("🎬 सीन " + (i + 1) + " का चलने वाला कार्टून प्रीव्यू", 15f))
             currentContent.addView(preview, LinearLayout.LayoutParams(-1, dp(190)).apply { setMargins(0, 4, 0, 4) })
             currentContent.addView(label("चेहरे का भाव चुनें: " + s.optString("expressionOverride").ifBlank { "ऑटो" }, 13f))
