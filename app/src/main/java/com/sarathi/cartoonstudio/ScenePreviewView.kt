@@ -256,9 +256,30 @@ class ScenePreviewView(
         c.drawCircle(x, headY, 23f, paint)
         paint.color = hairColor
         c.drawOval(x - 23f, headY - 25f, x + 23f, headY, paint)
+        // Eye style is read from the saved character look; keep shapes lightweight.
+        val eyeStyle = lookDetails.lowercase()
         paint.color = Color.BLACK
-        c.drawCircle(x - 8f, headY, 2.5f, paint)
-        c.drawCircle(x + 8f, headY, 2.5f, paint)
+        when {
+            listOf("बड़ी आंख", "बड़ी आँख", "big eyes", "large eyes").any { eyeStyle.contains(it) } -> {
+                c.drawOval(x - 13f, headY - 5f, x - 4f, headY + 5f, paint)
+                c.drawOval(x + 4f, headY - 5f, x + 13f, headY + 5f, paint)
+            }
+            listOf("छोटी आंख", "छोटी आँख", "small eyes").any { eyeStyle.contains(it) } -> {
+                c.drawCircle(x - 8f, headY, 1.8f, paint)
+                c.drawCircle(x + 8f, headY, 1.8f, paint)
+            }
+            listOf("बंद आंख", "बंद आँख", "closed eyes").any { eyeStyle.contains(it) } -> {
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = 2.5f
+                c.drawArc(x - 14f, headY - 3f, x - 3f, headY + 5f, 190f, 160f, false, paint)
+                c.drawArc(x + 3f, headY - 3f, x + 14f, headY + 5f, 190f, 160f, false, paint)
+                paint.style = Paint.Style.FILL
+            }
+            else -> {
+                c.drawCircle(x - 8f, headY, 2.5f, paint)
+                c.drawCircle(x + 8f, headY, 2.5f, paint)
+            }
+        }
         // Facial expression details are deliberately simple, readable vector cues.
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2.8f
@@ -304,10 +325,17 @@ class ScenePreviewView(
         }
         if (listOf("चश्मा", "glasses", "spectacles").any { accessoryText.contains(it) }) {
             paint.style = Paint.Style.STROKE
-            paint.strokeWidth = 2.5f
+            val thickFrames = listOf("मोटा फ्रेम", "thick frame").any { accessoryText.contains(it) }
+            paint.strokeWidth = if (thickFrames) 4f else 2.5f
             paint.color = Color.rgb(35, 42, 48)
-            c.drawCircle(x - 9f, headY, 7f, paint)
-            c.drawCircle(x + 9f, headY, 7f, paint)
+            val squareFrames = listOf("चौकोर", "square frames", "rectangular frames").any { accessoryText.contains(it) }
+            if (squareFrames) {
+                c.drawRoundRect(RectF(x - 18f, headY - 7f, x - 2f, headY + 7f), 2f, 2f, paint)
+                c.drawRoundRect(RectF(x + 2f, headY - 7f, x + 18f, headY + 7f), 2f, 2f, paint)
+            } else {
+                c.drawCircle(x - 9f, headY, 7f, paint)
+                c.drawCircle(x + 9f, headY, 7f, paint)
+            }
             c.drawLine(x - 2f, headY, x + 2f, headY, paint)
             paint.style = Paint.Style.FILL
         }
