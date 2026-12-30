@@ -36,7 +36,7 @@ object StoryboardVideoExporter {
     private data class AvatarLook(val name: String, val wardrobe: String, val colorPalette: String)
     private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characters: List<AvatarLook>, val durationSeconds: Int)
 
-    fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), callback: (Result?, String?) -> Unit) {
+    fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), onProgress: ((Int, Int) -> Unit)? = null, callback: (Result?, String?) -> Unit) {
         Thread {
             var codec: MediaCodec? = null
             var muxer: MediaMuxer? = null
@@ -123,6 +123,7 @@ object StoryboardVideoExporter {
                 surface = codec!!.createInputSurface()
                 codec!!.start()
 
+                val totalFrames = sceneData.sumOf { fps.toLong() * it.durationSeconds.toLong() }.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
                 val info = MediaCodec.BufferInfo()
                 var frameCount = 0
                 for (sceneIndex in sceneData.indices) {
@@ -136,6 +137,7 @@ object StoryboardVideoExporter {
                             surface!!.unlockCanvasAndPost(canvas)
                         }
                         frameCount++
+                        if (frameCount % fps == 0 || frameCount == totalFrames) onProgress?.invoke(frameCount, totalFrames)
                         drain(codec!!, muxer!!, info, { track, started ->
                             muxerTrack = track
                             muxerStarted = started
