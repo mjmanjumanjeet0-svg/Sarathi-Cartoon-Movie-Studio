@@ -54,8 +54,20 @@ class MainActivity : Activity() {
                 }
                 return
             }
+            val grantedFlags = data.flags
+            if (!ReferenceImageGrantPolicy.canPersistRead(grantedFlags)) {
+                if (requestCode == characterImageRequest) {
+                    pendingCharacterIndex = -1
+                    returnToStoryboardAfterCharacterImage = false
+                }
+                Toast.makeText(this, "इस तस्वीर की स्थायी पढ़ने की अनुमति नहीं मिली। फ़ाइल ऐप से दूसरी तस्वीर चुनें।", Toast.LENGTH_LONG).show()
+                return
+            }
             try {
-                contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                contentResolver.takePersistableUriPermission(
+                    uri,
+                    grantedFlags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
                 val p = getActive()
                 if (p != null && requestCode == characterImageRequest) {
                     val chars = p.optJSONArray("characters")
