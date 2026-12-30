@@ -32,9 +32,9 @@ import kotlin.math.sin
 object StoryboardVideoExporter {
     data class Result(val uri: Uri?, val file: File?)
 
-    private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String)
+    private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characterName: String, val wardrobe: String, val colorPalette: String)
 
-    fun export(context: Context, scenes: JSONArray, callback: (Result?, String?) -> Unit) {
+    fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), callback: (Result?, String?) -> Unit) {
         Thread {
             var codec: MediaCodec? = null
             var muxer: MediaMuxer? = null
@@ -64,8 +64,19 @@ object StoryboardVideoExporter {
                         listOf("शहर", "बाजार", "city", "market").any { description.contains(it, true) } -> "city"
                         else -> "meadow"
                     }
+                    val assigned = item.optJSONArray("characterNames") ?: JSONArray()
+                    val speakerName = if (dialogueArray != null && dialogueArray.length() > 0)
+                        dialogueArray.optJSONObject(0)?.optString("speaker").orEmpty() else ""
+                    val wantedName = if (speakerName.isNotBlank()) speakerName else if (assigned.length() > 0) assigned.optString(0) else ""
+                    var savedCharacter: org.json.JSONObject? = null
+                    for (characterIndex in 0 until characters.length()) {
+                        val candidate = characters.optJSONObject(characterIndex) ?: continue
+                        if (candidate.optString("name").trim() == wantedName.trim()) { savedCharacter = candidate; break }
+                    }
                     sceneData.add(Scene(item.optString("title", "सीन ${i + 1}"), description, dialogue,
-                        listOf("खरगोश", "rabbit", "hare").any { description.contains(it, true) }, location))
+                        listOf("खरगोश", "rabbit", "hare").any { description.contains(it, true) }, location,
+                        wantedName, savedCharacter?.optString("wardrobe").orEmpty(),
+                        savedCharacter?.optString("colorPalette").orEmpty()))
                 }
                 if (sceneData.isEmpty()) throw IllegalArgumentException("वीडियो बनाने के लिए पहले कम-से-कम एक सीन जोड़ें।")
 
@@ -237,7 +248,16 @@ object StoryboardVideoExporter {
         }
 
         val centerX = 630f + walk
-        drawBoy(c, centerX, 535f + bob, frame, Color.rgb(229, 157, 105))
+        val shirtColor = when {
+            s.colorPalette.contains("नीला") || s.colorPalette.contains("blue", true) -> Color.rgb(55, 105, 190)
+            s.colorPalette.contains("हरा") || s.colorPalette.contains("green", true) -> Color.rgb(55, 145, 85)
+            s.colorPalette.contains("पीला") || s.colorPalette.contains("yellow", true) -> Color.rgb(225, 180, 45)
+            s.colorPalette.contains("लाल") || s.colorPalette.contains("red", true) -> Color.rgb(190, 55, 55)
+            s.colorPalette.contains("काला") || s.colorPalette.contains("black", true) -> Color.rgb(48, 48, 55)
+            s.colorPalette.contains("सफेद") || s.colorPalette.contains("white", true) -> Color.rgb(235, 235, 225)
+            else -> Color.rgb(221, 69, 61)
+        }
+        drawBoy(c, centerX, 535f + bob, frame, Color.rgb(229, 157, 105), shirtColor)
         if (s.hasRabbit) drawRabbit(c, 850f - walk * 0.35f, 548f + sin(frame * 0.4f) * 5f, frame)
         else if (s.description.contains("मीरा") || s.description.contains("लड़की") || s.description.contains("girl", true)) {
             drawGirl(c, 875f - walk * 0.25f, 535f - bob * 0.6f, frame)
@@ -257,11 +277,11 @@ object StoryboardVideoExporter {
         }
     }
 
-    private fun drawBoy(c: Canvas, x: Float, y: Float, frame: Int, skin: Int) {
+    private fun drawBoy(c: Canvas, x: Float, y: Float, frame: Int, skin: Int, shirtColor: Int) {
         val leg = sin(frame * 0.22f) * 19f
         c.drawLine(x - 18, y - 45, x - 27 + leg, y, p(Color.rgb(42, 61, 105), 19f))
         c.drawLine(x + 18, y - 45, x + 27 - leg, y, p(Color.rgb(42, 61, 105), 19f))
-        c.drawOval(x - 58, y - 160, x + 58, y - 35, p(Color.rgb(221, 69, 61)))
+        c.drawOval(x - 58, y - 160, x + 58, y - 35, p(shirtColor))
         c.drawLine(x - 42, y - 130, x - 84 + sin(frame * 0.18f) * 9f, y - 75f, p(skin, 15f))
         c.drawLine(x + 42, y - 130, x + 80 - sin(frame * 0.18f) * 9f, y - 82f, p(skin, 15f))
         c.drawCircle(x, y - 200, 54f, p(skin))
