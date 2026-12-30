@@ -482,11 +482,20 @@ class MainActivity : Activity() {
             }
             container.addView(label("कैरेक्टर: $wanted", 13f))
             val lookNote = appearanceNotes.optString(wanted).trim()
-            if (lookNote.isNotBlank()) {
-                container.addView(label("इस सीन का पहचान नोट: $lookNote", 12f))
-            } else {
-                container.addView(label("पहचान नोट उपलब्ध नहीं — कैरेक्टर स्टूडियो में रूप/कपड़ों का विवरण जोड़ें।", 12f))
-            }
+            if (lookNote.isNotBlank()) container.addView(label("इस सीन का पहचान नोट: $lookNote", 12f))
+            match?.let { saved ->
+                val savedLook = saved.optString("look").trim()
+                val wardrobe = saved.optString("wardrobe").trim()
+                val palette = saved.optString("colorPalette").trim()
+                val rules = saved.optString("continuityRules").trim()
+                if (savedLook.isNotBlank()) container.addView(label("स्थायी रूप: $savedLook", 12f))
+                if (wardrobe.isNotBlank()) container.addView(label("कपड़े: $wardrobe", 12f))
+                if (palette.isNotBlank()) container.addView(label("रंग: $palette", 12f))
+                if (rules.isNotBlank()) container.addView(label("निरंतरता नियम: $rules", 12f))
+                if (savedLook.isBlank() && wardrobe.isBlank() && palette.isBlank() && rules.isBlank() && lookNote.isBlank()) {
+                    container.addView(label("पहचान विवरण अधूरा है — कैरेक्टर स्टूडियो में सेट करें।", 12f))
+                }
+            } ?: container.addView(label("यह नाम सेव कैरेक्टर सूची में नहीं मिला।", 12f))
             val uriText = match?.optString("referenceImageUri").orEmpty()
             if (uriText.isNotBlank()) {
                 try {
@@ -589,17 +598,22 @@ class MainActivity : Activity() {
         button("＋ नया कैरेक्टर") {
             val name = field("कैरेक्टर का नाम")
             val role = field("भूमिका (हीरो, दोस्त, विलेन आदि)")
-            val look = field("दिखावट और पहचान का विवरण", "", 3)
+            val look = field("दिखावट/पहचान (जैसे बाल, चेहरा, कद)", "", 3)
+            val wardrobe = field("स्थायी कपड़े/पोशाक", "", 2)
+            val palette = field("मुख्य रंग (जैसे नीला, पीला)", "", 2)
+            val rules = field("निरंतरता नियम (क्या नहीं बदलना चाहिए?)", "", 2)
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
-                addView(name); addView(role); addView(look)
+                addView(name); addView(role); addView(look); addView(wardrobe); addView(palette); addView(rules)
             }
             AlertDialog.Builder(this).setTitle("नया कैरेक्टर").setView(box)
                 .setNegativeButton("रद्द", null)
                 .setPositiveButton("सेव करें") { _, _ ->
                     val n = name.text.toString().trim()
                     if (n.isNotEmpty()) {
-                        chars.put(JSONObject().put("name", n).put("role", role.text.toString()).put("look", look.text.toString()))
+                        chars.put(JSONObject().put("name", n).put("role", role.text.toString()).put("look", look.text.toString())
+                            .put("wardrobe", wardrobe.text.toString()).put("colorPalette", palette.text.toString())
+                            .put("continuityRules", rules.text.toString()))
                         saveProjects(); showCharacters(p)
                     } else Toast.makeText(this, "नाम लिखें", Toast.LENGTH_SHORT).show()
                 }.show()
@@ -617,6 +631,25 @@ class MainActivity : Activity() {
                         maxHeight = 360
                     }, LinearLayout.LayoutParams(-1, -2))
                 } catch (_: Exception) { currentContent.addView(label("रेफरेंस तस्वीर का प्रीव्यू उपलब्ध नहीं।")) }
+            }
+            button("कैरेक्टर की पहचान/कपड़े/रंग बदलें") {
+                val look = field("दिखावट/पहचान", ch.optString("look"), 3)
+                val wardrobe = field("स्थायी कपड़े/पोशाक", ch.optString("wardrobe"), 2)
+                val palette = field("मुख्य रंग", ch.optString("colorPalette"), 2)
+                val rules = field("निरंतरता नियम", ch.optString("continuityRules"), 2)
+                val box = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
+                    addView(look); addView(wardrobe); addView(palette); addView(rules)
+                }
+                AlertDialog.Builder(this).setTitle(ch.optString("name") + " — पहचान सेटिंग").setView(box)
+                    .setNegativeButton("रद्द", null)
+                    .setPositiveButton("सेव करें") { _, _ ->
+                        ch.put("look", look.text.toString().trim())
+                            .put("wardrobe", wardrobe.text.toString().trim())
+                            .put("colorPalette", palette.text.toString().trim())
+                            .put("continuityRules", rules.text.toString().trim())
+                        saveProjects(); showCharacters(p)
+                    }.show()
             }
             button("कैरेक्टर की रेफरेंस तस्वीर चुनें") {
                 pendingCharacterIndex = i
