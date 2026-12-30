@@ -422,3 +422,14 @@
 - यह एकल सीन के procedural 2D preview में overlay है; वास्तविक multi-scene video compositor या generative AI नहीं।
 - Documentation: `docs/V0.81_SCENE_TRANSITION_CUES_HI.md`; Android workflow में v0.81 branch शामिल।
 - CI Build/APK सत्यापन लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+
+
+
+### v0.82 — कैमरा शेक संकेत (कोड/दस्तावेज़ जोड़े; CI लंबित)
+
+- Branch: `v0.82-camera-shake-cues`, v0.81 से।
+- Scene description में कैमरा हिले/कैमरा कंपन/हल्का कंपन या camera shake/shaky camera/earthquake cues पर हल्का horizontal और vertical shake।
+- Preview pause होने पर shake रुकता है; प्रभाव कम रखा गया है।
+- Documentation: `docs/V0.82_CAMERA_SHAKE_CUES_HI.md`; Android workflow में v0.82 branch शामिल।
+- CI Build/APK सत्यापन लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+- यह procedural 2D camera effect है, वास्तविक AI video generation नहीं।
