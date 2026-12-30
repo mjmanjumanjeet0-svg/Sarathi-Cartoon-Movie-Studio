@@ -6,11 +6,20 @@
 
 | संस्करण | काम | स्थिति |
 |---|---|---|
-| v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना; डायलॉग स्पीकरों को भी शामिल करना | कोड और workflow commit; CI build सफल (runs 52693925980, 52693936924, 52693993064); artifacts 18216388226, 18217351135 और 18216513370 उपलब्ध |
+| v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना; डायलॉग स्पीकरों को भी शामिल करना | CI build सफल; artifacts 18216388226, 18217351135 और 18216513370 उपलब्ध |
+| v0.60 | तीन-पात्र सीमा में पहले डायलॉग स्पीकर दिखाना; डायलॉग में मौजूद लेकिन assigned न किए गए पात्रों के expression controls और reference preview जोड़ना | कोड/workflow commit; CI build परिणाम जाँचना बाकी |
 |---|---|---|
 | v0.56 | expression preview parameter जोड़ना/जोड़कर build | GitHub Actions build सफल; artifact ID 18215784054 |
 | v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | दो CI runs सफल; APK artifact ID 18217272271, 904,314 bytes; तीसरा register-only run भी सफल |
 | v0.58 | हर पात्र के लिए अलग expression controls | कोड, workflow और हिंदी दस्तावेज़ commit; दो CI runs सफल; artifacts 18216403158 और 18217151942 उपलब्ध |
+
+## v0.60 में जोड़ा गया
+
+- प्रीव्यू में पहले डायलॉग बोलने वाले पात्र दिखेंगे; खाली जगह हो तो assigned पात्र जुड़ेंगे।
+- डायलॉग में नाम मौजूद हो लेकिन assigned list में न हो, तब भी उसके expression controls दिखेंगे।
+- ऐसे dialogue speaker का सेव reference photo भी preview lookup में शामिल होगा।
+- अधिकतम तीन पात्र की सीमा बरकरार है।
+- अभी procedural 2D preview; AI video generation नहीं।
 
 ## v0.59 में जोड़ा गया
 
@@ -49,6 +58,13 @@
 - Vivo Y16 पर वास्तविक install/test: अभी नहीं हुआ।
 - CI success को phone test या feature quality test नहीं माना जाएगा।
 
+## v0.60 build
+
+- Branch: `v0.60-dialogue-speaker-priority`.
+- ScenePreviewView और MainActivity में dialogue-speaker priority तथा dialogue-only character controls जोड़े गए।
+- Workflow में v0.60 branch जोड़ी गई।
+- CI परिणाम अभी सत्यापित करना बाकी; फोन परीक्षण नहीं हुआ।
+
 ## v0.59 build
 
 - Branch: `v0.59-assigned-character-preview`.
@@ -59,6 +75,6 @@
 
 ## अगला कदम
 
-1. v0.59 के कोड की समीक्षा करना, विशेषकर तीन पात्रों की सीमा और dialogue speaker priority।
-2. preview के UI और export व्यवहार को जाँचना।
+1. v0.60 CI build जाँचना; विफलता हो तो log के आधार पर सुधार करना।
+2. dialogue-speaker priority और dialogue-only controls की code review/व्यवहार जाँच।
 3. बाद में Vivo Y16 पर वास्तविक परीक्षण करना।
