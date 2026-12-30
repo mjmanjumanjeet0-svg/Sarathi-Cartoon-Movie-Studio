@@ -135,3 +135,11 @@
 - इस अतिरिक्त MainActivity बदलाव का CI परिणाम अभी बाकी है। Android document provider का वास्तविक integration test और Vivo Y16 device test अभी भी नहीं हुए।
 
 अगला कदम: इस अतिरिक्त MainActivity बदलाव का CI verify करना; फिर picker cancellation / revoked permission के वास्तविक Android परीक्षण के लिए instrumentation test की व्यवहार्यता जाँचना।
+
+
+### v0.53.0 — Home version label और CI जाँच (30 दिसंबर 2026)
+- Home screen पर पुराना संस्करण 0.52.0 दिख रहा था, जबकि ऐप metadata 0.53.0 था। इसे ठीक करके अब Home screen पर 0.53.0 दिखाया जाएगा।
+- MainActivity बदलाव commit: `4bb7953cd5029c89574c497b90e2fbf0e8cc01ff`। इस commit का CI run अभी शुरू/पूरा होना बाकी है।
+- पिछले permission validation के MainActivity fix run #52676960580 और register update run #52676965853 जाँच के समय दोनों in progress थे; इन्हें success नहीं माना गया है।
+- Android instrumentation test अभी project में configured नहीं है: app module में फिलहाल केवल JUnit 4 unit-test dependency है, manifest में test runner नहीं है, और GitHub workflow emulator launch नहीं करता। इसलिए वर्तमान CI केवल local JVM unit tests और debug APK build करता है; picker/provider integration test का दावा नहीं किया जाएगा।
+- अगला कदम: सभी pending CI runs verify करना; उसके बाद emulator-based instrumentation test जोड़ने की लागत/व्यवहार्यता तय करना। Vivo Y16 manual test अभी भी बाकी है।
