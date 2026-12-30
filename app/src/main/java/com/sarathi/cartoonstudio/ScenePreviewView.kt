@@ -22,7 +22,8 @@ class ScenePreviewView(
     private val dialogue: String = "",
     characterReferenceUris: Map<String, String> = emptyMap(),
     private val expressionOverride: String = "",
-    private val characterExpressions: Map<String, String> = emptyMap()
+    private val characterExpressions: Map<String, String> = emptyMap(),
+    assignedCharacterNames: List<String> = emptyList()
 ) : View(context) {
     private val referenceBitmaps: Map<String, Bitmap> = characterReferenceUris.mapNotNull { (name, uri) ->
         val bitmap = runCatching {
@@ -32,9 +33,11 @@ class ScenePreviewView(
     }.toMap()
     private val dialogueEntries = dialogue.lines().map { it.trim() }.filter { it.isNotBlank() }
     private fun activeDialogue(): String = if (dialogueEntries.isEmpty()) "" else dialogueEntries[(frame / 96) % dialogueEntries.size]
-    private val speakerNames = dialogueEntries.map { line ->
+    // Keep assigned characters visible even when a scene has no dialogue.
+    // Dialogue speakers are added as well, with a three-character preview limit.
+    private val speakerNames = (assignedCharacterNames.map { it.trim() } + dialogueEntries.map { line ->
         line.substringBefore(":").trim().ifBlank { "कैरेक्टर" }
-    }.distinct().take(3)
+    }).filter { it.isNotBlank() }.distinct().take(3).ifEmpty { listOf("पात्र") }
     private fun activeSpeaker(): String = activeDialogue().substringBefore(":").trim().ifBlank { "कैरेक्टर" }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var playing = true
