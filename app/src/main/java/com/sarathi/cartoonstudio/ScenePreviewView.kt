@@ -655,6 +655,32 @@ class ScenePreviewView(
         }
     }
 
+    private fun drawWeatherCues(c: Canvas, hh: Float) {
+        val text = description.lowercase()
+        fun has(vararg words: String) = words.any { text.contains(it) }
+        if (has("बारिश", "वर्षा", "बरसात", "rain", "rainy")) {
+            paint.color = Color.rgb(91, 157, 205)
+            for (i in 0..10) {
+                val x = 48f + i * 53f
+                val y = 145f + (i % 3) * 38f
+                c.drawLine(x, y, x - 13f, y + 31f, paint)
+            }
+        }
+        if (has("बर्फ", "हिमपात", "snow", "snowfall")) {
+            paint.color = Color.rgb(248, 250, 255)
+            for (i in 0..17) {
+                val x = 30f + ((i * 79) % 590)
+                val y = 65f + ((i * 47) % 210)
+                c.drawCircle(x, y, 3f + (i % 3), paint)
+            }
+        }
+        if (has("कोहरा", "धुंध", "fog", "mist")) {
+            paint.color = Color.argb(105, 225, 232, 236)
+            c.drawRoundRect(RectF(0f, hh - 175f, 640f, hh - 145f), 15f, 15f, paint)
+            c.drawRoundRect(RectF(0f, hh - 112f, 640f, hh - 82f), 15f, 15f, paint)
+        }
+    }
+
     private fun drawRabbit(c: Canvas, x: Float, floor: Float, bob: Float) {
         val hop = abs(bob) * 1.8f
         paint.color = Color.rgb(242, 240, 229)
