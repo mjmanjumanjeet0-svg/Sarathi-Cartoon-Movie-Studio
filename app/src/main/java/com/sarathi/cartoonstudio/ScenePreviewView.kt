@@ -140,7 +140,7 @@ class ScenePreviewView(
             val characterExpression = characterExpressions[name]?.takeIf { it.isNotBlank() && it != "auto" } ?: sceneExpression
             drawPerson(canvas, x, hh - 42f, if (isActive) bob else 0f, if (isActive) phase else 0f,
                 if (isActive) action else "sit", isActive && (frame % 24 < 15), characterExpression,
-                shirtColorFor(name), hairColorFor(name))
+                shirtColorFor(name), hairColorFor(name), characterLooks[name].orEmpty())
             paint.color = if (isActive) Color.rgb(25, 85, 55) else Color.argb(190, 35, 45, 40)
             paint.textSize = 14f
             val labelWidth = paint.measureText(name.take(14))
@@ -219,7 +219,8 @@ class ScenePreviewView(
         speaking: Boolean,
         expression: String = "neutral",
         shirtColor: Int = Color.rgb(221, 70, 61),
-        hairColor: Int = Color.rgb(48, 37, 31)
+        hairColor: Int = Color.rgb(48, 37, 31),
+        lookDetails: String = ""
     ) {
         val seated = action == "sit"
         val bodyTop = if (seated) floor - 82f else floor - 95f - bob
@@ -278,7 +279,23 @@ class ScenePreviewView(
                 } else c.drawLine(x - 5f, headY + 13f, x + 5f, headY + 13f, paint)
             }
         }
+        // Optional simple accessory cues from the saved character look description.
         paint.style = Paint.Style.FILL
+        val accessoryText = lookDetails.lowercase()
+        if (listOf("टोपी", "टोप", "hat", "cap").any { accessoryText.contains(it) }) {
+            paint.color = Color.rgb(55, 65, 78)
+            c.drawRoundRect(x - 25f, headY - 30f, x + 25f, headY - 20f, 5f, 5f, paint)
+            c.drawRect(x - 16f, headY - 43f, x + 16f, headY - 25f, paint)
+        }
+        if (listOf("चश्मा", "glasses", "spectacles").any { accessoryText.contains(it) }) {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2.5f
+            paint.color = Color.rgb(35, 42, 48)
+            c.drawCircle(x - 9f, headY, 7f, paint)
+            c.drawCircle(x + 9f, headY, 7f, paint)
+            c.drawLine(x - 2f, headY, x + 2f, headY, paint)
+            paint.style = Paint.Style.FILL
+        }
         paint.color = Color.rgb(220, 157, 112)
         val armLift = when (action) {
             "wave" -> -42f - abs(phase) * 9f
