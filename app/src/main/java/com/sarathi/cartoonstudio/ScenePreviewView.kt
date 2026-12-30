@@ -86,10 +86,24 @@ class ScenePreviewView(
         canvas.scale(scale, scale)
         val hh = h / scale
         fun color(c: Int) { paint.color = c; paint.style = Paint.Style.FILL }
-        color(if (frame % 160 < 80) Color.rgb(139, 204, 238) else Color.rgb(126, 190, 228))
+        val nightScene = listOf("रात", "रात्रि", "चाँदनी", "चांदनी", "night", "midnight", "moonlight").any { description.contains(it, true) }
+        color(if (nightScene) Color.rgb(31, 43, 82) else if (frame % 160 < 80) Color.rgb(139, 204, 238) else Color.rgb(126, 190, 228))
         canvas.drawRect(0f, 0f, 640f, hh, paint)
-        color(Color.rgb(255, 218, 110))
-        canvas.drawCircle(540f - (frame % 100) * 0.35f, 48f, 25f, paint)
+        if (nightScene) {
+            color(Color.rgb(239, 235, 198))
+            canvas.drawCircle(540f, 48f, 23f, paint)
+            color(Color.rgb(31, 43, 82))
+            canvas.drawCircle(551f, 39f, 21f, paint)
+            color(Color.rgb(250, 247, 220))
+            for (i in 0..17) {
+                val x = 24f + ((i * 97) % 590)
+                val y = 24f + ((i * 53) % 125)
+                canvas.drawCircle(x, y, 1.8f, paint)
+            }
+        } else {
+            color(Color.rgb(255, 218, 110))
+            canvas.drawCircle(540f - (frame % 100) * 0.35f, 48f, 25f, paint)
+        }
         if (forest) {
             for (i in 0..5) {
                 val x = 25f + i * 112f
