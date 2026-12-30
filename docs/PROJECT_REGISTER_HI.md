@@ -264,3 +264,13 @@
 - Source commit `5008270bc55d5b6a8ea6134ecfecbe5f2cbbdee6`; workflow commit `abdadb92d1a87fd10060ca770dce55f41ecbc19d`; docs commit `d83602c3684f44d2433c432c57fcc8ce889c31c8`.
 - CI build/APK verification अभी लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
 - v0.73 APK final release नहीं है; फोन पर परीक्षण और बाकी मुख्य फीचर सत्यापन अभी आवश्यक हैं।
+
+
+### v0.74 artifact की ZIP/APK जाँच पूरी
+
+- CI run `52712572331`: build और upload दोनों सफल।
+- Artifact ID `18224028206`, ZIP size 923,272 bytes।
+- ZIP integrity: PASS (कोई खराब ZIP entry नहीं)।
+- `app-debug.apk`: 930,972 bytes।
+- APK SHA256: `b5c5845cb3d1490f48cb0bb54ee7bce9800717b2831adb5c1e59789498241561`।
+- अभी भी Vivo Y16 पर install/visual परीक्षण बाकी है; इसे final release न मानें।
