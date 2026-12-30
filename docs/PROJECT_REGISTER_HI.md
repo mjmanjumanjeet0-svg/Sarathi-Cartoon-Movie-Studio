@@ -192,3 +192,10 @@
 - Workflow में v0.71 branch शामिल।
 - CI/APK सत्यापन और Vivo Y16 परीक्षण लंबित।
 - यह केवल procedural 2D character design है; किसी व्यक्ति की त्वचा का अनुमान या generative AI नहीं।
+
+
+## v0.71 — CI और APK सत्यापन अपडेट (30 दिसंबर 2026)
+- CI run 52710959567 सफल; सभी मुख्य चरण सफल, Android debug APK build और upload सहित।
+- Artifact ID: 18223079027; ZIP आकार 916,617 bytes; SHA256 digest `5359edb4de26ac6b8c5ea749213d8ebf3f095547711a6f11ce38d8822ca4f6e6`।
+- Artifact उपलब्ध है; ZIP डाउनलोड करके अंदर की APK integrity जाँच अभी अलग से बाकी है।
+- Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ। यह final release नहीं है।
