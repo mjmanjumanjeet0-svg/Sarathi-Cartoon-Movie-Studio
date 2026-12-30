@@ -7,7 +7,7 @@
 | संस्करण | काम | स्थिति |
 |---|---|---|
 | v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना; डायलॉग स्पीकरों को भी शामिल करना | CI build सफल; artifacts 18216388226, 18217351135 और 18216513370 उपलब्ध |
-| v0.60 | तीन-पात्र सीमा में पहले डायलॉग स्पीकर दिखाना; डायलॉग में मौजूद लेकिन assigned न किए गए पात्रों के expression controls और reference preview जोड़ना | कोड/workflow commit; CI build परिणाम जाँचना बाकी |
+| v0.60 | तीन-पात्र सीमा में पहले डायलॉग स्पीकर दिखाना; डायलॉग में मौजूद लेकिन assigned न किए गए पात्रों के expression controls और reference preview जोड़ना | CI build सफल; run 52694447347; artifact 18217251656, 908,271 bytes (ZIP) |
 |---|---|---|
 | v0.56 | expression preview parameter जोड़ना/जोड़कर build | GitHub Actions build सफल; artifact ID 18215784054 |
 | v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | दो CI runs सफल; APK artifact ID 18217272271, 904,314 bytes; तीसरा register-only run भी सफल |
@@ -45,7 +45,7 @@
 
 ## अभी अधूरा / नहीं किया गया
 
-- हर पात्र के लिए अलग-अलग expression control: v0.58 में UI और preview wiring जोड़ी गई; CI/व्यवहार सत्यापन बाकी।
+- हर पात्र के लिए अलग-अलग expression control: v0.58 में UI और preview wiring जोड़ी गई; v0.60 build सफल, पर फोन पर व्यवहार परीक्षण बाकी।
 - वास्तविक आवाज़ से phoneme/audio-synced lip-sync।
 - realistic/human-like generative video; cartoon/realistic AI generation।
 - उन्नत 3D animation, विस्तृत character rigging, पूर्ण Flow-जैसा AI filmmaking।
