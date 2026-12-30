@@ -4,7 +4,7 @@
 रिपॉजिटरी: https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio
 
 ## वर्तमान संस्करण
-- ऐप संस्करण: **v0.51.0** (versionCode 51)
+- ऐप संस्करण: **v0.52.0** (versionCode 52)
 - v0.51 में reference image को पढ़ने योग्य bitmap के रूप में खोलने की जाँच है; बड़ी तस्वीरों को preview के लिए downsample किया जाता है।
 - तस्वीर की फाइल/पढ़ने की अनुमति उपलब्ध न हो तो स्पष्ट चेतावनी दिखाई जाती है और उपयोगकर्ता मौजूदा “तस्वीर चुनें / बदलें” बटन से दूसरी तस्वीर चुन सकता है।
 - URI permission save fail होने पर pending character selection reset होती है।
@@ -83,3 +83,13 @@
 - Test-infra CI परिणाम अपडेट: helper file run #52675197316 success; MainActivity integration #52675188976 और Gradle config #52675192793 failure हुए क्योंकि उन commits में helper source file उपलब्ध नहीं था (Kotlin unresolved reference)। यह failure कारण पहचान लिया गया; बाद का helper-file commit सफल है।
 - Unit-test file run #52675201541, Gradle config #52675214800, workflow test-step #52675220016 और register update #52675242811 जाँच के समय in progress थे। इनका अंतिम परिणाम बाकी है।
 - helper source file और उसके बाद के commits में dependency ordering सुधर गई है; अगला निर्णायक run #52675220016 / उसके बाद का workflow run है, जहाँ tests APK से पहले चलेंगे।
+
+
+### v0.52.0 — रेफरेंस तस्वीर हटाने पर permission cleanup (30 दिसंबर 2026)
+- तस्वीर हटाने की पुष्टि के बाद ऐप अब सेव की हुई reference URI की persistable read permission भी छोड़ने की कोशिश करता है।
+- यदि permission पहले ही revoke हो चुकी हो या URI stale हो, तो exception पकड़कर project से reference हटाने की प्रक्रिया जारी रहती है।
+- ऐप version metadata: **0.52.0 / versionCode 52**।
+- यह बदलाव privacy/resource cleanup है; तस्वीर पढ़ने की permission failure या missing-file के वास्तविक Android integration tests अभी पूरे नहीं हुए।
+- Unit tests के चारों checks सफल: #52675201541। Workflow में unit tests के बाद APK build करने वाला run #52675220016 सफल।
+- नए v0.52 commits: MainActivity cleanup `bc04cfd8f5d76c2d3334c8c3b9d70e66d9fa04ff`; version metadata `519259983673a7527ce2680cf6485aabcdca7152`।
+- v0.52 के लिए नवीनतम CI run अभी जाँचना बाकी है; CI success को Vivo Y16 test या release-ready APK नहीं माना जाएगा।
