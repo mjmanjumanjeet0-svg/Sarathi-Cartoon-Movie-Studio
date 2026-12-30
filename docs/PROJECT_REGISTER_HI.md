@@ -500,3 +500,12 @@
 - यह केवल export से पहले की जानकारी है; वास्तविक MP4 render success या फोन performance का परीक्षण नहीं।
 - Documentation: `docs/V0.84_EXPORT_PREFLIGHT_SUMMARY_HI.md`.
 - CI build/APK verification अभी लंबित; Vivo Y16 पर install/export परीक्षण नहीं हुआ। ऐप final release नहीं है।
+
+
+## v0.84 — CI और APK archive सत्यापन (30 दिसंबर 2026)
+
+- Branch `v0.84-export-preflight-summary`; CI run `52717826041` सफल; build और artifact upload सफल।
+- Artifact `18226903359`; ZIP 930,234 bytes; ZIP SHA256 `84da550c5e081b60f0b3b9e4bf0378536bf82c7989abef3a05a35dd738c76b4c`।
+- ZIP integrity test PASS; इसमें `app-debug.apk` 937,972 bytes है; APK SHA256 `b5eafd74fd92274cd187f3c150d5ba0db97af4955916c1449c11be84160f6e29`।
+- अतिरिक्त CI runs `52717836602` और `52717848786` में भी build और artifact upload सफल/पूरा हुआ; उनके artifacts `18226614531` और `18227012851` उपलब्ध हैं।
+- CI build और ZIP/APK file verification सफल है; Vivo Y16 पर install, MP4 export, playback, storage और performance परीक्षण अभी नहीं हुआ। यह final release नहीं है।
