@@ -93,3 +93,6 @@
 - Unit tests के चारों checks सफल: #52675201541। Workflow में unit tests के बाद APK build करने वाला run #52675220016 सफल।
 - नए v0.52 commits: MainActivity cleanup `bc04cfd8f5d76c2d3334c8c3b9d70e66d9fa04ff`; version metadata `519259983673a7527ce2680cf6485aabcdca7152`।
 - v0.52 के लिए नवीनतम CI run अभी जाँचना बाकी है; CI success को Vivo Y16 test या release-ready APK नहीं माना जाएगा।
+
+- बाद में run #52675365298 **success** हुआ: unit tests, debug APK build और APK artifact upload तीनों सफल। Artifact ID `18210151030`, आकार 891,763 bytes; यह v0.51/test-infrastructure SHA `87b5145879ca73c552b4a9762efc0deee6ac0b74` का debug APK है, v0.52 का नहीं।
+- v0.52 MainActivity और version metadata commits के नए CI runs #52675779845 और #52675784673 अभी queued हैं; इनके परिणाम pending हैं।
