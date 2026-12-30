@@ -2,7 +2,7 @@ name: Build Sarathi Cartoon Movie Studio APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, simple-flow-v0.38, v0.40-offline-cartoon-renderer, v0.41-scene-preview-player, v0.42-dialogue-mouth-preview, v0.43-multi-dialogue-preview, v0.44-speaker-focus-preview, v0.45-character-reference-preview, v0.46-character-continuity-panel, v0.47-character-look-lock, v0.48-renderer-look-settings, v0.49-multi-character-render, v0.50-avatar-style-shapes, v0.51-character-face-details, v0.52-character-expression-poses, v0.53-scene-expression-controls, v0.54-build-fix-expression ]
+    branches: [ main, simple-flow-v0.38, v0.40-offline-cartoon-renderer, v0.41-scene-preview-player, v0.42-dialogue-mouth-preview, v0.43-multi-dialogue-preview, v0.44-speaker-focus-preview, v0.45-character-reference-preview, v0.46-character-continuity-panel, v0.47-character-look-lock, v0.48-renderer-look-settings, v0.49-multi-character-render, v0.50-avatar-style-shapes, v0.51-character-face-details, v0.52-character-expression-poses, v0.53-scene-expression-controls, v0.54-build-fix-expression, v0.55-restore-scene-person ]
 jobs:
   build:
     runs-on: ubuntu-latest
