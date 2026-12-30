@@ -7,7 +7,7 @@
 | संस्करण | काम | स्थिति |
 |---|---|---|
 | v0.56 | expression preview parameter जोड़ना/जोड़कर build | GitHub Actions build सफल; artifact ID 18215784054 |
-| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | तीन GitHub Actions runs अभी in progress; build success अभी घोषित नहीं |\n| v0.58 | हर पात्र के लिए अलग expression controls | कोड, workflow और हिंदी दस्तावेज़ commit; दो CI runs queued/in progress; परिणाम बाकी |
+| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | दो CI runs सफल; APK artifact ID 18217272271, 904,314 bytes; तीसरा register-only run अभी in progress |\n| v0.58 | हर पात्र के लिए अलग expression controls | कोड, workflow और हिंदी दस्तावेज़ commit; दो CI runs queued/in progress; परिणाम बाकी |
 
 ## v0.57 में जोड़ा गया
 
@@ -35,7 +35,7 @@
 ## Build और test स्थिति
 
 - v0.56: GitHub Actions build successful; uploaded artifact 904,195 bytes (artifact ZIP); APK phone पर test नहीं हुआ।
-- v0.57: source commit मौजूद; CI runs 52693577299, 52693581587, 52693603671 अभी in progress।\n- v0.58: source commit मौजूद; CI runs 52693686533 और 52693690269 queued/in progress।
+- v0.57: दो CI runs 52693577299 और 52693581587 सफल; APK artifact ID 18217272271, आकार 904,314 bytes; run 52693603671 register-only commit के लिए in progress।\n- v0.58: source, workflow और docs commits मौजूद; CI runs 52693686533 और 52693690269 में setup सफल और Build debug APK step in progress; APK अभी नहीं बना।
 - Vivo Y16 पर वास्तविक install/test: अभी नहीं हुआ।
 - CI success को phone test या feature quality test नहीं माना जाएगा।
 
