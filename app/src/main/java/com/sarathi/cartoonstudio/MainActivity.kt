@@ -546,6 +546,11 @@ class MainActivity : Activity() {
                 else "कैरेक्टर प्रोफाइल — $wanted\\n$profile",
                 13f
             ))
+            container.addView(Button(this).apply {
+                text = "✎ इसी सीन से $wanted की पहचान बदलें"
+                isAllCaps = false
+                setOnClickListener { editCharacterProfile(p, match) }
+            })
             val uriText = match.optString("referenceImageUri").trim()
             if (uriText.isNotBlank()) {
                 container.addView(label("रेफरेंस तस्वीर: $wanted", 12f))
@@ -563,6 +568,32 @@ class MainActivity : Activity() {
                 container.addView(label("रेफरेंस तस्वीर अभी नहीं जोड़ी गई।", 12f))
             }
         }
+    }
+
+    private fun editCharacterProfile(p: JSONObject, character: JSONObject) {
+        val roleEdit = field("भूमिका", character.optString("role"))
+        val lookEdit = field(
+            "स्थायी पहचान, चेहरा/बाल, कपड़े और रंग का विवरण",
+            character.optString("look"),
+            4
+        )
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 4, 20, 4)
+            addView(roleEdit)
+            addView(lookEdit)
+        }
+        AlertDialog.Builder(this)
+            .setTitle(character.optString("name") + " की पहचान")
+            .setView(box)
+            .setNegativeButton("रद्द", null)
+            .setPositiveButton("सेव करें") { _, _ ->
+                character.put("role", roleEdit.text.toString().trim())
+                character.put("look", lookEdit.text.toString().trim())
+                saveProjects()
+                showStoryboard()
+            }
+            .show()
     }
 
     private fun chooseSceneCharacters(p: JSONObject, target: EditText) {
