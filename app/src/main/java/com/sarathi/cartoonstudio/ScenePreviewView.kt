@@ -201,13 +201,40 @@ class ScenePreviewView(
         paint.color = Color.BLACK
         c.drawCircle(x - 8f, headY, 2.5f, paint)
         c.drawCircle(x + 8f, headY, 2.5f, paint)
-        paint.color = Color.rgb(105, 35, 35)
+        // Facial expression details are deliberately simple, readable vector cues.
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 2.8f
+        paint.color = Color.rgb(55, 35, 30)
         when (expression) {
-            "happy" -> c.drawArc(x - 9f, headY + 4f, x + 9f, headY + 19f, 5f, 170f, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 2.5f })
-            "sad" -> c.drawArc(x - 9f, headY + 12f, x + 9f, headY + 24f, 190f, 160f, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 2.5f })
-            "surprised" -> c.drawCircle(x, headY + 13f, 5f, paint)
-            "angry" -> { c.drawLine(x - 15f, headY - 9f, x - 4f, headY - 5f, paint); c.drawLine(x + 4f, headY - 5f, x + 15f, headY - 9f, paint) }
-            else -> if (speaking) c.drawOval(x - 5f, headY + 9f, x + 5f, headY + 17f, paint) else c.drawLine(x - 4f, headY + 12f, x + 4f, headY + 12f, paint)
+            "happy" -> {
+                c.drawArc(x - 17f, headY - 12f, x - 3f, headY + 1f, 190f, 160f, false, paint)
+                c.drawArc(x + 3f, headY - 12f, x + 17f, headY + 1f, 190f, 160f, false, paint)
+                c.drawArc(x - 10f, headY + 5f, x + 10f, headY + 22f, 5f, 170f, false, paint)
+            }
+            "sad" -> {
+                c.drawLine(x - 17f, headY - 13f, x - 5f, headY - 8f, paint)
+                c.drawLine(x + 5f, headY - 8f, x + 17f, headY - 13f, paint)
+                c.drawArc(x - 10f, headY + 12f, x + 10f, headY + 25f, 185f, 170f, false, paint)
+            }
+            "surprised" -> {
+                c.drawArc(x - 17f, headY - 18f, x - 2f, headY - 5f, 195f, 150f, false, paint)
+                c.drawArc(x + 2f, headY - 18f, x + 17f, headY - 5f, 195f, 150f, false, paint)
+                paint.style = Paint.Style.FILL
+                c.drawOval(x - 5f, headY + 7f, x + 5f, headY + 22f, paint)
+            }
+            "angry" -> {
+                c.drawLine(x - 18f, headY - 14f, x - 5f, headY - 7f, paint)
+                c.drawLine(x + 5f, headY - 7f, x + 18f, headY - 14f, paint)
+                c.drawLine(x - 9f, headY + 17f, x + 9f, headY + 17f, paint)
+            }
+            else -> {
+                c.drawLine(x - 15f, headY - 12f, x - 4f, headY - 12f, paint)
+                c.drawLine(x + 4f, headY - 12f, x + 15f, headY - 12f, paint)
+                if (speaking) {
+                    paint.style = Paint.Style.FILL
+                    c.drawOval(x - 5f, headY + 8f, x + 5f, headY + 19f, paint)
+                } else c.drawLine(x - 5f, headY + 13f, x + 5f, headY + 13f, paint)
+            }
         }
         paint.style = Paint.Style.FILL
         paint.color = Color.rgb(220, 157, 112)
