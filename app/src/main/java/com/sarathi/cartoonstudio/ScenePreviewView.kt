@@ -13,7 +13,12 @@ import kotlin.math.sin
  * Lightweight, local animated scene thumbnail for storyboard review.
  * It is a procedural 2D preview, not an AI-generated video.
  */
-class ScenePreviewView(context: Context, private val description: String) : View(context) {
+class ScenePreviewView(
+    context: Context,
+    private val description: String,
+    private val dialogue: String = "",
+    private val speaker: String = ""
+) : View(context) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var playing = true
     private var frame = 0
@@ -94,8 +99,17 @@ class ScenePreviewView(context: Context, private val description: String) : View
             "walk" -> sin(tick * 0.08f) * 25f
             else -> 0f
         }
-        drawPerson(canvas, 290f + walk, hh - 42f, bob, phase, action)
+        drawPerson(canvas, 290f + walk, hh - 42f, bob, phase, action, dialogue.isNotBlank() && (frame % 24 < 15))
         if (rabbit) drawRabbit(canvas, 440f - walk * 0.3f, hh - 42f, bob)
+        if (dialogue.isNotBlank()) {
+            paint.color = Color.argb(205, 20, 35, 30)
+            canvas.drawRoundRect(RectF(12f, hh - 82f, 628f, hh - 48f), 8f, 8f, paint)
+            paint.color = Color.WHITE
+            paint.textSize = 15f
+            val who = if (speaker.isBlank()) "डायलॉग" else speaker
+            val line = (who + ": " + dialogue).take(65)
+            canvas.drawText(line, 22f, hh - 59f, paint)
+        }
         color(Color.argb(190, 20, 35, 30))
         canvas.drawRoundRect(RectF(12f, 10f, 628f, 44f), 9f, 9f, paint)
         paint.color = Color.WHITE; paint.textSize = 17f
@@ -107,7 +121,7 @@ class ScenePreviewView(context: Context, private val description: String) : View
         }
     }
 
-    private fun drawPerson(c: Canvas, x: Float, floor: Float, bob: Float, phase: Float, action: String) {
+    private fun drawPerson(c: Canvas, x: Float, floor: Float, bob: Float, phase: Float, action: String, speaking: Boolean) {
         val seated = action == "sit"
         val bodyTop = if (seated) floor - 82f else floor - 95f - bob
         val headY = if (seated) floor - 100f else floor - 112f - bob
@@ -130,6 +144,9 @@ class ScenePreviewView(context: Context, private val description: String) : View
         paint.color = Color.BLACK
         c.drawCircle(x - 8f, headY, 2.5f, paint)
         c.drawCircle(x + 8f, headY, 2.5f, paint)
+        paint.color = Color.rgb(105, 35, 35)
+        if (speaking) c.drawOval(x - 5f, headY + 9f, x + 5f, headY + 17f, paint)
+        else c.drawLine(x - 4f, headY + 12f, x + 4f, headY + 12f, paint)
         paint.color = Color.rgb(220, 157, 112)
         val armLift = when (action) {
             "wave" -> -42f - abs(phase) * 9f
