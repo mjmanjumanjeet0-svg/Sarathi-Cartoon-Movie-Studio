@@ -115,3 +115,14 @@
 - Workflow में v0.66 branch शामिल की।
 - Documentation: `docs/V0.66_CHARACTER_EYE_AND_GLASSES_CUES_HI.md`.
 - अभी CI build/ APK artifact सत्यापित नहीं हुआ; Vivo Y16 पर परीक्षण नहीं हुआ।
+
+
+## v0.66 — CI और APK सत्यापन अपडेट (30 दिसंबर 2026)
+- Branch: `v0.66-character-eye-and-glasses-cues`.
+- तीनों CI runs सफल: 52709366792, 52709371292 और 52709378976.
+- तीन APK artifacts डाउनलोड करके ZIP integrity जाँची; तीनों में `app-debug.apk` मौजूद है और ZIP test PASS.
+- Artifact 18223456815: ZIP 913,486 bytes; APK 921,232 bytes; APK SHA256 `ea37f1220a7d41d6670f7cb822987741bb920beceeb2bb19d47f8a750ceb6f5a`.
+- Artifact 18223383427: ZIP 913,484 bytes; APK 921,232 bytes; APK SHA256 `d2523414ea822daea3ed2c7da524f6ada0793fbc0d190184aa8a96589479ee6b`.
+- Artifact 18223641539: ZIP 913,483 bytes; APK 921,232 bytes; APK SHA256 `0118b9f8d0687d3f62fdb663c69d1ffa6e3db021708e4406294db0c52e58dbd3`.
+- CI build और artifact सत्यापित हैं; इसका अर्थ फोन पर परीक्षण सफल होना नहीं है। Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है।
+- ऐप अभी final release नहीं है; वास्तविक generative AI video और Flow-जैसी क्षमताएँ अधूरी हैं।
