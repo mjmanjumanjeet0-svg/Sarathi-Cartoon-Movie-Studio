@@ -1302,6 +1302,44 @@ class MainActivity : Activity() {
         val scenes = p.optJSONArray("scenes") ?: JSONArray()
         currentContent.addView(label("कुल सीन: " + scenes.length()))
         button("＋ नया सीन जोड़ें") { addScene(p) }
+        // Editable lightweight storyboard timeline. Each scene defaults to four seconds.
+        currentContent.addView(label("🎞️ मूवी टाइमलाइन — हर सीन की अवधि बदलें", 15f))
+        var timelineCursor = 0
+        for (timelineIndex in 0 until scenes.length()) {
+            val timelineScene = scenes.optJSONObject(timelineIndex) ?: continue
+            val duration = timelineScene.optInt("durationSeconds", 4).coerceIn(1, 30)
+            val start = timelineCursor
+            val end = start + duration
+            val timelineRow = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(12, 8, 12, 8)
+                setBackgroundColor(Color.rgb(235, 242, 238))
+            }
+            timelineRow.addView(label("सीन " + (timelineIndex + 1) + ": " + timelineScene.optString("title") + " | " + start + "s – " + end + "s | अवधि " + duration + "s", 14f))
+            val durationControls = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            val less = Button(this).apply {
+                text = "−1 सेकंड"; isAllCaps = false
+                isEnabled = duration > 1
+                setOnClickListener {
+                    timelineScene.put("durationSeconds", (timelineScene.optInt("durationSeconds", 4) - 1).coerceAtLeast(1))
+                    saveProjects(); showStoryboard()
+                }
+            }
+            val more = Button(this).apply {
+                text = "+1 सेकंड"; isAllCaps = false
+                isEnabled = duration < 30
+                setOnClickListener {
+                    timelineScene.put("durationSeconds", (timelineScene.optInt("durationSeconds", 4) + 1).coerceAtMost(30))
+                    saveProjects(); showStoryboard()
+                }
+            }
+            durationControls.addView(less, LinearLayout.LayoutParams(0, -2, 1f))
+            durationControls.addView(more, LinearLayout.LayoutParams(0, -2, 1f))
+            timelineRow.addView(durationControls)
+            currentContent.addView(timelineRow, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 3, 0, 3) })
+            timelineCursor = end
+        }
+        currentContent.addView(label("कुल अनुमानित अवधि: " + timelineCursor + " सेकंड", 14f))
         if (scenes.length() == 0) currentContent.addView(label("सीन जोड़ने पर वे यहाँ क्रम से दिखाई देंगे।"))
         for (i in 0 until scenes.length()) {
             val s = scenes.optJSONObject(i) ?: continue
