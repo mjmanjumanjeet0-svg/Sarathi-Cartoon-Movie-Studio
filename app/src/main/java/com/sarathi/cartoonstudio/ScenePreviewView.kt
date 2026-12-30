@@ -116,6 +116,7 @@ class ScenePreviewView(
         canvas.drawRect(0f, hh - 42f, 640f, hh, paint)
         drawSceneProps(canvas, hh)
         drawEnvironmentCues(canvas, hh)
+        drawWeatherCues(canvas, hh)
         val tick = if (playing) frame.toFloat() else 0f
         val phase = sin(tick * 0.22f)
         val bob = when (action) {
