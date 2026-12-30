@@ -1,11 +1,13 @@
 package com.sarathi.cartoonstudio
 
-/** Accepts only content-provider URIs returned by the document picker. */
+/** Accepts only non-empty content-provider URIs returned by the document picker. */
 internal object ReferenceImageUriPolicy {
     fun isSupported(uriText: String): Boolean {
         val value = uriText.trim()
-        if (value.isEmpty()) return false
-        return value.startsWith("content://", ignoreCase = true) &&
-            value.length > "content://".length
+        val prefix = "content://"
+        if (!value.startsWith(prefix, ignoreCase = true)) return false
+        val remainder = value.substring(prefix.length)
+        val authority = remainder.substringBefore('/').substringBefore('?').substringBefore('#')
+        return authority.isNotBlank() && authority.none { it.isWhitespace() }
     }
 }
