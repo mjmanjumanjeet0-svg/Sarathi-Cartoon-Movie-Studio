@@ -275,3 +275,10 @@
 - Documentation commit: `775a27745e3bb2d57823d0cf715f0262fe366ee5`.
 - CI build/APK जाँच लंबित; Vivo Y16 परीक्षण नहीं हुआ।
 - v0.74 CI run `52712572331` की पिछली जाँच में Build debug APK चल रहा था; अंतिम नतीजा अभी सत्यापित नहीं।
+
+
+### v0.75 build त्रुटि और सुधार
+
+- पहला CI run `52712771903` compile में असफल हुआ: `ScenePreviewView.kt` में Android `Path` import नहीं था।
+- सुधार commit `01d1f32a4dea80d9417527f1bce27d9142280a07`: `android.graphics.Path` import जोड़ा।
+- सुधार के बाद नया CI build अभी लंबित है; APK उपलब्ध नहीं माना जाएगा जब तक build और artifact जाँच सफल न हों।
