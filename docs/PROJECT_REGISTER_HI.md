@@ -264,3 +264,14 @@
 - Source commit `5008270bc55d5b6a8ea6134ecfecbe5f2cbbdee6`; workflow commit `abdadb92d1a87fd10060ca770dce55f41ecbc19d`; docs commit `d83602c3684f44d2433c432c57fcc8ce889c31c8`.
 - CI build/APK verification अभी लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
 - v0.73 APK final release नहीं है; फोन पर परीक्षण और बाकी मुख्य फीचर सत्यापन अभी आवश्यक हैं।
+
+
+## v0.75 — वातावरण के संकेत (कोड जोड़ा; CI लंबित)
+
+- Branch: `v0.75-environment-cue-preview`, v0.74 से।
+- Scene description के हिंदी/अंग्रेज़ी cues से पेड़, पहाड़, बादल, सूरज और नदी/तालाब/झील के साधारण 2D vector shapes जोड़े।
+- Source commit: `306a0d22c5e5fd0da0587dc686db007d9926ccce`.
+- Workflow commit: `0febb50eaf5ac36c5a677f6fd3137f4cc0263226`.
+- Documentation commit: `775a27745e3bb2d57823d0cf715f0262fe366ee5`.
+- CI build/APK जाँच लंबित; Vivo Y16 परीक्षण नहीं हुआ।
+- v0.74 CI run `52712572331` की पिछली जाँच में Build debug APK चल रहा था; अंतिम नतीजा अभी सत्यापित नहीं।
