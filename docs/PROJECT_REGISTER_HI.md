@@ -540,3 +540,10 @@
 - Artifact ZIP: 930,907 bytes; ZIP integrity PASS; SHA256 `b2e6003f48c00241c95d14025ad8be368e7c97c1049f097ea1a63296f4d5e445`.
 - APK `app-debug.apk`: 938,660 bytes; SHA256 `89c6439f707501974dc530c1a8325da7873540e7192cf22e402b69f9418bb42e`.
 - This verifies the CI artifact only. Vivo Y16 installation and real MP4 export/storage tests remain pending.
+
+
+### v0.86 CI compile failure and fix
+
+- CI run `52718368731` failed at Kotlin compile: `ProgressDialog.max` expects Int, while total frame count is Long.
+- Fixed by using a 0–1000 progress scale and converting the callback frame ratio to that range. Displayed frame counts remain actual counts.
+- Fix commit: `65307fa1c979356ccfda82d475de563d80d4222f`. Rebuild pending.
