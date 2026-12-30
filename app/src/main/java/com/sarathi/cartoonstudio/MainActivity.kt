@@ -531,12 +531,13 @@ class MainActivity : Activity() {
                 val candidate = chars.optJSONObject(j) ?: continue
                 if (candidate.optString("name").trim() == wanted) { match = candidate; break }
             }
-            if (match == null) {
+            val character = match
+            if (character == null) {
                 container.addView(label("⚠ $wanted: कैरेक्टर प्रोफाइल नहीं मिला।", 13f))
                 continue
             }
-            val role = match.optString("role").trim()
-            val look = match.optString("look").trim()
+            val role = character.optString("role").trim()
+            val look = character.optString("look").trim()
             val profile = buildString {
                 if (role.isNotBlank()) append("भूमिका: ").append(role).append("\\n")
                 if (look.isNotBlank()) append("स्थायी पहचान/कपड़े: ").append(look)
@@ -549,9 +550,9 @@ class MainActivity : Activity() {
             container.addView(Button(this).apply {
                 text = "✎ इसी सीन से $wanted की पहचान बदलें"
                 isAllCaps = false
-                setOnClickListener { editCharacterProfile(p, match) }
+                setOnClickListener { editCharacterProfile(p, character) }
             })
-            val uriText = match.optString("referenceImageUri").trim()
+            val uriText = character.optString("referenceImageUri").trim()
             if (uriText.isNotBlank()) {
                 container.addView(label("रेफरेंस तस्वीर: $wanted", 12f))
                 try {
