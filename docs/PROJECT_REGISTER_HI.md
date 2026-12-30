@@ -295,3 +295,21 @@
 - ZIP SHA256: `803a8c20df5d5a0a96590573e677d48a4f9a705af2053cf707987a425c764f3c`।
 - यह procedural 2D environment preview है; generative AI video नहीं।
 - Vivo Y16 पर install, playback, export और memory/performance परीक्षण अभी बाकी हैं। यह final release नहीं है।
+
+
+### v0.76 मौसम संकेत प्रीव्यू — काम शुरू
+
+- नया branch: `v0.76-weather-cue-preview` (v0.75 से)।
+- `ScenePreviewView.kt` में बारिश, बर्फ और कोहरे के सरल वेक्टर संकेत जोड़े; scene render में call जोड़ा।
+- workflow में v0.76 branch शामिल।
+- विवरण: `docs/V0.76_WEATHER_CUE_PREVIEW_HI.md`।
+- स्रोत commit: `a402848b6b424ba3ea049962456e33e71fa2e8d2`; render call commit: `40e5196a8afa32ffa2b8aa098473960e68f9486f`; workflow commit: `7e6ae2881e31f9516852db9482ea3881a8cece9c`; docs commit: `396d2fb66a4229240946e31e2fd6ffc509078c84`।
+- CI Build: लंबित; APK artifact: उपलब्ध नहीं; Vivo Y16 परीक्षण: नहीं हुआ।
+
+### v0.75 पर्यावरण संकेत — Build और APK जाँच सफल
+
+- CI run `52712929182` सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18225081165`; ZIP 924,400 bytes; ZIP integrity PASS।
+- APK 932,140 bytes; APK SHA256 `eb5899032a08b07e0ab1b5e9f860b6806f496b2bd08464795b93e3c444e24734`।
+- ZIP SHA256 `803a8c20df5d5a0a96590573e677d48a4f9a705af2053cf707987a425c764f3c`।
+- Vivo Y16 परीक्षण बाकी; final release नहीं।
