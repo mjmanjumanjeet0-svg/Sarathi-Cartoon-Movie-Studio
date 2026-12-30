@@ -282,3 +282,16 @@
 - पहला CI run `52712771903` compile में असफल हुआ: `ScenePreviewView.kt` में Android `Path` import नहीं था।
 - सुधार commit `01d1f32a4dea80d9417527f1bce27d9142280a07`: `android.graphics.Path` import जोड़ा।
 - सुधार के बाद नया CI build अभी लंबित है; APK उपलब्ध नहीं माना जाएगा जब तक build और artifact जाँच सफल न हों।
+
+
+### v0.75 पर्यावरण संकेत — Build और APK जाँच सफल
+
+- सुधार commit `01d1f32a4dea80d9417527f1bce27d9142280a07` के बाद CI run `52712929182` सफल।
+- Build debug APK और Upload APK दोनों steps सफल।
+- Artifact ID `18225081165`; ZIP size 924,400 bytes।
+- ZIP integrity: PASS।
+- `app-debug.apk`: 932,140 bytes।
+- APK SHA256: `eb5899032a08b07e0ab1b5e9f860b6806f496b2bd08464795b93e3c444e24734`।
+- ZIP SHA256: `803a8c20df5d5a0a96590573e677d48a4f9a705af2053cf707987a425c764f3c`।
+- यह procedural 2D environment preview है; generative AI video नहीं।
+- Vivo Y16 पर install, playback, export और memory/performance परीक्षण अभी बाकी हैं। यह final release नहीं है।
