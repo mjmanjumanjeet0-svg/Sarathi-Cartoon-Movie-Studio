@@ -113,6 +113,7 @@ class ScenePreviewView(
         }
         color(if (water) Color.rgb(62, 158, 205) else Color.rgb(83, 164, 87))
         canvas.drawRect(0f, hh - 42f, 640f, hh, paint)
+        drawSceneProps(canvas, hh)
         val tick = if (playing) frame.toFloat() else 0f
         val phase = sin(tick * 0.22f)
         val bob = when (action) {
@@ -535,6 +536,68 @@ class ScenePreviewView(
         paint.strokeWidth = 8f
         c.drawLine(x - 21f, bodyTop + 18f, x - 43f, bodyTop + 35f, paint)
         c.drawLine(x + 21f, bodyTop + 18f, x + 43f, bodyTop + armLift, paint)
+    }
+
+    /** Draw lightweight scene objects from Hindi/English scene-description keywords. */
+    private fun drawSceneProps(c: Canvas, hh: Float) {
+        val text = description.lowercase()
+        fun has(vararg words: String) = words.any { text.contains(it) }
+        if (has("मेज", "टेबल", "table", "desk")) {
+            paint.color = Color.rgb(132, 83, 48)
+            c.drawRect(65f, hh - 118f, 190f, hh - 108f, paint)
+            c.drawRect(78f, hh - 108f, 88f, hh - 43f, paint)
+            c.drawRect(167f, hh - 108f, 177f, hh - 43f, paint)
+        }
+        if (has("कुर्सी", "chair")) {
+            paint.color = Color.rgb(145, 91, 53)
+            c.drawRoundRect(500f, hh - 120f, 555f, hh - 112f, 4f, 4f, paint)
+            c.drawRect(505f, hh - 150f, 513f, hh - 112f, paint)
+            c.drawRect(505f, hh - 112f, 513f, hh - 43f, paint)
+            c.drawRect(545f, hh - 112f, 553f, hh - 43f, paint)
+        }
+        if (has("दरवाजा", "दरवाज़ा", "door")) {
+            paint.color = Color.rgb(112, 72, 48)
+            c.drawRoundRect(RectF(540f, 100f, 610f, hh - 42f), 5f, 5f, paint)
+            paint.color = Color.rgb(224, 184, 102)
+            c.drawCircle(594f, (hh + 58f) / 2f, 4f, paint)
+        }
+        if (has("खिड़की", "खिड़की", "window")) {
+            paint.color = Color.rgb(244, 225, 170)
+            c.drawRect(38f, 115f, 132f, 190f, paint)
+            paint.color = Color.rgb(80, 126, 155)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 5f
+            c.drawRect(38f, 115f, 132f, 190f, paint)
+            c.drawLine(85f, 115f, 85f, 190f, paint)
+            c.drawLine(38f, 152f, 132f, 152f, paint)
+            paint.style = Paint.Style.FILL
+        }
+        if (has("कार", "गाड़ी", "गाड़ी", "car", "vehicle")) {
+            paint.color = Color.rgb(58, 119, 183)
+            c.drawRoundRect(RectF(390f, hh - 112f, 520f, hh - 68f), 14f, 14f, paint)
+            paint.color = Color.rgb(177, 218, 232)
+            c.drawRect(415f, hh - 105f, 485f, hh - 88f, paint)
+            paint.color = Color.rgb(35, 42, 48)
+            c.drawCircle(418f, hh - 66f, 11f, paint)
+            c.drawCircle(492f, hh - 66f, 11f, paint)
+        }
+        if (has("फूल", "flower", "फूलों")) {
+            for (i in 0..2) {
+                val x = 225f + i * 42f
+                paint.color = Color.rgb(48, 132, 65)
+                c.drawRect(x - 2f, hh - 78f, x + 2f, hh - 43f, paint)
+                paint.color = if (i % 2 == 0) Color.rgb(230, 91, 126) else Color.rgb(246, 190, 65)
+                c.drawCircle(x, hh - 84f, 8f, paint)
+                c.drawCircle(x - 7f, hh - 78f, 6f, paint)
+                c.drawCircle(x + 7f, hh - 78f, 6f, paint)
+            }
+        }
+        if (has("बेंच", "bench")) {
+            paint.color = Color.rgb(130, 83, 48)
+            c.drawRoundRect(RectF(220f, hh - 105f, 350f, hh - 96f), 4f, 4f, paint)
+            c.drawRect(232f, hh - 96f, 240f, hh - 43f, paint)
+            c.drawRect(330f, hh - 96f, 338f, hh - 43f, paint)
+        }
     }
 
     private fun drawRabbit(c: Canvas, x: Float, floor: Float, bob: Float) {
