@@ -16,9 +16,10 @@ import kotlin.math.sin
 class ScenePreviewView(
     context: Context,
     private val description: String,
-    private val dialogue: String = "",
-    private val speaker: String = ""
+    private val dialogue: String = ""
 ) : View(context) {
+    private val dialogueEntries = dialogue.lines().map { it.trim() }.filter { it.isNotBlank() }
+    private fun activeDialogue(): String = if (dialogueEntries.isEmpty()) "" else dialogueEntries[(frame / 96) % dialogueEntries.size]
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var playing = true
     private var frame = 0
@@ -99,16 +100,15 @@ class ScenePreviewView(
             "walk" -> sin(tick * 0.08f) * 25f
             else -> 0f
         }
-        drawPerson(canvas, 290f + walk, hh - 42f, bob, phase, action, dialogue.isNotBlank() && (frame % 24 < 15))
+        val currentDialogue = activeDialogue()
+        drawPerson(canvas, 290f + walk, hh - 42f, bob, phase, action, currentDialogue.isNotBlank() && (frame % 24 < 15))
         if (rabbit) drawRabbit(canvas, 440f - walk * 0.3f, hh - 42f, bob)
-        if (dialogue.isNotBlank()) {
+        if (currentDialogue.isNotBlank()) {
             paint.color = Color.argb(205, 20, 35, 30)
             canvas.drawRoundRect(RectF(12f, hh - 82f, 628f, hh - 48f), 8f, 8f, paint)
             paint.color = Color.WHITE
             paint.textSize = 15f
-            val who = if (speaker.isBlank()) "डायलॉग" else speaker
-            val line = (who + ": " + dialogue).take(65)
-            canvas.drawText(line, 22f, hh - 59f, paint)
+            canvas.drawText(currentDialogue.take(65), 22f, hh - 59f, paint)
         }
         color(Color.argb(190, 20, 35, 30))
         canvas.drawRoundRect(RectF(12f, 10f, 628f, 44f), 9f, 9f, paint)
