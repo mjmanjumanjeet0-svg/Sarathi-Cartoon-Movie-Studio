@@ -6,8 +6,8 @@
 
 | संस्करण | काम | स्थिति |
 |---|---|---|
-| v0.64 | saved look के रंग शब्द से टोपी का रंग | कोड और workflow commit; CI परिणाम प्रतीक्षित |
-| v0.63 | saved look text से साधारण टोपी/चश्मा cues | कोड और workflow commit; CI परिणाम प्रतीक्षित |
+| v0.64 | saved look के रंग शब्द से टोपी का रंग | CI build सफल; run 52708640650; artifact 18222978783, ZIP 911,740 bytes; app-debug.apk 919,456 bytes; SHA256 9592ef8964f942e43d91368528959f6eee74c1cdb24cee63967c0d2fa4fb80b8 |
+| v0.63 | saved look text से साधारण टोपी/चश्मा cues | CI build सफल; run 52708530541; artifact 18223925119, ZIP 911,152 bytes; app-debug.apk 918,852 bytes |
 | v0.62 | पात्र के saved look विवरण से बालों का रंग; कपड़ों का रंग v0.61 palette से अलग | CI build सफल; run 52708212728; artifact 18222353185, ZIP 910,410 bytes; ZIP में app-debug.apk 918,128 bytes |
 | v0.61 | सेव किए गए प्रति-पात्र रंग पैलेट को 2D सीन प्रीव्यू में लागू करना | दो CI builds सफल; run 52694755262 का artifact 18217915636 (909,583 bytes ZIP), run 52694759715 का artifact 18216974190 (909,584 bytes ZIP) |
 | v0.60 | तीन-पात्र सीमा में पहले डायलॉग स्पीकर दिखाना; डायलॉग में मौजूद लेकिन assigned न किए गए पात्रों के expression controls और reference preview जोड़ना | CI build सफल; run 52694447347; artifact 18217251656, 908,271 bytes ZIP |
@@ -16,13 +16,15 @@
 ## v0.64 में जोड़ा गया
 
 - saved look में रंग शब्द से टोपी का रंग चुना जाता है; अज्ञात रंग पर गहरा default।
-- CI build और artifact की जाँच बाकी; फोन परीक्षण नहीं हुआ।
+- CI run 52708640650 सफल; artifact ZIP डाउनलोड और सूची जाँची; `app-debug.apk` 919,456 bytes; SHA256 `9592ef8964f942e43d91368528959f6eee74c1cdb24cee63967c0d2fa4fb80b8`।
+- Vivo Y16 पर परीक्षण नहीं हुआ।
 
 ## v0.63 में जोड़ा गया
 
 - saved look text में टोपी/hat/cap होने पर साधारण vector टोपी cue।
 - saved look text में चश्मा/glasses/spectacles होने पर साधारण vector चश्मा cue।
-- CI build और APK जाँच प्रतीक्षित; फोन परीक्षण नहीं हुआ।
+- CI run 52708530541 सफल; artifact 18223925119, ZIP 911,152 bytes; `app-debug.apk` 918,852 bytes।
+- Vivo Y16 पर परीक्षण नहीं हुआ।
 
 ## v0.62 में जोड़ा गया
 
@@ -71,7 +73,7 @@
 - Branch: `v0.64-accessory-color-controls`.
 - ScenePreviewView में accessoryColorFor() जोड़ा; saved look text से टोपी का रंग चुना जाता है।
 - Workflow में v0.64 branch जोड़ी गई।
-- CI build/artifact: परिणाम प्रतीक्षित।
+- CI run 52708640650 सफल; artifact 18222978783, ZIP 911,740 bytes; `app-debug.apk` 919,456 bytes; SHA256 `9592ef8964f942e43d91368528959f6eee74c1cdb24cee63967c0d2fa4fb80b8`।
 - Vivo Y16 पर परीक्षण नहीं हुआ।
 
 ## v0.63 build
@@ -79,7 +81,7 @@
 - Branch: `v0.63-character-accessory-preview`.
 - ScenePreviewView में saved look के आधार पर hat और glasses cues जोड़े गए।
 - Workflow में v0.63 branch जोड़ी गई।
-- CI build/artifact: परिणाम प्रतीक्षित।
+- CI run 52708530541 सफल; artifact 18223925119, ZIP 911,152 bytes; `app-debug.apk` 918,852 bytes।
 - Vivo Y16 पर परीक्षण नहीं हुआ।
 
 ## v0.62 build
@@ -101,6 +103,6 @@
 
 ## अगला कदम
 
-1. v0.62 में रंग पहचान की सीमाएँ जाँचना और अगला सुधार तय करना।
-2. पात्र के accessory/आँख/अन्य style cues को सुरक्षित और स्पष्ट रूप से अलग करना।
+1. v0.65 में प्रति-पात्र accessory और चेहरे के style cues को और स्पष्ट करना।
+2. character look text की रंग/शब्द पहचान के परीक्षण बढ़ाना।
 3. जब ऐप का मुख्य फीचर सेट पूरा हो, तब ही final APK बनाकर Vivo Y16 पर install और व्यवहार परीक्षण करना।
