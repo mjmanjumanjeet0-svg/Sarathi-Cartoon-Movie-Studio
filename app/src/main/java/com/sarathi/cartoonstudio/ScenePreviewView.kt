@@ -1,6 +1,9 @@
 package com.sarathi.cartoonstudio
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -16,8 +19,15 @@ import kotlin.math.sin
 class ScenePreviewView(
     context: Context,
     private val description: String,
-    private val dialogue: String = ""
+    private val dialogue: String = "",
+    characterReferenceUris: Map<String, String> = emptyMap()
 ) : View(context) {
+    private val referenceBitmaps: Map<String, Bitmap> = characterReferenceUris.mapNotNull { (name, uri) ->
+        val bitmap = runCatching {
+            context.contentResolver.openInputStream(Uri.parse(uri))?.use { BitmapFactory.decodeStream(it) }
+        }.getOrNull()
+        if (bitmap != null) name to bitmap else null
+    }.toMap()
     private val dialogueEntries = dialogue.lines().map { it.trim() }.filter { it.isNotBlank() }
     private fun activeDialogue(): String = if (dialogueEntries.isEmpty()) "" else dialogueEntries[(frame / 96) % dialogueEntries.size]
     private val speakerNames = dialogueEntries.map { line ->
@@ -129,7 +139,14 @@ class ScenePreviewView(
             canvas.drawRoundRect(RectF(12f, hh - 82f, 628f, hh - 48f), 8f, 8f, paint)
             paint.color = Color.WHITE
             paint.textSize = 15f
-            canvas.drawText(currentDialogue.take(65), 22f, hh - 59f, paint)
+            val activeName = activeSpeaker()
+            val reference = referenceBitmaps[activeName]
+            val textLimit = if (reference != null) 48 else 65
+            canvas.drawText(currentDialogue.take(textLimit), 22f, hh - 59f, paint)
+            if (reference != null) {
+                val dst = RectF(572f, hh - 79f, 616f, hh - 51f)
+                canvas.drawBitmap(reference, null, dst, paint.apply { isFilterBitmap = true })
+            }
         }
         color(Color.argb(190, 20, 35, 30))
         canvas.drawRoundRect(RectF(12f, 10f, 628f, 44f), 9f, 9f, paint)
