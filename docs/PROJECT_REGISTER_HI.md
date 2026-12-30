@@ -179,5 +179,6 @@
 - Character editor में supported शब्दों का hint जोड़ा।
 - Documentation: `docs/V0.70_CHARACTER_NOSE_STYLE_CUES_HI.md`.
 - Workflow में v0.70 branch शामिल।
-- CI build/APK artifact लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
+- v0.69 CI run 52710624217 सफल; artifact 18223118426, ZIP 915,734 bytes; ZIP integrity PASS; app-debug.apk 923,464 bytes; APK SHA256 `3cd47e7f4857d5e1d004cea0ed175263bc05a76b87d5a65b4a4b7906dbba1736`।
+- Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
 - यह procedural 2D vector preview है, generative AI नहीं।
