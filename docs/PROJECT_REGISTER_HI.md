@@ -35,7 +35,7 @@
 ## Build और test स्थिति
 
 - v0.56: GitHub Actions build successful; uploaded artifact 904,195 bytes (artifact ZIP); APK phone पर test नहीं हुआ।
-- v0.57: दो CI runs 52693577299 और 52693581587 सफल; APK artifact ID 18217272271, आकार 904,314 bytes; run 52693603671 register-only commit के लिए in progress।\n- v0.58: source, workflow और docs commits मौजूद; CI runs 52693686533 और 52693690269 में setup सफल और Build debug APK step in progress; APK अभी नहीं बना।
+- v0.57: दो CI runs 52693577299 और 52693581587 सफल; APK artifact ID 18217272271, आकार 904,314 bytes; run 52693603671 register-only commit के लिए in progress।\n- v0.58: दोनों CI runs 52693686533 और 52693690269 सफल; artifacts 18216403158 (906,302 bytes, SHA256 a2491417ee2e18531d189393b5b9a8023801c8a0def965db9a12611535efe09c) और 18217151942 (906,304 bytes, SHA256 926951dcb7a11601d9dbba9ff54a99de99b9ced060ebbb43e855f71d58c25b4d)।
 - Vivo Y16 पर वास्तविक install/test: अभी नहीं हुआ।
 - CI success को phone test या feature quality test नहीं माना जाएगा।
 
