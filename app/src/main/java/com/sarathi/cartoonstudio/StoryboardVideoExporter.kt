@@ -24,6 +24,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.CancellationException
 import kotlin.math.sin
 
 /**
@@ -36,7 +37,7 @@ object StoryboardVideoExporter {
     private data class AvatarLook(val name: String, val wardrobe: String, val colorPalette: String)
     private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characters: List<AvatarLook>, val durationSeconds: Int)
 
-    fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), onProgress: ((Int, Int) -> Unit)? = null, callback: (Result?, String?) -> Unit) {
+    fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), onProgress: ((Int, Int) -> Unit)? = null, shouldCancel: (() -> Boolean)? = null, callback: (Result?, String?) -> Unit) {
         Thread {
             var codec: MediaCodec? = null
             var muxer: MediaMuxer? = null
@@ -130,6 +131,7 @@ object StoryboardVideoExporter {
                     val scene = sceneData[sceneIndex]
                     val framesPerScene = fps * scene.durationSeconds
                     for (frame in 0 until framesPerScene) {
+                        if (shouldCancel?.invoke() == true) throw CancellationException("एक्सपोर्ट रद्द किया गया।")
                         val canvas = surface!!.lockCanvas(null)
                         try {
                             drawAnimatedScene(canvas, width, height, scene, sceneIndex, frame, framesPerScene)
@@ -149,6 +151,7 @@ object StoryboardVideoExporter {
                 var ended = false
                 val deadline = System.currentTimeMillis() + 20000L
                 while (!ended && System.currentTimeMillis() < deadline) {
+                    if (shouldCancel?.invoke() == true) throw CancellationException("एक्सपोर्ट रद्द किया गया।")
                     val status = codec!!.dequeueOutputBuffer(info, 10000)
                     when {
                         status == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
