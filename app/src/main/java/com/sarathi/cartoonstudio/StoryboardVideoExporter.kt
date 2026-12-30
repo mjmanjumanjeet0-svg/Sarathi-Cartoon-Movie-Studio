@@ -271,7 +271,7 @@ object StoryboardVideoExporter {
                 look.colorPalette.contains("सफेद") || look.colorPalette.contains("white", true) -> Color.rgb(235, 235, 225)
                 else -> Color.rgb(221, 69, 61)
             }
-            drawBoy(c, x + walk * (index - 1), 535f + bob, frame, Color.rgb(229, 157, 105), shirtColor)
+            drawStyledAvatar(c, x + walk * (index - 1), 535f + bob, frame, shirtColor, look.wardrobe)
             val namePaint = p(Color.WHITE).apply { textSize = 19f; typeface = Typeface.DEFAULT_BOLD; textAlign = Paint.Align.CENTER }
             c.drawText(look.name.take(18), x, 345f, namePaint)
         }
@@ -292,6 +292,37 @@ object StoryboardVideoExporter {
             c.drawText(s.dialogue.take(68), 205f, 658f, d)
             c.drawRoundRect(RectF(610f + sin(frame * 0.5f) * 5f, 250f, 660f + sin(frame * 0.5f) * 5f, 270f), 10f, 10f, p(Color.WHITE))
         }
+    }
+
+    private fun drawStyledAvatar(c: Canvas, x: Float, y: Float, frame: Int, shirtColor: Int, wardrobe: String) {
+        val skin = Color.rgb(229, 157, 105)
+        val longHair = wardrobe.contains("long hair", true) || wardrobe.contains("लंबे बाल") || wardrobe.contains("लंबा बाल")
+        val hat = wardrobe.contains("टोपी") || wardrobe.contains("hat", true) || wardrobe.contains("cap", true)
+        val kurta = wardrobe.contains("कुर्ता") || wardrobe.contains("kurta", true)
+        val dress = wardrobe.contains("फ्रॉक") || wardrobe.contains("dress", true) || wardrobe.contains("frock", true)
+        val legSwing = sin(frame * 0.22f) * 14f
+        c.drawLine(x - 18, y - 45, x - 27 + legSwing, y, p(Color.rgb(42, 61, 105), 18f))
+        c.drawLine(x + 18, y - 45, x + 27 - legSwing, y, p(Color.rgb(42, 61, 105), 18f))
+        if (dress) {
+            val skirt = Path().apply { moveTo(x - 48f, y - 155f); lineTo(x + 48f, y - 155f); lineTo(x + 76f, y - 42f); lineTo(x - 76f, y - 42f); close() }
+            c.drawPath(skirt, p(shirtColor))
+        } else {
+            val torso = if (kurta) RectF(x - 52f, y - 165f, x + 52f, y - 38f) else RectF(x - 58f, y - 160f, x + 58f, y - 35f)
+            c.drawRoundRect(torso, 18f, 18f, p(shirtColor))
+            if (kurta) c.drawLine(x, y - 155f, x, y - 43f, p(Color.rgb(245, 225, 185), 3f))
+        }
+        c.drawLine(x - 42, y - 130, x - 84 + sin(frame * 0.18f) * 9f, y - 75f, p(skin, 15f))
+        c.drawLine(x + 42, y - 130, x + 80 - sin(frame * 0.18f) * 9f, y - 82f, p(skin, 15f))
+        if (longHair) c.drawOval(x - 60f, y - 260f, x + 60f, y - 145f, p(Color.rgb(49, 36, 31)))
+        c.drawCircle(x, y - 200, 54f, p(skin))
+        c.drawOval(x - 54f, y - 255f, x + 54f, y - 190f, p(Color.rgb(49, 36, 31)))
+        if (hat) {
+            c.drawRoundRect(RectF(x - 62f, y - 275f, x + 62f, y - 242f), 9f, 9f, p(Color.rgb(80, 60, 45)))
+            c.drawRect(x - 48f, y - 295f, x + 48f, y - 270f, p(Color.rgb(80, 60, 45)))
+        }
+        c.drawCircle(x - 19, y - 202, 5f, p(Color.BLACK))
+        c.drawCircle(x + 19, y - 202, 5f, p(Color.BLACK))
+        c.drawArc(x - 20, y - 194, x + 20, y - 168, 5f, 170f, false, p(Color.rgb(115, 48, 43), 4f, Paint.Style.STROKE))
     }
 
     private fun drawBoy(c: Canvas, x: Float, y: Float, frame: Int, skin: Int, shirtColor: Int) {
