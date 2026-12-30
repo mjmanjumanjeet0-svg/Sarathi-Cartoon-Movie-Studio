@@ -632,8 +632,8 @@ class MainActivity : Activity() {
         return try {
             val uri = Uri.parse(uriText)
             val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
-                ?: return null
+            val boundsStream = contentResolver.openInputStream(uri) ?: return null
+            boundsStream.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
             var sampleSize = 1
             while (bounds.outWidth / sampleSize > 1200 || bounds.outHeight / sampleSize > 1200) {
