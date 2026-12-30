@@ -20,7 +20,8 @@ class ScenePreviewView(
     context: Context,
     private val description: String,
     private val dialogue: String = "",
-    characterReferenceUris: Map<String, String> = emptyMap()
+    characterReferenceUris: Map<String, String> = emptyMap(),
+    private val expressionOverride: String = ""
 ) : View(context) {
     private val referenceBitmaps: Map<String, Bitmap> = characterReferenceUris.mapNotNull { (name, uri) ->
         val bitmap = runCatching {
@@ -125,7 +126,8 @@ class ScenePreviewView(
             val isActive = name == activeSpeaker() && currentDialogue.isNotBlank()
             val x = positions[index]
             drawPerson(canvas, x, hh - 42f, if (isActive) bob else 0f, if (isActive) phase else 0f,
-                if (isActive) action else "sit", isActive && (frame % 24 < 15))
+                if (isActive) action else "sit", isActive && (frame % 24 < 15),
+                if (expressionOverride.isBlank() || expressionOverride == "auto") detectExpression(description) else expressionOverride)
             paint.color = if (isActive) Color.rgb(25, 85, 55) else Color.argb(190, 35, 45, 40)
             paint.textSize = 14f
             val labelWidth = paint.measureText(name.take(14))
@@ -200,8 +202,14 @@ class ScenePreviewView(
         c.drawCircle(x - 8f, headY, 2.5f, paint)
         c.drawCircle(x + 8f, headY, 2.5f, paint)
         paint.color = Color.rgb(105, 35, 35)
-        if (speaking) c.drawOval(x - 5f, headY + 9f, x + 5f, headY + 17f, paint)
-        else c.drawLine(x - 4f, headY + 12f, x + 4f, headY + 12f, paint)
+        when (expression) {
+            "happy" -> c.drawArc(x - 9f, headY + 4f, x + 9f, headY + 19f, 5f, 170f, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 2.5f })
+            "sad" -> c.drawArc(x - 9f, headY + 12f, x + 9f, headY + 24f, 190f, 160f, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 2.5f })
+            "surprised" -> c.drawCircle(x, headY + 13f, 5f, paint)
+            "angry" -> { c.drawLine(x - 15f, headY - 9f, x - 4f, headY - 5f, paint); c.drawLine(x + 4f, headY - 5f, x + 15f, headY - 9f, paint) }
+            else -> if (speaking) c.drawOval(x - 5f, headY + 9f, x + 5f, headY + 17f, paint) else c.drawLine(x - 4f, headY + 12f, x + 4f, headY + 12f, paint)
+        }
+        paint.style = Paint.Style.FILL
         paint.color = Color.rgb(220, 157, 112)
         val armLift = when (action) {
             "wave" -> -42f - abs(phase) * 9f
