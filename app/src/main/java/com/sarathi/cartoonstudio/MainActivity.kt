@@ -73,6 +73,10 @@ class MainActivity : Activity() {
                     showAiFilmStudio(p)
                 }
             } catch (_: Exception) {
+                if (requestCode == characterImageRequest) {
+                    pendingCharacterIndex = -1
+                    returnToStoryboardAfterCharacterImage = false
+                }
                 Toast.makeText(this, "तस्वीर की अनुमति सेव नहीं हो सकी। दोबारा चुनें।", Toast.LENGTH_LONG).show()
             }
         }
