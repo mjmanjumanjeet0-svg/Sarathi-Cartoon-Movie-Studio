@@ -140,7 +140,7 @@ class ScenePreviewView(
             val characterExpression = characterExpressions[name]?.takeIf { it.isNotBlank() && it != "auto" } ?: sceneExpression
             drawPerson(canvas, x, hh - 42f, if (isActive) bob else 0f, if (isActive) phase else 0f,
                 if (isActive) action else "sit", isActive && (frame % 24 < 15), characterExpression,
-                shirtColorFor(name), hairColorFor(name), characterLooks[name].orEmpty(), accessoryColorFor(name))
+                shirtColorFor(name), hairColorFor(name), characterLooks[name].orEmpty(), accessoryColorFor(name), skinColorFor(name))
             paint.color = if (isActive) Color.rgb(25, 85, 55) else Color.argb(190, 35, 45, 40)
             paint.textSize = 14f
             val labelWidth = paint.measureText(name.take(14))
@@ -171,6 +171,16 @@ class ScenePreviewView(
         if (playing) {
             frame++
             postInvalidateDelayed(42L)
+        }
+    }
+
+    private fun skinColorFor(name: String): Int {
+        val look = characterLooks[name].orEmpty().lowercase()
+        return when {
+            listOf("हल्की त्वचा", "fair skin", "light skin").any { look.contains(it) } -> Color.rgb(244, 205, 174)
+            listOf("गेहुँआ त्वचा", "गेहुआ त्वचा", "wheatish skin", "medium skin").any { look.contains(it) } -> Color.rgb(205, 153, 112)
+            listOf("सांवली त्वचा", "साँवली त्वचा", "dark skin", "deep skin").any { look.contains(it) } -> Color.rgb(130, 83, 57)
+            else -> Color.rgb(220, 157, 112)
         }
     }
 
@@ -235,7 +245,8 @@ class ScenePreviewView(
         shirtColor: Int = Color.rgb(221, 70, 61),
         hairColor: Int = Color.rgb(48, 37, 31),
         lookDetails: String = "",
-        accessoryColor: Int = Color.rgb(55, 65, 78)
+        accessoryColor: Int = Color.rgb(55, 65, 78),
+        skinColor: Int = Color.rgb(220, 157, 112)
     ) {
         val seated = action == "sit"
         val bodyTop = if (seated) floor - 82f else floor - 95f - bob
@@ -252,7 +263,7 @@ class ScenePreviewView(
         }
         paint.color = shirtColor
         c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 10f, 10f, paint)
-        paint.color = Color.rgb(220, 157, 112)
+        paint.color = skinColor
         // Face silhouette follows the saved character look; circle remains the default.
         val faceShape = lookDetails.lowercase()
         when {
