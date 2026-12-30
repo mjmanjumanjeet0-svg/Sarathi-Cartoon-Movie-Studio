@@ -171,3 +171,13 @@
 - CI build/APK artifact अभी लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
 
 - Character editor में आँखों के रंग के supported शब्दों का hint जोड़ा गया; उपयोगकर्ता को cue लिखने में मदद मिलेगी।
+
+
+## v0.70 — पात्रों की नाक की शैली (कोड/दस्तावेज़ जोड़े; CI लंबित)
+- Branch: `v0.70-character-nose-style-cues`.
+- saved look text से छोटी, गोल/button और लंबी/नुकीली नाक के सीमित हिंदी/अंग्रेज़ी cues जोड़े; default सामान्य नाक है।
+- Character editor में supported शब्दों का hint जोड़ा।
+- Documentation: `docs/V0.70_CHARACTER_NOSE_STYLE_CUES_HI.md`.
+- Workflow में v0.70 branch शामिल।
+- CI build/APK artifact लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
+- यह procedural 2D vector preview है, generative AI नहीं।
