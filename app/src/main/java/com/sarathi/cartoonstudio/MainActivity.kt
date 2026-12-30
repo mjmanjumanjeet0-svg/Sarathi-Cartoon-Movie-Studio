@@ -833,15 +833,28 @@ class MainActivity : Activity() {
                         showCharacters(p)
                     }.show()
             }
-            val ref = ch.optString("referenceImageUri")
+            val ref = ch.optString("referenceImageUri").trim()
             if (ref.isNotBlank()) {
-                try {
+                val referenceBitmap = loadCharacterReferenceBitmap(ref)
+                currentContent.addView(label(
+                    ReferenceImageStatus.describe(hasReferenceUri = true, isReadable = referenceBitmap != null),
+                    12f
+                ))
+                if (referenceBitmap != null) {
                     currentContent.addView(ImageView(this).apply {
-                        setImageURI(Uri.parse(ref))
+                        setImageBitmap(referenceBitmap)
                         adjustViewBounds = true
-                        maxHeight = 360
-                    }, LinearLayout.LayoutParams(-1, -2))
-                } catch (_: Exception) { currentContent.addView(label("रेफरेंस तस्वीर का प्रीव्यू उपलब्ध नहीं।")) }
+                        maxHeight = 280
+                        scaleType = ImageView.ScaleType.FIT_CENTER
+                    }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(8, 2, 8, 8) })
+                } else {
+                    currentContent.addView(label("⚠ तस्वीर नहीं खुल रही। अनुमति हट गई हो सकती है या फाइल उपलब्ध नहीं है। दोबारा चुनें या हटाएँ।", 12f))
+                }
+            } else {
+                currentContent.addView(label(
+                    ReferenceImageStatus.describe(hasReferenceUri = false, isReadable = false),
+                    12f
+                ))
             }
             button("कैरेक्टर की रेफरेंस तस्वीर चुनें") {
                 pendingCharacterIndex = i
@@ -850,12 +863,26 @@ class MainActivity : Activity() {
                     type = "image/*"
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
                 }
-                startActivityForResult(pick, characterImageRequest)
+                try {
+                    startActivityForResult(pick, characterImageRequest)
+                } catch (_: Exception) {
+                    pendingCharacterIndex = -1
+                    returnToStoryboardAfterCharacterImage = false
+                    Toast.makeText(this, "तस्वीर चुनने वाला ऐप नहीं खुल सका।", Toast.LENGTH_LONG).show()
+                }
             }
             if (ref.isNotBlank()) button("इस कैरेक्टर की तस्वीर हटाएँ") {
-                ch.remove("referenceImageUri")
-                saveProjects()
-                showCharacters(p)
+                AlertDialog.Builder(this)
+                    .setTitle("रेफरेंस तस्वीर हटाएँ?")
+                    .setMessage(ch.optString("name") + " की सेव तस्वीर हट जाएगी।")
+                    .setNegativeButton("रद्द", null)
+                    .setPositiveButton("हटाएँ") { _, _ ->
+                        releaseCharacterReferencePermission(ref)
+                        ch.remove("referenceImageUri")
+                        saveProjects()
+                        showCharacters(p)
+                    }
+                    .show()
             }
         }
         currentContent.addView(label("नोट: यहाँ बदला गया पहचान/कपड़ों का विवरण कैरेक्टर प्रोफाइल में सेव रहेगा। यह अभी AI वीडियो में अपने-आप दृश्य बदलाव लागू नहीं करता।", 13f))
