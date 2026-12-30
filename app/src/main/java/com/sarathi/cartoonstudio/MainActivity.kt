@@ -63,23 +63,30 @@ class MainActivity : Activity() {
                 Toast.makeText(this, "इस तस्वीर की स्थायी पढ़ने की अनुमति नहीं मिली। फ़ाइल ऐप से दूसरी तस्वीर चुनें।", Toast.LENGTH_LONG).show()
                 return
             }
+            val p = getActive()
+            val ch = if (requestCode == characterImageRequest) {
+                p?.optJSONArray("characters")?.optJSONObject(pendingCharacterIndex)
+            } else null
+            if (p == null || (requestCode == characterImageRequest && ch == null)) {
+                if (requestCode == characterImageRequest) {
+                    pendingCharacterIndex = -1
+                    returnToStoryboardAfterCharacterImage = false
+                }
+                Toast.makeText(this, "प्रोजेक्ट या कैरेक्टर उपलब्ध नहीं है। तस्वीर सेव नहीं हुई।", Toast.LENGTH_LONG).show()
+                return
+            }
             try {
                 contentResolver.takePersistableUriPermission(
                     uri,
                     grantedFlags and Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
-                val p = getActive()
-                if (p != null && requestCode == characterImageRequest) {
-                    val chars = p.optJSONArray("characters")
-                    val ch = chars?.optJSONObject(pendingCharacterIndex)
-                    if (ch != null) {
-                        ch.put("referenceImageUri", uri.toString())
-                        saveProjects()
-                        if (returnToStoryboardAfterCharacterImage) showStoryboard() else showCharacters(p)
-                    }
+                if (requestCode == characterImageRequest) {
+                    ch?.put("referenceImageUri", uri.toString())
+                    saveProjects()
+                    if (returnToStoryboardAfterCharacterImage) showStoryboard() else showCharacters(p)
                     pendingCharacterIndex = -1
                     returnToStoryboardAfterCharacterImage = false
-                } else if (p != null) {
+                } else {
                     p.put("referenceImageUri", uri.toString())
                     saveProjects()
                     showAiFilmStudio(p)
