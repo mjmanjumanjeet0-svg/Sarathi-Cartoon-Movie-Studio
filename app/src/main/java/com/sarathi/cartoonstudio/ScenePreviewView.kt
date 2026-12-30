@@ -261,6 +261,32 @@ class ScenePreviewView(
             c.drawLine(x - 9f, bodyTop + 66f, x - 15f - legSwing, floor, paint)
             c.drawLine(x + 9f, bodyTop + 66f, x + 15f + legSwing, floor, paint)
         }
+        // Footwear is a lightweight vector cue from saved character look/wardrobe text.
+        val footwearText = lookDetails.lowercase()
+        if (!listOf("नंगे पैर", "बिना जूते", "barefoot", "no shoes").any { footwearText.contains(it) }) {
+            val footwearColor = when {
+                listOf("सफेद जूते", "white shoes").any { footwearText.contains(it) } -> Color.WHITE
+                listOf("भूरे जूते", "brown shoes").any { footwearText.contains(it) } -> Color.rgb(115, 75, 42)
+                listOf("लाल जूते", "red shoes").any { footwearText.contains(it) } -> Color.rgb(175, 45, 42)
+                listOf("नीले जूते", "blue shoes").any { footwearText.contains(it) } -> Color.rgb(45, 85, 165)
+                else -> Color.rgb(45, 48, 55)
+            }
+            paint.color = footwearColor
+            if (listOf("सैंडल", "चप्पल", "sandals", "slippers").any { footwearText.contains(it) }) {
+                c.drawRoundRect(x - 22f, floor - 5f, x - 7f, floor + 2f, 3f, 3f, paint)
+                c.drawRoundRect(x + 7f, floor - 5f, x + 22f, floor + 2f, 3f, 3f, paint)
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = 2f
+                paint.color = Color.rgb(225, 205, 170)
+                c.drawLine(x - 19f, floor - 5f, x - 11f, floor - 1f, paint)
+                c.drawLine(x + 19f, floor - 5f, x + 11f, floor - 1f, paint)
+                paint.style = Paint.Style.FILL
+            } else {
+                val boot = listOf("बूट", "boots").any { footwearText.contains(it) }
+                c.drawRoundRect(x - 23f, floor - if (boot) 13f else 7f, x - 5f, floor + 2f, 4f, 4f, paint)
+                c.drawRoundRect(x + 5f, floor - if (boot) 13f else 7f, x + 23f, floor + 2f, 4f, 4f, paint)
+            }
+        }
         // Clothing silhouette is selected from the saved wardrobe/look text.
         val clothingText = lookDetails.lowercase()
         paint.color = shirtColor
