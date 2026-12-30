@@ -24,7 +24,8 @@ class ScenePreviewView(
     private val expressionOverride: String = "",
     private val characterExpressions: Map<String, String> = emptyMap(),
     assignedCharacterNames: List<String> = emptyList(),
-    private val characterPalettes: Map<String, String> = emptyMap()
+    private val characterPalettes: Map<String, String> = emptyMap(),
+    private val characterLooks: Map<String, String> = emptyMap()
 ) : View(context) {
     private val referenceBitmaps: Map<String, Bitmap> = characterReferenceUris.mapNotNull { (name, uri) ->
         val bitmap = runCatching {
@@ -139,7 +140,7 @@ class ScenePreviewView(
             val characterExpression = characterExpressions[name]?.takeIf { it.isNotBlank() && it != "auto" } ?: sceneExpression
             drawPerson(canvas, x, hh - 42f, if (isActive) bob else 0f, if (isActive) phase else 0f,
                 if (isActive) action else "sit", isActive && (frame % 24 < 15), characterExpression,
-                shirtColorFor(name))
+                shirtColorFor(name), hairColorFor(name))
             paint.color = if (isActive) Color.rgb(25, 85, 55) else Color.argb(190, 35, 45, 40)
             paint.textSize = 14f
             val labelWidth = paint.measureText(name.take(14))
@@ -188,6 +189,18 @@ class ScenePreviewView(
         }
     }
 
+    private fun hairColorFor(name: String): Int {
+        val look = characterLooks[name].orEmpty().lowercase()
+        return when {
+            listOf("काला", "काली", "black", "dark").any { look.contains(it) } -> Color.rgb(35, 30, 28)
+            listOf("भूरा", "भूरी", "brown").any { look.contains(it) } -> Color.rgb(105, 68, 43)
+            listOf("सुनहरा", "golden", "blonde", "पीला").any { look.contains(it) } -> Color.rgb(205, 160, 75)
+            listOf("लाल", "red").any { look.contains(it) } -> Color.rgb(145, 55, 45)
+            listOf("सफेद", "white", "grey", "gray", "धूसर").any { look.contains(it) } -> Color.rgb(175, 175, 170)
+            else -> Color.rgb(48, 37, 31)
+        }
+    }
+
     private fun detectExpression(text: String): String = when {
         listOf("खुश", "हँस", "हंसी", "मुस्कुरा", "happy", "smile", "laugh", "joy").any { text.contains(it, true) } -> "happy"
         listOf("उदास", "दुख", "रोया", "रोई", "sad", "cry", "tears").any { text.contains(it, true) } -> "sad"
@@ -205,7 +218,8 @@ class ScenePreviewView(
         action: String,
         speaking: Boolean,
         expression: String = "neutral",
-        shirtColor: Int = Color.rgb(221, 70, 61)
+        shirtColor: Int = Color.rgb(221, 70, 61),
+        hairColor: Int = Color.rgb(48, 37, 31)
     ) {
         val seated = action == "sit"
         val bodyTop = if (seated) floor - 82f else floor - 95f - bob
@@ -224,7 +238,7 @@ class ScenePreviewView(
         c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 10f, 10f, paint)
         paint.color = Color.rgb(220, 157, 112)
         c.drawCircle(x, headY, 23f, paint)
-        paint.color = Color.rgb(48, 37, 31)
+        paint.color = hairColor
         c.drawOval(x - 23f, headY - 25f, x + 23f, headY, paint)
         paint.color = Color.BLACK
         c.drawCircle(x - 8f, headY, 2.5f, paint)
