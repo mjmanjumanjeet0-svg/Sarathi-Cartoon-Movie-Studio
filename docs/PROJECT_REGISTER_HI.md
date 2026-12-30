@@ -411,3 +411,14 @@
 - ZIP integrity test PASS; इसमें `app-debug.apk` 935,036 bytes मौजूद है।
 - APK SHA256 `e9d2c35d63843dc912a75f063ddc3ed85ec5d1d9aa2f92a089267a5086e30fef`।
 - यह CI build और ZIP/APK file verification है; Vivo Y16 पर install, camera preview behavior, export और performance परीक्षण अभी बाकी हैं। यह final release नहीं है।
+
+
+
+### v0.81 — सीन ट्रांज़िशन संकेत (कोड/दस्तावेज़ जोड़े; CI लंबित)
+
+- Branch: `v0.81-scene-transition-cues`, v0.80 से।
+- Scene description में fade/fade in/fade out/dissolve/विलय cues पर हल्का बदलता overlay; blackout/dip to black cues पर गहरा overlay।
+- Preview pause होने पर overlay animation रुकती है।
+- यह एकल सीन के procedural 2D preview में overlay है; वास्तविक multi-scene video compositor या generative AI नहीं।
+- Documentation: `docs/V0.81_SCENE_TRANSITION_CUES_HI.md`; Android workflow में v0.81 branch शामिल।
+- CI Build/APK सत्यापन लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
