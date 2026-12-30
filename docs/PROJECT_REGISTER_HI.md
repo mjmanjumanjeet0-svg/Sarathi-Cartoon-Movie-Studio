@@ -36,7 +36,9 @@
 - v0.48 scene से character reference image choose/replace; CI build success।
 - v0.49 scene से reference image remove; picker cancellation/launch failure handling; CI builds success।
 - v0.50 continuity audit में missing reference image की स्पष्ट स्थिति और बिना कैरेक्टर वाले सीन की गिनती; CI builds success।
-- v0.51 unreadable/missing permission image preview warning और reselect मार्ग; CI build pending।
+- v0.51 unreadable/missing permission image preview warning और reselect मार्ग; CI build success।
+- v0.52 reference image हटाते समय persistable read permission cleanup; CI build success।
+- v0.52 storyboard में reference image की स्थिति साफ हिन्दी में दिखाना: तस्वीर नहीं जोड़ी गई / उपलब्ध और खुलने योग्य / सेव है लेकिन नहीं खुल रही।
 
 ## अधूरा / आंशिक
 - Story-to-scenes parsing heuristic/rule-based है, पूर्ण AI story understanding नहीं।
@@ -96,3 +98,17 @@
 
 - बाद में run #52675365298 **success** हुआ: unit tests, debug APK build और APK artifact upload तीनों सफल। Artifact ID `18210151030`, आकार 891,763 bytes; यह v0.51/test-infrastructure SHA `87b5145879ca73c552b4a9762efc0deee6ac0b74` का debug APK है, v0.52 का नहीं।
 - v0.52 MainActivity और version metadata commits के नए CI runs #52675779845 और #52675784673 अभी queued हैं; इनके परिणाम pending हैं।
+
+
+### v0.52 CI और storyboard status सुधार (30 दिसंबर 2026)
+- v0.52 reference permission cleanup commit #52675779845 सफल: unit tests, debug APK build और artifact upload सभी सफल।
+- v0.52 version metadata commit #52675784673 सफल: unit tests, debug APK build और artifact upload सभी सफल।
+- #52675817075 और #52675798064 भी सफल CI runs हैं; दोनों में test, APK build और upload steps सफल।
+- Storyboard के home subtitle में संस्करण 0.52.0 दिखाया।
+- Storyboard में हर assigned character के लिए reference image status अब स्पष्ट है: URI नहीं जोड़ा, image खुल रही है, या URI सेव है लेकिन image नहीं खुल रही।
+- नया pure helper `ReferenceImageStatus` और तीन unit tests जोड़े। ये status text की जाँच करते हैं; Android content URI / revoked permission integration test नहीं हैं।
+- नवीनतम status-UI commits: MainActivity `9bae7c543d1dc8de5e2fe16f4906818869a9f9bf`; helper `cfa26528508e17fda78024af6de83accfbc98176`; tests `df6f44a9b22a40f504231fe5abffa08f8cabba31`.
+- इन बदलावों के CI runs #52676174193 और #52676179418 अभी queued हैं; final परिणाम बाकी हैं।
+- Vivo Y16 पर install/permission/manual test की पुष्टि नहीं है; final signed release APK घोषित नहीं है।
+
+अगला कदम: queued runs #52676174193 और #52676179418 के tests/build/upload परिणाम देखना; सफल होने पर stale URI और revoked permission के लिए Android integration/manual test path जोड़ना।
