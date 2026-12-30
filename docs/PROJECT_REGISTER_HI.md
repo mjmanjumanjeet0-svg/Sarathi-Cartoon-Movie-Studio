@@ -199,3 +199,5 @@
 - Artifact ID: 18223079027; ZIP आकार 916,617 bytes; SHA256 digest `5359edb4de26ac6b8c5ea749213d8ebf3f095547711a6f11ce38d8822ca4f6e6`।
 - Artifact उपलब्ध है; ZIP डाउनलोड करके अंदर की APK integrity जाँच अभी अलग से बाकी है।
 - Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ। यह final release नहीं है।
+
+- Artifact ZIP डाउनलोड करके जाँचा: ZIP integrity PASS; `app-debug.apk` मौजूद है, आकार 924,376 bytes; APK SHA256 `709d6a50ab6e009dbd18e5f075c541b9ff9bfcfaae94cf3d07a0073a41e8c129`।
