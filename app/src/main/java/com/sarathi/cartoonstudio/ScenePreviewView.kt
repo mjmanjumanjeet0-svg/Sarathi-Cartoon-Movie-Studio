@@ -22,6 +22,14 @@ class ScenePreviewView(context: Context, private val description: String) : View
     private val city = listOf("शहर", "बाजार", "city", "market").any { description.contains(it, true) }
     private val home = listOf("घर", "कमरा", "house", "room").any { description.contains(it, true) }
     private val forest = listOf("जंगल", "वन", "forest", "पेड़").any { description.contains(it, true) }
+    private val action = when {
+        listOf("दौड़", "भाग", "running", "run", "chase").any { description.contains(it, true) } -> "run"
+        listOf("बैठ", "कुर्सी", "sitting", "sit").any { description.contains(it, true) } -> "sit"
+        listOf("कूद", "उछल", "jump", "hop").any { description.contains(it, true) } -> "jump"
+        listOf("बोला", "बोली", "कहा", "पूछा", "जवाब", "said", "asked", "replied").any { description.contains(it, true) } -> "talk"
+        listOf("हाथ हिलाया", "अभिवादन", "wave", "waved").any { description.contains(it, true) } -> "wave"
+        else -> "walk"
+    }
 
     init {
         setBackgroundColor(Color.rgb(232, 242, 235))
@@ -73,9 +81,20 @@ class ScenePreviewView(context: Context, private val description: String) : View
         }
         color(if (water) Color.rgb(62, 158, 205) else Color.rgb(83, 164, 87))
         canvas.drawRect(0f, hh - 42f, 640f, hh, paint)
-        val bob = if (playing) sin(frame * 0.18f) * 5f else 0f
-        val walk = if (playing) sin(frame * 0.10f) * 26f else 0f
-        drawPerson(canvas, 290f + walk, hh - 42f + bob)
+        val tick = if (playing) frame.toFloat() else 0f
+        val phase = sin(tick * 0.22f)
+        val bob = when (action) {
+            "jump" -> abs(phase) * 34f
+            "run" -> abs(phase) * 13f
+            "sit" -> 0f
+            else -> phase * 4f
+        }
+        val walk = when (action) {
+            "run" -> sin(tick * 0.12f) * 58f
+            "walk" -> sin(tick * 0.08f) * 25f
+            else -> 0f
+        }
+        drawPerson(canvas, 290f + walk, hh - 42f, bob, phase, action)
         if (rabbit) drawRabbit(canvas, 440f - walk * 0.3f, hh - 42f, bob)
         color(Color.argb(190, 20, 35, 30))
         canvas.drawRoundRect(RectF(12f, 10f, 628f, 44f), 9f, 9f, paint)
@@ -88,19 +107,39 @@ class ScenePreviewView(context: Context, private val description: String) : View
         }
     }
 
-    private fun drawPerson(c: Canvas, x: Float, floor: Float) {
-        paint.color = Color.rgb(48, 63, 103); paint.strokeWidth = 10f
-        c.drawLine(x - 9f, floor - 28f, x - 15f, floor, paint)
-        c.drawLine(x + 9f, floor - 28f, x + 15f, floor, paint)
+    private fun drawPerson(c: Canvas, x: Float, floor: Float, bob: Float, phase: Float, action: String) {
+        val seated = action == "sit"
+        val bodyTop = if (seated) floor - 82f else floor - 95f - bob
+        val headY = if (seated) floor - 100f else floor - 112f - bob
+        paint.color = Color.rgb(48, 63, 103)
+        paint.strokeWidth = 10f
+        if (seated) {
+            c.drawLine(x - 9f, floor - 24f, x + 28f, floor - 24f, paint)
+            c.drawLine(x + 9f, floor - 24f, x + 35f, floor - 5f, paint)
+        } else {
+            val legSwing = if (action == "run" || action == "walk") phase * 17f else 0f
+            c.drawLine(x - 9f, bodyTop + 66f, x - 15f - legSwing, floor, paint)
+            c.drawLine(x + 9f, bodyTop + 66f, x + 15f + legSwing, floor, paint)
+        }
         paint.color = Color.rgb(221, 70, 61)
-        c.drawRoundRect(x - 25f, floor - 95f, x + 25f, floor - 25f, 10f, 10f, paint)
+        c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 10f, 10f, paint)
         paint.color = Color.rgb(220, 157, 112)
-        c.drawCircle(x, floor - 112f, 23f, paint)
+        c.drawCircle(x, headY, 23f, paint)
         paint.color = Color.rgb(48, 37, 31)
-        c.drawOval(x - 23f, floor - 137f, x + 23f, floor - 112f, paint)
+        c.drawOval(x - 23f, headY - 25f, x + 23f, headY, paint)
         paint.color = Color.BLACK
-        c.drawCircle(x - 8f, floor - 112f, 2.5f, paint)
-        c.drawCircle(x + 8f, floor - 112f, 2.5f, paint)
+        c.drawCircle(x - 8f, headY, 2.5f, paint)
+        c.drawCircle(x + 8f, headY, 2.5f, paint)
+        paint.color = Color.rgb(220, 157, 112)
+        val armLift = when (action) {
+            "wave" -> -42f - abs(phase) * 9f
+            "talk" -> -26f - abs(phase) * 12f
+            "run" -> -12f + phase * 18f
+            else -> -12f
+        }
+        paint.strokeWidth = 8f
+        c.drawLine(x - 21f, bodyTop + 18f, x - 43f, bodyTop + 35f, paint)
+        c.drawLine(x + 21f, bodyTop + 18f, x + 43f, bodyTop + armLift, paint)
     }
 
     private fun drawRabbit(c: Canvas, x: Float, floor: Float, bob: Float) {
