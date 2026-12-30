@@ -1322,9 +1322,15 @@ class MainActivity : Activity() {
                     }
                 }
             }
-            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, referenceUris)
+            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, referenceUris, s.optString("expressionOverride"))
             currentContent.addView(label("🎬 सीन " + (i + 1) + " का चलने वाला कार्टून प्रीव्यू", 15f))
             currentContent.addView(preview, LinearLayout.LayoutParams(-1, dp(190)).apply { setMargins(0, 4, 0, 4) })
+            currentContent.addView(label("चेहरे का भाव चुनें: " + s.optString("expressionOverride").ifBlank { "ऑटो" }, 13f))
+            button("😊 खुश") { s.put("expressionOverride", "happy"); saveProjects(); showStoryboard() }
+            button("😢 उदास") { s.put("expressionOverride", "sad"); saveProjects(); showStoryboard() }
+            button("😮 हैरान") { s.put("expressionOverride", "surprised"); saveProjects(); showStoryboard() }
+            button("😠 गुस्सा") { s.put("expressionOverride", "angry"); saveProjects(); showStoryboard() }
+            button("ऑटो भाव") { s.put("expressionOverride", ""); saveProjects(); showStoryboard() }
             button("▶ / ⏸ सीन " + (i + 1) + " प्रीव्यू चलाएँ / रोकें") { preview.togglePlayback() }
             addSceneCharacterPreviews(p, s, currentContent)
         }
