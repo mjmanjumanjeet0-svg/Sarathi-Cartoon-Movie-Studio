@@ -149,3 +149,13 @@
 - अतिरिक्त MainActivity permission-order सुधार का run #52676960580 **success**: unit tests, debug APK build और artifact upload सभी सफल। Artifact ID **18210540838**, आकार **892,805 bytes** (debug APK)।
 - उस सुधार के बाद register update run #52676965853 भी **success**।
 - Home screen पर संस्करण label सुधार commit `4bb7953cd5029c89574c497b90e2fbf0e8cc01ff` का run #52677127884 अभी **queued** है; इसका परिणाम आने तक इस UI बदलाव को CI-verified नहीं कहा जाएगा।
+
+
+### v0.53.0 — Android instrumentation test setup (30 दिसंबर 2026)
+- App module में AndroidJUnitRunner configure किया; AndroidX test runner और AndroidX JUnit dependencies जोड़ीं।
+- नया Android runtime test: `app/src/androidTest/java/com/sarathi/cartoonstudio/ReferenceImageGrantPolicyInstrumentedTest.kt`। इसमें read + persistable flags साथ होने, केवल read, केवल persistable और no-flags के चार cases हैं।
+- GitHub Actions workflow में Android emulator (API 29, x86_64, Pixel 2 profile) पर `gradle connectedDebugAndroidTest` चलाने का step जोड़ा।
+- यह instrumentation test Android runtime पर grant-policy helper जाँचता है; **यह वास्तविक document picker/provider, URI revoke, file missing या Vivo Y16 behaviour का end-to-end test नहीं है**।
+- Commits: runner/dependencies `9dcbf49f66e2dc3fd4f29b1f876a193325856e27`; instrumentation test `0b43102bcccf8eb5b35b76469dcde87831aeb7c1`; emulator workflow `394f5f09842e2f5fe7080990bc36290f7967b33f`। CI results अभी pending हैं।
+- Home version label change run #52677127884, register update runs #52677138272 और #52677159792 पिछली जाँच में in progress थे; अभी final status verify करना बाकी है।
+- अगला कदम: पूरे source tree के बाद वाले Actions run में unit tests, emulator instrumentation tests, APK build और artifact upload के परिणाम जाँचना; failure हो तो logs देखकर fix करना। Vivo Y16 manual test अभी बाकी है।
