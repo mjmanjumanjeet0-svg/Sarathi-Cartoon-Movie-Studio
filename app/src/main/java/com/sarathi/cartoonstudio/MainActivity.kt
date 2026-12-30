@@ -2,6 +2,7 @@ package com.sarathi.cartoonstudio
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.app.ProgressDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -1143,9 +1144,31 @@ class MainActivity : Activity() {
                 .setMessage(estimate)
                 .setNegativeButton("अभी नहीं", null)
                 .setPositiveButton("वीडियो बनाएँ") { _, _ ->
-                    Toast.makeText(this, "वीडियो बन रहा है… कृपया ऐप खुला रखें।", Toast.LENGTH_LONG).show()
-                    StoryboardVideoExporter.export(this, snapshot, JSONArray(p.optJSONArray("characters")?.toString() ?: "[]")) { result, error ->
+                    val progressDialog = ProgressDialog(this).apply {
+                        setTitle("MP4 वीडियो बन रहा है")
+                        setMessage("फ्रेम तैयार हो रहे हैं…")
+                        setProgressStyle(ProgressDialog.STYLE_HORIZONTAL)
+                        max = totalFrames
+                        progress = 0
+                        setCancelable(false)
+                        show()
+                    }
+                    StoryboardVideoExporter.export(
+                        this,
+                        snapshot,
+                        JSONArray(p.optJSONArray("characters")?.toString() ?: "[]"),
+                        { completed, total ->
+                            runOnUiThread {
+                                if (progressDialog.isShowing) {
+                                    progressDialog.max = total.coerceAtLeast(1)
+                                    progressDialog.progress = completed
+                                    progressDialog.setMessage("फ्रेम: $completed / $total")
+                                }
+                            }
+                        }
+                    ) { result, error ->
                         runOnUiThread {
+                            if (progressDialog.isShowing) progressDialog.dismiss()
                             if (result != null) {
                                 val saved = result.uri?.toString() ?: result.file?.absolutePath.orEmpty()
                                 Toast.makeText(this, "MP4 वीडियो सेव हो गया: " + saved, Toast.LENGTH_LONG).show()
