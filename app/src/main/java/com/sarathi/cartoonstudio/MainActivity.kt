@@ -133,17 +133,48 @@ class MainActivity : Activity() {
         }
 
         currentContent.addView(label("फिल्म का प्रकार चुनें", 18f))
-        val tiles = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        listOf("🎨 3D कार्टून", "🖍️ 2D कार्टून", "🎥 रियलिस्टिक").forEach { choice ->
+        val styleOptions = listOf("3D कार्टून", "2D कार्टून", "रियलिस्टिक")
+        var selectedStyle = styleOptions[0]
+        val styleStatus = label("चुना गया स्टाइल: $selectedStyle", 14f)
+        val tiles = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        styleOptions.forEach { choice ->
             tiles.addView(Button(this).apply {
-                text = choice
+                text = if (choice == selectedStyle) "✓ $choice" else choice
                 isAllCaps = false
                 setOnClickListener {
-                    Toast.makeText(this@MainActivity, "नई फिल्म बनाते समय यह स्टाइल चुनें: $choice", Toast.LENGTH_SHORT).show()
+                    selectedStyle = choice
+                    styleStatus.text = "चुना गया स्टाइल: $selectedStyle"
+                    for (i in 0 until tiles.childCount) {
+                        val child = tiles.getChildAt(i) as? Button ?: continue
+                        val option = styleOptions[i]
+                        child.text = if (option == selectedStyle) "✓ $option" else option
+                    }
                 }
-            }, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(2, 4, 2, 4) })
+            }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 3, 0, 3) })
         }
         currentContent.addView(tiles)
+        currentContent.addView(styleStatus)
+
+        button("✦ चुने हुए स्टाइल में कहानी से फिल्म बनाएँ") {
+            val storyText = storyBox.text.toString().trim()
+            if (storyText.isEmpty()) {
+                Toast.makeText(this, "पहले अपनी कहानी लिखें", Toast.LENGTH_SHORT).show()
+            } else {
+                val p = JSONObject()
+                    .put("id", System.currentTimeMillis().toString())
+                    .put("name", storyText.lineSequence().firstOrNull()?.take(36)?.ifBlank { "नई फिल्म" } ?: "नई फिल्म")
+                    .put("genre", "कहानी से फिल्म")
+                    .put("story", storyText)
+                    .put("visualStyle", selectedStyle)
+                    .put("mode", if (selectedStyle == "रियलिस्टिक") "realistic" else "cartoon")
+                    .put("scenes", JSONArray())
+                    .put("targetDurationSeconds", 600)
+                projects.put(p)
+                activeId = p.getString("id")
+                saveProjects()
+                showProject(p)
+            }
+        }
 
         currentContent.addView(label("आपका क्रिएटिव स्टूडियो", 18f))
         button("👤 कैरेक्टर स्टूडियो") {
