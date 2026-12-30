@@ -611,19 +611,40 @@ class MainActivity : Activity() {
                     }
                 })
                 container.addView(label("रेफरेंस तस्वीर: $wanted", 12f))
-                try {
+                val referenceBitmap = loadCharacterReferenceBitmap(uriText)
+                if (referenceBitmap != null) {
                     container.addView(ImageView(this).apply {
-                        setImageURI(Uri.parse(uriText))
+                        setImageBitmap(referenceBitmap)
                         adjustViewBounds = true
                         maxHeight = 280
                         scaleType = ImageView.ScaleType.FIT_CENTER
                     }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(8, 2, 8, 8) })
-                } catch (_: Exception) {
-                    container.addView(label("कैरेक्टर तस्वीर नहीं खुल सकी: $wanted", 12f))
+                } else {
+                    container.addView(label("⚠ $wanted की रेफरेंस तस्वीर खुल नहीं सकी। फाइल हट गई हो सकती है या पढ़ने की अनुमति नहीं है। नीचे दिए बटन से तस्वीर दोबारा चुनें।", 12f))
                 }
             } else {
                 container.addView(label("रेफरेंस तस्वीर अभी नहीं जोड़ी गई।", 12f))
             }
+        }
+    }
+
+    private fun loadCharacterReferenceBitmap(uriText: String): android.graphics.Bitmap? {
+        return try {
+            val uri = Uri.parse(uriText)
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
+                ?: return null
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+            var sampleSize = 1
+            while (bounds.outWidth / sampleSize > 1200 || bounds.outHeight / sampleSize > 1200) {
+                sampleSize *= 2
+            }
+            val options = android.graphics.BitmapFactory.Options().apply { inSampleSize = sampleSize }
+            contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, options) }
+        } catch (_: SecurityException) {
+            null
+        } catch (_: Exception) {
+            null
         }
     }
 
