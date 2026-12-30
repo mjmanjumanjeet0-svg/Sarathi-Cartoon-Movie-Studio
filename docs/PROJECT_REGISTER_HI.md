@@ -450,3 +450,15 @@
 - यह planning timeline है; अभी multi-scene playback/compositing या MP4 export duration पर लागू नहीं।
 - Documentation: `docs/V0.83_EDITABLE_STORYBOARD_TIMELINE_HI.md`.
 - CI build/APK सत्यापन लंबित; Vivo Y16 परीक्षण नहीं हुआ।
+
+
+## v0.83 — CI और APK सत्यापन अपडेट (30 दिसंबर 2026)
+
+- Branch: `v0.83-editable-storyboard-timeline`.
+- CI run `52716043235` और `52716032590` दोनों सफल; Android debug APK build और artifact upload पूरे हुए।
+- सत्यापन के लिए artifact `18225029204` डाउनलोड किया गया; ZIP आकार 929,252 bytes; ZIP SHA256 `a15a2c5ff596af114ec43c8f3c5d7700e39668685bc2156de0e818bcb4196eea`।
+- ZIP integrity test PASS; इसमें `app-debug.apk` 936,984 bytes है; APK SHA256 `e540564509a6833accf9d55116e9fd7d87aa6ccb2126c2d3a4d98837cf30b261`।
+- दूसरा सफल artifact `18224764754` भी उपलब्ध है; ZIP आकार 929,250 bytes।
+- CI और ZIP/APK file verification सफल है; Vivo Y16 पर install, timeline व्यवहार, playback, export और performance परीक्षण अभी नहीं हुआ।
+- Timeline अभी planning summary है; scene duration को वास्तविक multi-scene playback और MP4 export timing से जोड़ना बाकी है।
+- यह final release नहीं है; user को intermediate APK डाउनलोड करने की आवश्यकता नहीं।
