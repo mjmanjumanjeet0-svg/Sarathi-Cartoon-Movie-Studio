@@ -266,7 +266,14 @@ class ScenePreviewView(
         c.drawOval(x - 23f, headY - 25f, x + 23f, headY, paint)
         // Eye style is read from the saved character look; keep shapes lightweight.
         val eyeStyle = lookDetails.lowercase()
-        paint.color = Color.BLACK
+        val eyeColor = when {
+            listOf("नीली आंख", "नीली आँख", "blue eyes").any { eyeStyle.contains(it) } -> Color.rgb(55, 115, 190)
+            listOf("हरी आंख", "हरी आँख", "green eyes").any { eyeStyle.contains(it) } -> Color.rgb(45, 135, 85)
+            listOf("भूरी आंख", "भूरी आँख", "brown eyes").any { eyeStyle.contains(it) } -> Color.rgb(105, 65, 35)
+            listOf("ग्रे आंख", "ग्रे आँख", "gray eyes", "grey eyes").any { eyeStyle.contains(it) } -> Color.rgb(105, 115, 125)
+            else -> Color.BLACK
+        }
+        paint.color = eyeColor
         when {
             listOf("बड़ी आंख", "बड़ी आँख", "big eyes", "large eyes").any { eyeStyle.contains(it) } -> {
                 c.drawOval(x - 13f, headY - 5f, x - 4f, headY + 5f, paint)
