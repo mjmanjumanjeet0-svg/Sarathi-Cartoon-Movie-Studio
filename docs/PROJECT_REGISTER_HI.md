@@ -232,3 +232,15 @@
 - पहली CI run `52711691721` सफल; artifact `18225025165` डाउनलोड और ZIP integrity PASS। ZIP 919,632 bytes; `app-debug.apk` 927,408 bytes; APK SHA256 `e5bad9f7f36850a03b22bb9ea0f71bcc8c0c6763fb78cc856a319b15ac4d665c`।
 - Editor hint सहित CI run `52711816244` अभी चल रही थी; footwear/backpack बदलावों के लिए नई CI run आवश्यक है। Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
 - यह procedural 2D preview है, वास्तविक कपड़ा simulation या generative AI नहीं।
+
+
+## v0.73 — backpack सहित APK सत्यापन अपडेट (30 दिसंबर 2026)
+
+- Backpack cue वाले source commit `93bd7f39c5fa1eb70a2d11100b6f86488b4b94b5` का CI run `52712086548` सफल।
+- Build और Upload APK दोनों चरण सफल।
+- Artifact ID: `18224019968`; artifact ZIP आकार 921,812 bytes; SHA256 `f3db6cc33a3de0c9f548edee978af4d253f52fb160b90fcdf1d1bc41a6086933`।
+- ZIP डाउनलोड करके integrity जाँची: PASS; इसमें `app-debug.apk` 929,540 bytes है।
+- इस सत्यापित build में clothing patterns, footwear और backpack source बदलाव शामिल हैं।
+- Vivo Y16 पर install/व्यवहार परीक्षण अभी नहीं हुआ; यह final release नहीं है।
+- अन्य editor-hint और documentation commits के CI runs `52712098307` और `52712104818` भी सफल हैं।
+- नवीनतम register commit का CI run `52712162293` अभी चल रहा है; उसका परिणाम और artifact अलग से जाँचना बाकी है।
