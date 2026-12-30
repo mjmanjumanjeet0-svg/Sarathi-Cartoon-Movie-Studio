@@ -402,3 +402,12 @@
 - Documentation: `docs/V0.80_CAMERA_MOTION_CUES_HI.md`; Android workflow में v0.80 branch शामिल।
 - CI build/APK सत्यापन लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
 - यह procedural 2D camera effect है, वास्तविक AI video generation नहीं।
+
+
+### v0.80 — कैमरा मूवमेंट संकेत: CI और APK सत्यापन सफल (30 दिसंबर 2026)
+
+- CI run `52714624716` सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18226335558`; ZIP आकार 927,319 bytes; ZIP SHA256 `65016f0cd4d792f0aa3fd87aad7d990ec2a9a191018355af309235f0d0500172`।
+- ZIP integrity test PASS; इसमें `app-debug.apk` 935,036 bytes मौजूद है।
+- APK SHA256 `e9d2c35d63843dc912a75f063ddc3ed85ec5d1d9aa2f92a089267a5086e30fef`।
+- यह CI build और ZIP/APK file verification है; Vivo Y16 पर install, camera preview behavior, export और performance परीक्षण अभी बाकी हैं। यह final release नहीं है।
