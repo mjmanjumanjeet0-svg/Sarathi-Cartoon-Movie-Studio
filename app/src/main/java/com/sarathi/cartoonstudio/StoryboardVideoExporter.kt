@@ -271,7 +271,7 @@ object StoryboardVideoExporter {
                 look.colorPalette.contains("सफेद") || look.colorPalette.contains("white", true) -> Color.rgb(235, 235, 225)
                 else -> Color.rgb(221, 69, 61)
             }
-            drawStyledAvatar(c, x + walk * (index - 1), 535f + bob, frame, shirtColor, look.wardrobe)
+            drawStyledAvatar(c, x + walk * (index - 1), 535f + bob, frame, shirtColor, look.wardrobe, look.name)
             val namePaint = p(Color.WHITE).apply { textSize = 19f; typeface = Typeface.DEFAULT_BOLD; textAlign = Paint.Align.CENTER }
             c.drawText(look.name.take(18), x, 345f, namePaint)
         }
@@ -294,7 +294,7 @@ object StoryboardVideoExporter {
         }
     }
 
-    private fun drawStyledAvatar(c: Canvas, x: Float, y: Float, frame: Int, shirtColor: Int, wardrobe: String) {
+    private fun drawStyledAvatar(c: Canvas, x: Float, y: Float, frame: Int, shirtColor: Int, wardrobe: String, characterName: String) {
         val skin = Color.rgb(229, 157, 105)
         val longHair = wardrobe.contains("long hair", true) || wardrobe.contains("लंबे बाल") || wardrobe.contains("लंबा बाल")
         val hat = wardrobe.contains("टोपी") || wardrobe.contains("hat", true) || wardrobe.contains("cap", true)
@@ -313,15 +313,32 @@ object StoryboardVideoExporter {
         }
         c.drawLine(x - 42, y - 130, x - 84 + sin(frame * 0.18f) * 9f, y - 75f, p(skin, 15f))
         c.drawLine(x + 42, y - 130, x + 80 - sin(frame * 0.18f) * 9f, y - 82f, p(skin, 15f))
-        if (longHair) c.drawOval(x - 60f, y - 260f, x + 60f, y - 145f, p(Color.rgb(49, 36, 31)))
-        c.drawCircle(x, y - 200, 54f, p(skin))
-        c.drawOval(x - 54f, y - 255f, x + 54f, y - 190f, p(Color.rgb(49, 36, 31)))
+        val hairColor = if (wardrobe.contains("brown", true) || wardrobe.contains("भूरे बाल")) Color.rgb(105, 65, 42) else Color.rgb(49, 36, 31)
+        val faceVariant = (characterName.hashCode().toLong().and(0x7fffffffL) % 3L).toInt()
+        if (longHair) c.drawOval(x - 60f, y - 260f, x + 60f, y - 145f, p(hairColor))
+        c.drawOval(x - (if (faceVariant == 1) 49f else 54f), y - 254f, x + (if (faceVariant == 1) 49f else 54f), y - 146f, p(skin))
+        c.drawOval(x - 54f, y - 255f, x + 54f, y - 190f, p(hairColor))
+        if (wardrobe.contains("घुंघराले") || wardrobe.contains("curly", true)) {
+            for (curl in -2..2) c.drawCircle(x + curl * 20f, y - 250f + abs(curl) * 3f, 18f, p(hairColor))
+        }
+        if (wardrobe.contains("चोटी") || wardrobe.contains("ponytail", true)) {
+            c.drawOval(x + 35f, y - 225f, x + 76f, y - 145f, p(hairColor))
+        }
         if (hat) {
             c.drawRoundRect(RectF(x - 62f, y - 275f, x + 62f, y - 242f), 9f, 9f, p(Color.rgb(80, 60, 45)))
             c.drawRect(x - 48f, y - 295f, x + 48f, y - 270f, p(Color.rgb(80, 60, 45)))
         }
-        c.drawCircle(x - 19, y - 202, 5f, p(Color.BLACK))
-        c.drawCircle(x + 19, y - 202, 5f, p(Color.BLACK))
+        val eyeGap = if (faceVariant == 2) 15f else 19f
+        c.drawCircle(x - eyeGap, y - 202, 5f, p(Color.BLACK))
+        c.drawCircle(x + eyeGap, y - 202, 5f, p(Color.BLACK))
+        if (wardrobe.contains("चश्मा") || wardrobe.contains("glasses", true)) {
+            c.drawCircle(x - eyeGap, y - 202, 13f, p(Color.rgb(35, 45, 52), 3f, Paint.Style.STROKE))
+            c.drawCircle(x + eyeGap, y - 202, 13f, p(Color.rgb(35, 45, 52), 3f, Paint.Style.STROKE))
+            c.drawLine(x - 2f, y - 202f, x + 2f, y - 202f, p(Color.rgb(35, 45, 52), 3f))
+        }
+        if (wardrobe.contains("दाढ़ी") || wardrobe.contains("beard", true)) {
+            c.drawOval(x - 32f, y - 184f, x + 32f, y - 155f, p(hairColor))
+        }
         c.drawArc(x - 20, y - 194, x + 20, y - 168, 5f, 170f, false, p(Color.rgb(115, 48, 43), 4f, Paint.Style.STROKE))
     }
 
