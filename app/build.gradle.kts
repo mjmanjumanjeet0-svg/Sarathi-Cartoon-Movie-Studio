@@ -10,8 +10,8 @@ android {
         applicationId = "com.sarathi.cartoonstudio"
         minSdk = 24
         targetSdk = 35
-        versionCode = 52
-        versionName = "0.52.0"
+        versionCode = 53
+        versionName = "0.53.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
