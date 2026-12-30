@@ -21,6 +21,7 @@ class MainActivity : Activity() {
     private val referenceImageRequest = 7401
     private val characterImageRequest = 7402
     private var pendingCharacterIndex = -1
+    private var returnToStoryboardAfterCharacterImage = false
     private lateinit var currentContent: LinearLayout
     private val green = Color.rgb(28, 112, 82)
     private val ink = Color.rgb(35, 45, 40)
@@ -38,6 +39,11 @@ class MainActivity : Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == characterImageRequest && resultCode != RESULT_OK) {
+            pendingCharacterIndex = -1
+            returnToStoryboardAfterCharacterImage = false
+            return
+        }
         if ((requestCode == referenceImageRequest || requestCode == characterImageRequest) && resultCode == RESULT_OK) {
             val uri = data?.data ?: return
             try {
@@ -49,9 +55,10 @@ class MainActivity : Activity() {
                     if (ch != null) {
                         ch.put("referenceImageUri", uri.toString())
                         saveProjects()
-                        showCharacters(p)
+                        if (returnToStoryboardAfterCharacterImage) showStoryboard() else showCharacters(p)
                     }
                     pendingCharacterIndex = -1
+                    returnToStoryboardAfterCharacterImage = false
                 } else if (p != null) {
                     p.put("referenceImageUri", uri.toString())
                     saveProjects()
@@ -527,9 +534,14 @@ class MainActivity : Activity() {
             val wanted = assigned.optString(i).trim()
             if (wanted.isEmpty()) continue
             var match: JSONObject? = null
+            var characterIndex = -1
             for (j in 0 until chars.length()) {
                 val candidate = chars.optJSONObject(j) ?: continue
-                if (candidate.optString("name").trim() == wanted) { match = candidate; break }
+                if (candidate.optString("name").trim() == wanted) {
+                    match = candidate
+                    characterIndex = j
+                    break
+                }
             }
             val character = match
             if (character == null) {
@@ -551,6 +563,20 @@ class MainActivity : Activity() {
                 text = "✎ इसी सीन से $wanted की पहचान बदलें"
                 isAllCaps = false
                 setOnClickListener { editCharacterProfile(p, character) }
+            })
+            container.addView(Button(this).apply {
+                text = "▣ $wanted की रेफरेंस तस्वीर चुनें / बदलें"
+                isAllCaps = false
+                setOnClickListener {
+                    pendingCharacterIndex = characterIndex
+                    returnToStoryboardAfterCharacterImage = true
+                    val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "image/*"
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                    }
+                    startActivityForResult(pick, characterImageRequest)
+                }
             })
             val uriText = character.optString("referenceImageUri").trim()
             if (uriText.isNotBlank()) {
