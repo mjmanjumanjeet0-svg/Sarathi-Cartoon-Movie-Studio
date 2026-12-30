@@ -4,25 +4,25 @@
 रिपॉजिटरी: https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio
 
 ## वर्तमान संस्करण
-- ऐप संस्करण: **v0.49.0** (versionCode 49)
-- v0.49: स्टोरीबोर्ड से कैरेक्टर की रेफरेंस तस्वीर हटाने का विकल्प; हटाने से पहले पुष्टि माँगी जाती है।
-- तस्वीर चुनने वाला ऐप न खुलने, उपयोगकर्ता द्वारा रद्द करने और खाली परिणाम की स्थिति में pending selection reset/सूचना जोड़ी गई।
-- v0.49 commits:
-  - फीचर: `f9b0445d26b3c9b5c9aeeed060225204d9a96074`
-  - version metadata: `78dbf8745b0ee6babb28a45d9986fef728abd795`
-  - Home version label: `62d50ab2b4d6ff96988f526882edd7e418f54272`
+- ऐप संस्करण: **v0.50.0** (versionCode 50)
+- v0.50 continuity audit में हर कैरेक्टर के लिए reference image URI मौजूद/नहीं होने की स्थिति अलग दिखाई जाती है।
+- तस्वीर न होने पर रिपोर्ट बताती है कि तस्वीर हटाई गई हो सकती है या अभी जोड़ी नहीं गई; बिना कैरेक्टर वाले सीन की संख्या भी दिखती है।
+- v0.50 commits:
+  - continuity audit: `b50674f186a2639ec4c84dc55e27181b349e1e24`
+  - version metadata: `9f3b6599c4b62a73cf1b79fcaba7da5b46a75616`
+  - Home version label: `c9b54d2153c2c598103cc3c9e9a584d8893dbdd9`
 
 ## बिल्ड और डिवाइस टेस्ट
 - v0.47 मुख्य फीचर build: [52674400681 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674400681).
-- v0.47 के अतिरिक्त safety/register runs: [52674465900](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674465900) और [52674480551](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674480551) सफल।
-- v0.48 फीचर build [52674543660](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674543660) और version/home-label builds [52674556311](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674556311), [52674564608](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674564608) जाँच के समय in progress थे; अंतिम success की पुष्टि अभी नहीं।
-- v0.49 फीचर build [52674653291](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674653291) queued था; version build [52674664128](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674664128) भी queued था।
-- Vivo Y16 पर इंस्टॉल/चलाकर परीक्षण की पुष्टि नहीं है।
-- Final APK / release readiness घोषित नहीं है।
+- v0.48 feature build [52674543660 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674543660), metadata [52674556311 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674556311), home label [52674564608 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674564608).
+- v0.49 feature build [52674653291 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674653291), metadata [52674664128 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674664128), home label [52674668690 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674668690).
+- v0.50 feature build [52674763871 — in progress](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674763871), metadata build [52674775272 — queued](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674775272); home label commit भी push हो चुका है, उसका Actions run अभी सूची में नहीं आया।
+- Vivo Y16 पर install/phone test की पुष्टि नहीं है।
+- Final signed APK / release readiness घोषित नहीं है।
 
 ## पूरा हुआ (कोड में)
 - v0.39 Flow-प्रेरित Home Studio और कहानी शुरू करने का UI।
-- v0.40 2D cartoon, 3D cartoon और realistic visual style चयन।
+- v0.40 2D cartoon, 3D cartoon और realistic visual-style चयन।
 - v0.41 storyboard scene edit और reorder।
 - v0.42 कुछ स्थान/समय संकेतों की rule-based पहचान।
 - v0.43 character name/scene assignment continuity audit।
@@ -30,12 +30,14 @@
 - v0.45 scene में character profile/reference image preview।
 - v0.46 missing look/reference image continuity warnings।
 - v0.47 scene से character profile edit।
-- v0.48 scene से character reference image choose/replace।
-- v0.49 scene से reference image remove; picker cancellation/launch failure पर pending state reset।
+- v0.48 scene से character reference image choose/replace; build success।
+- v0.49 scene से reference image remove; picker cancellation/launch failure handling (build pending)।
+- v0.50 continuity audit में missing reference image की स्पष्ट स्थिति और बिना कैरेक्टर वाले सीन की गिनती (build pending)।
 
 ## अधूरा / आंशिक
 - Story-to-scenes parsing heuristic/rule-based है, पूर्ण AI story understanding नहीं।
-- Character reference image/profile सेव और preview होता है, पर AI video में automatic visual consistency नहीं लागू होती।
+- Character reference image/profile सेव और preview होता है, पर AI video में automatic visual consistency लागू नहीं होती।
+- Continuity audit केवल सेव URI की मौजूदगी जाँचता है; तस्वीर वास्तव में खुलती है या visual identity match करती है, यह verify नहीं करता।
 - Camera/VFX/music/transition अभी planning/text स्तर पर; वास्तविक cinematic rendering नहीं।
 - MP4 export storyboard-card preview है, AI animated movie नहीं।
 - Voice studio phone TTS पर निर्भर; per-character recorded voice workflow पूर्ण नहीं।
@@ -54,9 +56,9 @@
 - final signed release APK और user acceptance test।
 
 ## अगला काम
-1. v0.49 build result जाँचना; failure पर पहले fix करना।
-2. v0.48 और v0.49 build outcomes verify करके register में final status लिखना।
-3. फिर storyboard continuity report में reference-image missing/removed स्थिति को स्पष्ट और actionable बनाना।
+1. v0.49 और v0.50 के सभी build results complete होने पर verify करना; failure आए तो fix करना।
+2. v0.50 continuity report को वास्तविक project data के साथ test करना (missing URI, present URI, unknown character, empty scene)।
+3. उसके बाद storyboard में reference image permission/read error की पहचान और उपयोगकर्ता को सुधारने का आसान विकल्प देना।
 
 ## काम के नियम
 - हर बदलाव के बाद commit, build, device test, blocker और next step अलग दर्ज होंगे।
