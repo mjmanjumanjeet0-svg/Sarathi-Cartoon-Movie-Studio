@@ -363,3 +363,12 @@
 - स्रोत commit `cce456db91a2a9c843634de7911920ca4b58b82b`; workflow commit `210a1e77e2221e03b3b04fcd9d7fe0bd810e37dc`।
 - विवरण `docs/V0.78_MORNING_EVENING_SCENE_CUES_HI.md`।
 - CI Build/APK लंबित; Vivo Y16 परीक्षण नहीं हुआ; final release नहीं।
+
+
+### v0.78 सुबह/शाम दृश्य संकेत — CI और APK सत्यापन सफल (30 दिसंबर 2026)
+
+- Branch: `v0.78-morning-evening-scene-cues`.
+- CI runs `52713929383`, `52713941776` और नवीनतम `52713950440` सफल; build और upload steps सफल।
+- नवीनतम artifact ID: `18225712179`; artifact ZIP 925,965 bytes; ZIP SHA256 `d9a61ade04cfca504484f413cca7f823d87aa7ae1e7171db91f9a2d2b36e53b0`।
+- ZIP integrity test PASS; `app-debug.apk` 933,732 bytes; APK SHA256 `2d6d6489827c575319fcb97dbcde413275a010c5be50300b72679fb0e9f4624d`।
+- Build और APK archive सत्यापित हैं; Vivo Y16 पर install/playback/export/performance परीक्षण अभी नहीं हुआ। यह final release नहीं है।
