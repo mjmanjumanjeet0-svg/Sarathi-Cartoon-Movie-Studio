@@ -313,3 +313,15 @@
 - APK 932,140 bytes; APK SHA256 `eb5899032a08b07e0ab1b5e9f860b6806f496b2bd08464795b93e3c444e24734`।
 - ZIP SHA256 `803a8c20df5d5a0a96590573e677d48a4f9a705af2053cf707987a425c764f3c`।
 - Vivo Y16 परीक्षण बाकी; final release नहीं।
+
+
+### v0.76 मौसम संकेत — Build और APK जाँच सफल
+
+- CI run `52713248159` सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18225221560`; ZIP size 924,849 bytes।
+- ZIP integrity: PASS।
+- `app-debug.apk`: 932,624 bytes।
+- APK SHA256: `4238cd896878658edbe9e20ea9a00841d2ee32f6276250f505068de18d80cde8`।
+- ZIP SHA256: `30f3deed46d393f4559763ef4572260abccda7ce8453d949c67e41c06796e389`।
+- बारिश, बर्फबारी और कोहरे के संकेतों का procedural preview build में शामिल।
+- Vivo Y16 पर install, playback, export और performance परीक्षण बाकी; final release नहीं।
