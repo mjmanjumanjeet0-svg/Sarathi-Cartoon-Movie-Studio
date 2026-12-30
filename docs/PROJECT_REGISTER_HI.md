@@ -69,3 +69,14 @@
 - CI success को phone test या final APK नहीं माना जाएगा।
 - वास्तविक AI generation जुड़ने और जाँचे जाने तक उसे उपलब्ध नहीं बताया जाएगा।
 - पुराना Sarathi AI प्रोजेक्ट इस दायरे से बाहर है; उसमें कोई बदलाव नहीं करना।
+
+### v0.51 जाँच-व्यवस्था (30 दिसंबर 2026)
+- पुराने v0.51 ऐप-बिल्ड रन #52674967135, #52674976276, #52674986426 और #52674996672 सभी **success** हैं।
+- Home label रन #52675001819 और रजिस्टर रन #52675021698 की स्थिति इस अपडेट के समय जाँची जा रही है।
+- नया pure helper `ReferenceImageSizing` जोड़ा; preview के लिए power-of-two downsample size निकालता है।
+- JUnit 4 unit-test dependency और चार tests जोड़े: छोटी तस्वीर, बड़ी landscape, बड़ी portrait और invalid dimensions।
+- GitHub Actions में APK build से पहले `gradle testDebugUnitTest` चलाने का step जोड़ा। इन नए tests/workflow commits का CI परिणाम अभी pending है।
+- अभी ये unit tests image file खोलने, file missing या revoked URI permission का पूरा Android integration test नहीं हैं। उन स्थितियों के manual/device checks बाकी हैं।
+- Vivo Y16 phone test अभी भी confirmed नहीं है। ऐप version अभी 0.51.0 ही है; केवल test infrastructure जोड़ा गया है।
+
+अगला कदम: नए unit-test CI run का परिणाम देखना; fail हो तो fix करना। Success पर image missing/revoked permission के Android manual checks और scene-editor status सुधारना।
