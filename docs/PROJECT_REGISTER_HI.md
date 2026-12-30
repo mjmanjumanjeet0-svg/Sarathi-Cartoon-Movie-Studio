@@ -563,6 +563,9 @@
 - Export progress dialog में “रद्द करें” बटन जोड़ा; cancellation flag को exporter तक भेजा जाता है।
 - Exporter frame loop और encoder finalize loop में cancellation जाँचता है।
 - रद्द होने पर cleanup path codec/muxer release करता है और अधूरी output URI/file हटाने की कोशिश करता है।
-- Source changes और documentation commit किए गए; CI build/APK verification अभी लंबित है।
+- Source changes और documentation commit किए गए; CI run 52719676724 सफल हुआ और APK upload भी पूरा हुआ।
+- Artifact ID 18226704228; ZIP आकार 932,879 bytes; ZIP SHA256 abf2e886c8c24a4800bd4d16df63bd4f8217bfb8e02d17e1868a01ed398ee864; ZIP integrity PASS।
+- ZIP में app-debug.apk 940,656 bytes मौजूद; APK SHA256 8b90f8a1b0f2dc8d0020687c5d81d162b8b6d20952c97f2e79c79af18d56fd41।
+- यह CI build और archive/APK file verification है; Vivo Y16 पर install, cancellation behavior, cleanup, normal MP4 export, playback और performance परीक्षण बाकी हैं। यह final release नहीं है।
 - Vivo Y16 पर cancellation, cleanup, normal MP4 export, playback और performance परीक्षण बाकी हैं। यह final release नहीं है।
 - विस्तृत विवरण: `docs/V0.87_CANCEL_MP4_EXPORT_HI.md`।
