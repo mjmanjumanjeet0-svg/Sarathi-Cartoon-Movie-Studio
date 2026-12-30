@@ -469,7 +469,9 @@ class MainActivity : Activity() {
 
     private fun addSceneCharacterPreviews(p: JSONObject, scene: JSONObject, container: LinearLayout) {
         val assigned = scene.optJSONArray("characterNames") ?: return
-        val chars = p.optJSONArray("characters") ?: return
+        val chars = p.optJSONArray("characters") ?: JSONArray()
+        val appearanceNotes = scene.optJSONObject("characterAppearanceNotes") ?: JSONObject()
+        container.addView(label("🧩 कैरेक्टर पहचान और निरंतरता", 14f))
         for (i in 0 until assigned.length()) {
             val wanted = assigned.optString(i).trim()
             if (wanted.isEmpty()) continue
@@ -478,19 +480,28 @@ class MainActivity : Activity() {
                 val candidate = chars.optJSONObject(j) ?: continue
                 if (candidate.optString("name").trim() == wanted) { match = candidate; break }
             }
+            container.addView(label("कैरेक्टर: $wanted", 13f))
+            val lookNote = appearanceNotes.optString(wanted).trim()
+            if (lookNote.isNotBlank()) {
+                container.addView(label("इस सीन का पहचान नोट: $lookNote", 12f))
+            } else {
+                container.addView(label("पहचान नोट उपलब्ध नहीं — कैरेक्टर स्टूडियो में रूप/कपड़ों का विवरण जोड़ें।", 12f))
+            }
             val uriText = match?.optString("referenceImageUri").orEmpty()
             if (uriText.isNotBlank()) {
-                container.addView(label("रेफरेंस: $wanted", 13f))
                 try {
                     container.addView(ImageView(this).apply {
                         setImageURI(Uri.parse(uriText))
                         adjustViewBounds = true
-                        maxHeight = 280
+                        maxHeight = 240
                         scaleType = ImageView.ScaleType.FIT_CENTER
+                        contentDescription = "$wanted का रेफरेंस फोटो"
                     }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(8, 2, 8, 8) })
                 } catch (_: Exception) {
                     container.addView(label("कैरेक्टर तस्वीर नहीं खुल सकी: $wanted", 12f))
                 }
+            } else {
+                container.addView(label("इस कैरेक्टर की रेफरेंस फोटो सेव नहीं है।", 12f))
             }
         }
     }
