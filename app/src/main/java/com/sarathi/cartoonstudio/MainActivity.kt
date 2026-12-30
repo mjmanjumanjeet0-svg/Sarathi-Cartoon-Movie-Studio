@@ -1278,6 +1278,47 @@ class MainActivity : Activity() {
         return lighting + "\n" + ambience
     }
 
+    private fun showContinuityAudit(p: JSONObject) {
+        val scenes = p.optJSONArray("scenes") ?: JSONArray()
+        val chars = p.optJSONArray("characters") ?: JSONArray()
+        val knownNames = (0 until chars.length()).mapNotNull { i ->
+            chars.optJSONObject(i)?.optString("name")?.trim()?.takeIf { it.isNotEmpty() }
+        }.toSet()
+        val counts = linkedMapOf<String, Int>()
+        val issues = mutableListOf<String>()
+        for (i in 0 until scenes.length()) {
+            val scene = scenes.optJSONObject(i) ?: continue
+            val assigned = scene.optJSONArray("characterNames") ?: JSONArray()
+            if (assigned.length() == 0) issues.add("सीन ${i + 1}: कोई कैरेक्टर तय नहीं है।")
+            for (j in 0 until assigned.length()) {
+                val name = assigned.optString(j).trim()
+                if (name.isBlank()) continue
+                counts[name] = (counts[name] ?: 0) + 1
+                if (knownNames.isNotEmpty() && name !in knownNames) {
+                    issues.add("सीन ${i + 1}: '$name' कैरेक्टर स्टूडियो की सूची में नहीं मिला।")
+                }
+            }
+            val lines = scene.optJSONArray("dialogues") ?: JSONArray()
+            for (j in 0 until lines.length()) {
+                val speaker = lines.optJSONObject(j)?.optString("speaker").orEmpty().trim()
+                if (speaker.isNotBlank() && knownNames.isNotEmpty() && speaker !in knownNames) {
+                    issues.add("सीन ${i + 1}: डायलॉग बोलने वाला '$speaker' सेव कैरेक्टर में नहीं मिला।")
+                }
+            }
+        }
+        val report = StringBuilder("कैरेक्टर उपस्थिति:\\n")
+        if (counts.isEmpty()) report.append("अभी सीन में कैरेक्टर असाइन नहीं हैं।\\n")
+        counts.forEach { (name, count) -> report.append("• ").append(name).append(": ").append(count).append(" सीन\\n") }
+        report.append("\\nजाँच परिणाम:\\n")
+        if (issues.isEmpty()) report.append("इस जाँच में कोई स्पष्ट नाम/असाइनमेंट समस्या नहीं मिली।")
+        else issues.take(30).forEach { report.append("• ").append(it).append("\\n") }
+        if (issues.size > 30) report.append("और ").append(issues.size - 30).append(" समस्या(एँ)।")
+        AlertDialog.Builder(this).setTitle("कैरेक्टर कंटिन्यूटी जाँच")
+            .setMessage(report.toString())
+            .setPositiveButton("ठीक है", null)
+            .show()
+    }
+
     private fun showStoryboard() {
         val p = getActive()
         base("स्टोरीबोर्ड", p?.optString("name") ?: "पहले प्रोजेक्ट बनाएँ")
@@ -1288,6 +1329,7 @@ class MainActivity : Activity() {
         }
         val scenes = p.optJSONArray("scenes") ?: JSONArray()
         currentContent.addView(label("कुल सीन: " + scenes.length()))
+        button("✓ कैरेक्टर कंटिन्यूटी जाँचें") { showContinuityAudit(p) }
         button("＋ नया सीन जोड़ें") { addScene(p) }
         if (scenes.length() == 0) currentContent.addView(label("सीन जोड़ने पर वे यहाँ क्रम से दिखाई देंगे।"))
         for (i in 0 until scenes.length()) {
