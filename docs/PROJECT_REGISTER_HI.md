@@ -19,11 +19,12 @@
 ## बिल्ड और टेस्ट स्थिति
 - v0.46 का GitHub Actions APK build सफल: run [52674009878](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674009878).
 - v0.45 का GitHub Actions APK build सफल: run [52673926711](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52673926711).
-- v0.47 build runs जाँच के وقت queued/in progress थे; बाद का run [52674465900](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674465900) भी in progress था।
+- v0.47 का build सफल: run [52674400681](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674400681) completed/success।
+- v0.47 के बाद के metadata/fix/register runs में कुछ अतिरिक्त runs queued/in progress रहे; सबसे हाल का v0.47 register build [52674480551](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674480551) जाँच के समय in progress था।
 - version metadata build [52674417674](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674417674) जाँच के समय चल रहा था।
 - v0.47 register update build [52674480551](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674480551) जाँच के समय चल रहा था।
 - **फोन टेस्ट:** Vivo Y16 पर इंस्टॉल करके परीक्षण की पुष्टि अभी नहीं है।
-- v0.48 build अभी शुरू/पूरा होने की पुष्टि बाकी है।
+- v0.48 के code build [52674543660](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674543660), version metadata build [52674556311](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674556311), और home label build [52674564608](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674564608) जाँच के समय in progress थे।
 - **APK final/ready:** अभी घोषित नहीं; नवीनतम build और फोन टेस्ट बाकी हैं।
 
 ## पूरा हुआ / कोड में मौजूद फीचर
