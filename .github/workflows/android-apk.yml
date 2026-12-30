@@ -24,6 +24,13 @@ jobs:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Run unit tests
         run: gradle testDebugUnitTest
+      - name: Run Android instrumentation tests on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          profile: pixel_2
+          script: gradle connectedDebugAndroidTest
       - name: Build debug APK
         run: gradle assembleDebug
       - name: Upload APK
