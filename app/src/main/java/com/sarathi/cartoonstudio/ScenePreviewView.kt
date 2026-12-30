@@ -261,8 +261,34 @@ class ScenePreviewView(
             c.drawLine(x - 9f, bodyTop + 66f, x - 15f - legSwing, floor, paint)
             c.drawLine(x + 9f, bodyTop + 66f, x + 15f + legSwing, floor, paint)
         }
+        // Clothing silhouette is selected from the saved wardrobe/look text.
+        val clothingText = (lookDetails + " " + characterLooksForWardrobe()).lowercase()
         paint.color = shirtColor
-        c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 10f, 10f, paint)
+        when {
+            listOf("फ्रॉक", "frock", "dress").any { clothingText.contains(it) } -> {
+                val dress = android.graphics.Path().apply {
+                    moveTo(x - 22f, bodyTop + 2f); lineTo(x + 22f, bodyTop + 2f)
+                    lineTo(x + 34f, bodyTop + 68f); lineTo(x - 34f, bodyTop + 68f); close()
+                }
+                c.drawPath(dress, paint)
+            }
+            listOf("कुर्ता", "kurta").any { clothingText.contains(it) } -> {
+                c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 7f, 7f, paint)
+                paint.color = Color.rgb(245, 235, 210)
+                paint.strokeWidth = 2f
+                c.drawLine(x, bodyTop + 7f, x, bodyTop + 35f, paint)
+                c.drawCircle(x, bodyTop + 12f, 1.8f, paint)
+                c.drawCircle(x, bodyTop + 21f, 1.8f, paint)
+            }
+            listOf("जैकेट", "jacket").any { clothingText.contains(it) } -> {
+                c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 8f, 8f, paint)
+                paint.color = Color.rgb(35, 45, 55)
+                c.drawLine(x, bodyTop + 3f, x, bodyTop + 68f, paint)
+                c.drawLine(x - 12f, bodyTop + 4f, x - 4f, bodyTop + 23f, paint)
+                c.drawLine(x + 12f, bodyTop + 4f, x + 4f, bodyTop + 23f, paint)
+            }
+            else -> c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 10f, 10f, paint)
+        }
         paint.color = skinColor
         // Face silhouette follows the saved character look; circle remains the default.
         val faceShape = lookDetails.lowercase()
