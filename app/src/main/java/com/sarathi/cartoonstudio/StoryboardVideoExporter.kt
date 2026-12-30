@@ -13,6 +13,7 @@ import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.net.Uri
+import kotlin.math.abs
 import android.os.Build
 import android.os.Environment
 import android.os.ParcelFileDescriptor
