@@ -253,7 +253,15 @@ class ScenePreviewView(
         paint.color = shirtColor
         c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 10f, 10f, paint)
         paint.color = Color.rgb(220, 157, 112)
-        c.drawCircle(x, headY, 23f, paint)
+        // Face silhouette follows the saved character look; circle remains the default.
+        val faceShape = lookDetails.lowercase()
+        when {
+            listOf("लंबा चेहरा", "अंडाकार चेहरा", "oval face", "long face").any { faceShape.contains(it) } ->
+                c.drawOval(x - 20f, headY - 24f, x + 20f, headY + 24f, paint)
+            listOf("चौकोर चेहरा", "वर्गाकार चेहरा", "square face", "boxy face").any { faceShape.contains(it) } ->
+                c.drawRoundRect(x - 23f, headY - 22f, x + 23f, headY + 22f, 7f, 7f, paint)
+            else -> c.drawCircle(x, headY, 23f, paint)
+        }
         paint.color = hairColor
         c.drawOval(x - 23f, headY - 25f, x + 23f, headY, paint)
         // Eye style is read from the saved character look; keep shapes lightweight.
