@@ -433,3 +433,20 @@
 - Documentation: `docs/V0.82_CAMERA_SHAKE_CUES_HI.md`; Android workflow में v0.82 branch शामिल।
 - CI Build/APK सत्यापन लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
 - यह procedural 2D camera effect है, वास्तविक AI video generation नहीं।
+
+
+## v0.82 — CI और APK सत्यापन (30 दिसंबर 2026)
+- Branch: `v0.82-camera-shake-cues`; source commit `ebb8790fe84bf4d55c8607fcca505ecdc4c84140`।
+- CI run `52715478298` सफल; artifact `18225863783`, ZIP 927,968 bytes; ZIP SHA256 `553a57e038c557e4671cd6e293cd85aee35f2b1888efd713673a1bf3f634b9e3`।
+- ZIP integrity PASS; `app-debug.apk` 935,712 bytes; APK SHA256 `b9cdcb3b239b786a00e494d42dc1207ea155ca900eb06246cf1c6bd16e670c37`।
+- दूसरा CI run `52715467005` भी सफल; artifact `18225317900`।
+- Vivo Y16 पर install/playback/export/performance परीक्षण बाकी; यह final release नहीं है।
+
+## v0.83 — संपादन योग्य स्टोरीबोर्ड टाइमलाइन (कोड और दस्तावेज़ जोड़े; CI लंबित)
+- Branch: `v0.83-editable-storyboard-timeline`, v0.82 से।
+- स्टोरीबोर्ड में scene-by-scene timeline summary जोड़ी; हर सीन का default duration 4 सेकंड।
+- प्रत्येक सीन की अवधि 1–30 सेकंड के बीच −1/+1 सेकंड बटन से बदली जा सकती है; बदलाव project में save होते हैं।
+- प्रत्येक सीन का अनुमानित start/end और कुल अनुमानित अवधि दिखाई देती है।
+- यह planning timeline है; अभी multi-scene playback/compositing या MP4 export duration पर लागू नहीं।
+- Documentation: `docs/V0.83_EDITABLE_STORYBOARD_TIMELINE_HI.md`.
+- CI build/APK सत्यापन लंबित; Vivo Y16 परीक्षण नहीं हुआ।
