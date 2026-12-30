@@ -201,3 +201,13 @@
 - Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ। यह final release नहीं है।
 
 - Artifact ZIP डाउनलोड करके जाँचा: ZIP integrity PASS; `app-debug.apk` मौजूद है, आकार 924,376 bytes; APK SHA256 `709d6a50ab6e009dbd18e5f075c541b9ff9bfcfaae94cf3d07a0073a41e8c129`।
+
+
+## v0.72 — पात्रों की पोशाक शैली (कोड/दस्तावेज़ जोड़े; CI लंबित)
+- Branch: `v0.72-character-clothing-style-cues`.
+- saved look और स्थायी wardrobe text से शर्ट (default), कुर्ता/kurta, फ्रॉक/frock/dress और जैकेट/jacket के साधारण vector silhouette cues जोड़े।
+- wardrobe text को प्रति-पात्र scene preview तक भेजा जाता है; रंग पहले से सेव character palette से आता है।
+- Character editor में पोशाक के supported शब्दों का hint जोड़ा।
+- Documentation: `docs/V0.72_CHARACTER_CLOTHING_STYLE_CUES_HI.md`; workflow में v0.72 branch शामिल।
+- CI build/APK verification लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+- यह procedural 2D preview है, वास्तविक कपड़ा simulation या generative AI नहीं।
