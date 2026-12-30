@@ -4,7 +4,7 @@
 रिपॉजिटरी: https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio
 
 ## वर्तमान संस्करण
-- ऐप संस्करण: **v0.52.0** (versionCode 52)
+- ऐप संस्करण: **v0.53.0** (versionCode 53)
 - v0.51 में reference image को पढ़ने योग्य bitmap के रूप में खोलने की जाँच है; बड़ी तस्वीरों को preview के लिए downsample किया जाता है।
 - तस्वीर की फाइल/पढ़ने की अनुमति उपलब्ध न हो तो स्पष्ट चेतावनी दिखाई जाती है और उपयोगकर्ता मौजूदा “तस्वीर चुनें / बदलें” बटन से दूसरी तस्वीर चुन सकता है।
 - URI permission save fail होने पर pending character selection reset होती है।
@@ -125,3 +125,13 @@
 - CI परिणाम, artifact और SHA-256 अभी verify होना बाकी है। Vivo Y16 test, final signed APK और वास्तविक AI generation अभी भी बाकी हैं।
 
 अगला कदम: v0.53 CI में unit tests और APK build verify करना; उसके बाद picker cancellation, missing permission और URI revoke के Android integration/manual test plan पर काम करना।
+
+
+### v0.53 CI परिणाम और अतिरिक्त सुरक्षित जाँच (30 दिसंबर 2026)
+- MainActivity का शुरुआती commit snapshot run #52676668212 में unit-test step पर fail हुआ; उस commit में helper file का बाद वाला commit अभी शामिल नहीं था।
+- पूरे source tree वाले run #52676671877, test commit run #52676676452, version metadata run #52676680002 और register run #52676684677 सभी **success** हुए। इन runs में unit tests, debug APK build और artifact upload सफल रहे।
+- v0.53 debug APK artifact ID **18209634542**, आकार **892,791 bytes**, SHA-256 **35f0b4696c95869a3722ba12985fca66fd558bcaf23e8e84accf760d0693d915**। यह debug artifact है, signed release APK नहीं।
+- अतिरिक्त सुधार: अब ऐप active project और चुने हुए character की उपलब्धता पहले जाँचता है; उसके बाद ही persistable URI permission लेता है। इससे project/character उपलब्ध न होने पर अनावश्यक permission grant लेने से बचता है।
+- इस अतिरिक्त MainActivity बदलाव का CI परिणाम अभी बाकी है। Android document provider का वास्तविक integration test और Vivo Y16 device test अभी भी नहीं हुए।
+
+अगला कदम: इस अतिरिक्त MainActivity बदलाव का CI verify करना; फिर picker cancellation / revoked permission के वास्तविक Android परीक्षण के लिए instrumentation test की व्यवहार्यता जाँचना।
