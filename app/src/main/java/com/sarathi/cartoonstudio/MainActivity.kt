@@ -649,7 +649,24 @@ class MainActivity : Activity() {
         if (chars.length() == 0) currentContent.addView(label("अभी कोई कैरेक्टर नहीं है।"))
         for (i in 0 until chars.length()) {
             val ch = chars.optJSONObject(i) ?: continue
-            currentContent.addView(label(ch.optString("name") + " • " + ch.optString("role") + "\n" + ch.optString("look"), 15f))
+            currentContent.addView(label(ch.optString("name") + " • " + ch.optString("role") + "\nपहचान/कपड़े: " + ch.optString("look", "विवरण नहीं दिया"), 15f))
+            button("✎ पहचान और कपड़े संपादित करें") {
+                val roleEdit = field("भूमिका", ch.optString("role"))
+                val lookEdit = field("स्थायी पहचान, चेहरा/बाल, कपड़े और रंग का विवरण", ch.optString("look"), 4)
+                val editBox = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
+                    addView(roleEdit); addView(lookEdit)
+                }
+                AlertDialog.Builder(this).setTitle(ch.optString("name") + " की पहचान")
+                    .setView(editBox)
+                    .setNegativeButton("रद्द", null)
+                    .setPositiveButton("सेव करें") { _, _ ->
+                        ch.put("role", roleEdit.text.toString().trim())
+                        ch.put("look", lookEdit.text.toString().trim())
+                        saveProjects()
+                        showCharacters(p)
+                    }.show()
+            }
             val ref = ch.optString("referenceImageUri")
             if (ref.isNotBlank()) {
                 try {
@@ -675,6 +692,7 @@ class MainActivity : Activity() {
                 showCharacters(p)
             }
         }
+        currentContent.addView(label("नोट: यहाँ बदला गया पहचान/कपड़ों का विवरण कैरेक्टर प्रोफाइल में सेव रहेगा। यह अभी AI वीडियो में अपने-आप दृश्य बदलाव लागू नहीं करता।", 13f))
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
 
