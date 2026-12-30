@@ -1137,7 +1137,7 @@ class MainActivity : Activity() {
             val storageNote = if (availableBytes >= 0 && availableBytes < estimatedBytes + 50L * 1024L * 1024L) {
                 "\n\n⚠️ खाली जगह कम हो सकती है। पहले फोन में जगह खाली करें।"
             } else ""
-            val estimate = "एक्सपोर्ट से पहले जाँच\n\nसीन: \${snapshot.length()}\nवीडियो अवधि: \${minutes} मिनट \${seconds} सेकंड\nकुल फ्रेम: \${totalFrames}\nगुणवत्ता: 1280 × 720, 24 FPS\nअनुमानित फाइल: लगभग \${estimatedMb} MB\nउपलब्ध जगह: \${availableMb} MB\n\nवीडियो बनने में कम-से-कम वीडियो की अवधि जितना समय लग सकता है। लंबी फिल्म में अधिक समय और जगह चाहिए। ऐप खुला रखें।\${storageNote}"
+            val estimate = "एक्सपोर्ट से पहले जाँच\n\nसीन: ${snapshot.length()}\nवीडियो अवधि: ${minutes} मिनट ${seconds} सेकंड\nकुल फ्रेम: ${totalFrames}\nगुणवत्ता: 1280 × 720, 24 FPS\nअनुमानित फाइल: लगभग ${estimatedMb} MB\nउपलब्ध जगह: ${availableMb} MB\n\nवीडियो बनने में कम-से-कम वीडियो की अवधि जितना समय लग सकता है। लंबी फिल्म में अधिक समय और जगह चाहिए। ऐप खुला रखें।${storageNote}"
             AlertDialog.Builder(this)
                 .setTitle("MP4 एक्सपोर्ट की पुष्टि")
                 .setMessage(estimate)
