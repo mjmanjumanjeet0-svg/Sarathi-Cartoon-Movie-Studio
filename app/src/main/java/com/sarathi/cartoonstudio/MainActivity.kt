@@ -90,6 +90,8 @@ class MainActivity : Activity() {
         setContentView(root)
     }
 
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
     private fun label(text: String, size: Float = 16f) =
         TextView(this).apply { this.text = text; textSize = size; setTextColor(ink); setPadding(4, 8, 4, 8) }
 
@@ -107,7 +109,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("✦ सारथी स्टूडियो", "AI फिल्म निर्माण • संस्करण 0.39.0")
+        base("✦ सारथी स्टूडियो", "AI फिल्म निर्माण • संस्करण 0.41.0")
         currentContent.addView(label("आप क्या बनाना चाहते हैं?", 21f))
         currentContent.addView(label("अपनी कहानी लिखें। सारथी उसे सीन, किरदार और फिल्म की योजना में व्यवस्थित करने में मदद करेगा।", 15f))
 
@@ -1254,6 +1256,10 @@ class MainActivity : Activity() {
                 text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook + "\n" + musicMood + "\n" + transition
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
+            val preview = ScenePreviewView(this, s.optString("description"))
+            currentContent.addView(label("🎬 सीन " + (i + 1) + " का चलने वाला कार्टून प्रीव्यू", 15f))
+            currentContent.addView(preview, LinearLayout.LayoutParams(-1, dp(190)).apply { setMargins(0, 4, 0, 4) })
+            button("▶ / ⏸ सीन " + (i + 1) + " प्रीव्यू चलाएँ / रोकें") { preview.togglePlayback() }
             addSceneCharacterPreviews(p, s, currentContent)
         }
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
