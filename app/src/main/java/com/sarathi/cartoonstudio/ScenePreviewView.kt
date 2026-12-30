@@ -21,7 +21,8 @@ class ScenePreviewView(
     private val description: String,
     private val dialogue: String = "",
     characterReferenceUris: Map<String, String> = emptyMap(),
-    private val expressionOverride: String = ""
+    private val expressionOverride: String = "",
+    private val characterExpressions: Map<String, String> = emptyMap()
 ) : View(context) {
     private val referenceBitmaps: Map<String, Bitmap> = characterReferenceUris.mapNotNull { (name, uri) ->
         val bitmap = runCatching {
@@ -125,9 +126,10 @@ class ScenePreviewView(
         names.forEachIndexed { index, name ->
             val isActive = name == activeSpeaker() && currentDialogue.isNotBlank()
             val x = positions[index]
+            val sceneExpression = if (expressionOverride.isBlank() || expressionOverride == "auto") detectExpression(description) else expressionOverride
+            val characterExpression = characterExpressions[name]?.takeIf { it.isNotBlank() && it != "auto" } ?: sceneExpression
             drawPerson(canvas, x, hh - 42f, if (isActive) bob else 0f, if (isActive) phase else 0f,
-                if (isActive) action else "sit", isActive && (frame % 24 < 15),
-                if (expressionOverride.isBlank() || expressionOverride == "auto") detectExpression(description) else expressionOverride)
+                if (isActive) action else "sit", isActive && (frame % 24 < 15), characterExpression)
             paint.color = if (isActive) Color.rgb(25, 85, 55) else Color.argb(190, 35, 45, 40)
             paint.textSize = 14f
             val labelWidth = paint.measureText(name.take(14))
