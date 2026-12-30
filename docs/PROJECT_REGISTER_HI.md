@@ -325,3 +325,20 @@
 - ZIP SHA256: `30f3deed46d393f4559763ef4572260abccda7ce8453d949c67e41c06796e389`।
 - बारिश, बर्फबारी और कोहरे के संकेतों का procedural preview build में शामिल।
 - Vivo Y16 पर install, playback, export और performance परीक्षण बाकी; final release नहीं।
+
+
+### v0.77 दिन/रात दृश्य संकेत — काम शुरू
+
+- नया branch `v0.77-day-night-scene-cues`, v0.76 से बनाया।
+- दृश्य विवरण में रात/रात्रि/चाँदनी/night/midnight/moonlight संकेत पर गहरा आकाश, चाँद और तारे; अन्यथा मौजूदा दिन का आकाश।
+- स्रोत commit `e5d0b2f14e590a710de8f6fab5c28f568d02304e`; workflow commit `6eb9d4a977d1ae1a2e50b4e80e87653446d72241`।
+- विवरण `docs/V0.77_DAY_NIGHT_SCENE_CUES_HI.md`।
+- CI लंबित; APK उपलब्ध नहीं; Vivo Y16 परीक्षण नहीं हुआ।
+
+### v0.76 मौसम संकेत — Build और APK जाँच सफल
+
+- CI run `52713248159` सफल; Build और Upload दोनों सफल।
+- Artifact ID `18225221560`; ZIP 924,849 bytes; ZIP integrity PASS।
+- APK 932,624 bytes; APK SHA256 `4238cd896878658edbe9e20ea9a00841d2ee32f6276250f505068de18d80cde8`।
+- ZIP SHA256 `30f3deed46d393f4559763ef4572260abccda7ce8453d949c67e41c06796e389`।
+- फोन परीक्षण बाकी; final release नहीं।
