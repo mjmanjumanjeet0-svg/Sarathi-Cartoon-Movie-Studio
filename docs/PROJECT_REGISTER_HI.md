@@ -4,10 +4,20 @@
 
 ## नवीनतम प्रगति
 
+| v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना; डायलॉग स्पीकरों को भी शामिल करना | कोड और workflow commit; CI build परिणाम बाकी |
+
 | संस्करण | काम | स्थिति |
 |---|---|---|
 | v0.56 | expression preview parameter जोड़ना/जोड़कर build | GitHub Actions build सफल; artifact ID 18215784054 |
-| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | दो CI runs सफल; APK artifact ID 18217272271, 904,314 bytes; तीसरा register-only run अभी in progress |\n| v0.58 | हर पात्र के लिए अलग expression controls | कोड, workflow और हिंदी दस्तावेज़ commit; दो CI runs queued/in progress; परिणाम बाकी |
+| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | दो CI runs सफल; APK artifact ID 18217272271, 904,314 bytes; तीसरा register-only run अभी in progress |
+| v0.58 | हर पात्र के लिए अलग expression controls | कोड, workflow और हिंदी दस्तावेज़ commit; दो CI runs queued/in progress; परिणाम बाकी |
+
+## v0.59 में जोड़ा गया
+
+- सीन में चुने गए पात्र अब डायलॉग न होने पर भी प्रीव्यू में दिखेंगे।
+- डायलॉग स्पीकर और असाइन किए गए पात्रों को मिलाकर अधिकतम तीन पात्र दिखेंगे।
+- पात्रों के नाम के आधार पर प्रति-पात्र expression settings लागू करने का रास्ता बना रहेगा।
+- यह अभी भी procedural 2D preview है; वास्तविक AI वीडियो नहीं।
 
 ## v0.57 में जोड़ा गया
 
@@ -39,9 +49,16 @@
 - Vivo Y16 पर वास्तविक install/test: अभी नहीं हुआ।
 - CI success को phone test या feature quality test नहीं माना जाएगा।
 
+## v0.59 build
+
+- Branch: `v0.59-assigned-character-preview`.
+- ScenePreviewView, MainActivity और workflow के बदलाव commit किए गए।
+- CI build trigger/परिणाम अभी सत्यापित करना बाकी है।
+- फोन परीक्षण अभी नहीं हुआ।
+
 ## अगला कदम
 
-1. v0.57 के लिए GitHub Actions build को trigger/verify करना।
-2. build fail हो तो logs से ठीक करना।
-3. build success होने पर APK artifact metadata verify करना।
-4. फिर per-character expression controls पर काम करना।
+1. v0.59 CI build का परिणाम जाँचना और build error हो तो ठीक करना।
+2. सफल build के APK artifact को verify करना।
+3. बिना डायलॉग वाले सीन और तीन पात्रों तक के preview व्यवहार की समीक्षा करना।
+4. बाद में Vivo Y16 पर वास्तविक परीक्षण करना।
