@@ -159,7 +159,7 @@ class ScenePreviewView(
         }
     }
 
-    private fun drawPerson(c: Canvas, x: Float, floor: Float, bob: Float, phase: Float, action: String, speaking: Boolean) {
+    private fun detectExpression(text: String): String = when {\n        listOf("खुश", "हँस", "हंसी", "मुस्कुरा", "happy", "smile", "laugh", "joy").any { text.contains(it, true) } -> "happy"\n        listOf("उदास", "दुख", "रोया", "रोई", "sad", "cry", "tears").any { text.contains(it, true) } -> "sad"\n        listOf("हैरान", "आश्चर्य", "चौंक", "surprise", "surprised", "shock").any { text.contains(it, true) } -> "surprised"\n        listOf("गुस्सा", "क्रोध", "नाराज", "angry", "anger", "furious").any { text.contains(it, true) } -> "angry"\n        else -> "neutral"\n    }\n\n    private fun drawPerson(c: Canvas, x: Float, floor: Float, bob: Float, phase: Float, action: String, speaking: Boolean, expression: String) {
         val seated = action == "sit"
         val bodyTop = if (seated) floor - 82f else floor - 95f - bob
         val headY = if (seated) floor - 100f else floor - 112f - bob
