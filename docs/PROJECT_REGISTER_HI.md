@@ -195,3 +195,13 @@
 - यह CI scheduling सुधार है, ऐप feature या फोन test नहीं।
 
 अगला कदम: concurrency बदलाव के बाद शुरू हुए नवीनतम workflow को देखना; unit tests, emulator instrumentation, debug APK और artifact upload सभी सफल हों तभी v0.54 build को CI-success कहना।
+
+### Reference image URI validation — अगला सुरक्षा सुधार (30 दिसंबर 2026)
+- Document picker से लौटे reference image URI को सेव करने से पहले अब scheme validation जोड़ी गई है।
+- केवल non-empty `content://` URI स्वीकार होगा; `file://`, `http(s)://`, खाली और malformed URI reject होंगे।
+- गलत URI पर character selection reset होगी और उपयोगकर्ता को दूसरी तस्वीर चुनने का हिन्दी संदेश मिलेगा।
+- नया helper: `ReferenceImageUriPolicy.kt`; सात assertions वाले पाँच unit-test समूह: `ReferenceImageUriPolicyTest.kt`।
+- Commits: MainActivity validation `513396c4cf66b55c78a53af089ec750bddcdd298`; helper `6a47ad015904040f0f881c60c45b987565e0d9e1`; tests `f2c4fd67c8c26edb456b0006e4acf2b4482e1cd9`।
+- यह अभी code-level validation है; CI result इस register update के समय pending है। यह real document-provider integration test या Vivo Y16 test नहीं है।
+- v0.54 emulator workflow में unit tests सफल थे; emulator instrumentation step की अंतिम स्थिति और debug APK artifact अभी निर्णायक रूप से verify होने बाकी हैं।
+- अगला कदम: नवीनतम source snapshot के CI में URI policy tests, emulator instrumentation, APK build और artifact upload verify करना; failure आए तो logs के आधार पर fix करना।
