@@ -85,6 +85,23 @@ class ScenePreviewView(
         canvas.save()
         canvas.scale(scale, scale)
         val hh = h / scale
+        // Lightweight camera motion cues from Hindi/English scene directions.
+        val cameraText = description.lowercase()
+        val cameraZoom = when {
+            listOf("ज़ूम इन", "जूम इन", "पास आओ", "नज़दीक", "zoom in", "close-up", "close up").any { cameraText.contains(it) } ->
+                1f + if (playing) (0.035f + sin(frame * 0.035f) * 0.012f) else 0.035f
+            listOf("ज़ूम आउट", "जूम आउट", "दूर जाओ", "zoom out", "wide shot").any { cameraText.contains(it) } ->
+                0.96f + if (playing) sin(frame * 0.025f) * 0.008f else 0f
+            else -> 1f
+        }
+        val cameraPan = when {
+            listOf("कैमरा बाएं", "कैमरा बाईं", "pan left", "camera left").any { cameraText.contains(it) } -> if (playing) sin(frame * 0.025f) * 9f - 7f else -7f
+            listOf("कैमरा दाएं", "कैमरा दाईं", "pan right", "camera right").any { cameraText.contains(it) } -> if (playing) sin(frame * 0.025f) * 9f + 7f else 7f
+            else -> 0f
+        }
+        canvas.save()
+        canvas.translate(cameraPan, 0f)
+        canvas.scale(cameraZoom, cameraZoom, 320f, hh / 2f)
         fun color(c: Int) { paint.color = c; paint.style = Paint.Style.FILL }
         val sceneText = description.lowercase()
         val nightScene = listOf("रात", "रात्रि", "चाँदनी", "चांदनी", "night", "midnight", "moonlight").any { sceneText.contains(it) }
@@ -199,6 +216,7 @@ class ScenePreviewView(
         canvas.drawRoundRect(RectF(12f, 10f, 628f, 44f), 9f, 9f, paint)
         paint.color = Color.WHITE; paint.textSize = 17f
         canvas.drawText(if (playing) "▶ प्रीव्यू चल रहा है  •  टैप करें रोकने के लिए" else "⏸ प्रीव्यू रुका है  •  टैप करें चलाने के लिए", 25f, 33f, paint)
+        canvas.restore()
         canvas.restore()
         if (playing) {
             frame++
