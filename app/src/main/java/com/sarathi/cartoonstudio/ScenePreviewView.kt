@@ -99,8 +99,11 @@ class ScenePreviewView(
             listOf("कैमरा दाएं", "कैमरा दाईं", "pan right", "camera right").any { cameraText.contains(it) } -> if (playing) sin(frame * 0.025f) * 9f + 7f else 7f
             else -> 0f
         }
+        val shakeCue = listOf("कैमरा हिले", "कैमरा कंपन", "हल्का कंपन", "camera shake", "shaky camera", "earthquake").any { cameraText.contains(it) }
+        val shakeX = if (shakeCue && playing) sin(frame * 0.72f) * 3.5f else 0f
+        val shakeY = if (shakeCue && playing) sin(frame * 0.91f) * 2.5f else 0f
         canvas.save()
-        canvas.translate(cameraPan, 0f)
+        canvas.translate(cameraPan + shakeX, shakeY)
         canvas.scale(cameraZoom, cameraZoom, 320f, hh / 2f)
         fun color(c: Int) { paint.color = c; paint.style = Paint.Style.FILL }
         val sceneText = description.lowercase()
