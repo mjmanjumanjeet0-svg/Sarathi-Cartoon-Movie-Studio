@@ -7,7 +7,7 @@
 | संस्करण | काम | स्थिति |
 |---|---|---|
 | v0.56 | expression preview parameter जोड़ना/जोड़कर build | GitHub Actions build सफल; artifact ID 18215784054 |
-| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | कोड और हिंदी दस्तावेज़ branch `v0.57-visible-expression-drawing` में commit; CI build अभी सत्यापित नहीं |
+| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | तीन GitHub Actions runs अभी in progress; build success अभी घोषित नहीं |\n| v0.58 | हर पात्र के लिए अलग expression controls | कोड, workflow और हिंदी दस्तावेज़ commit; दो CI runs queued/in progress; परिणाम बाकी |
 
 ## v0.57 में जोड़ा गया
 
@@ -26,7 +26,7 @@
 
 ## अभी अधूरा / नहीं किया गया
 
-- हर पात्र के लिए अलग-अलग expression control।
+- हर पात्र के लिए अलग-अलग expression control: v0.58 में UI और preview wiring जोड़ी गई; CI/व्यवहार सत्यापन बाकी।
 - वास्तविक आवाज़ से phoneme/audio-synced lip-sync।
 - realistic/human-like generative video; cartoon/realistic AI generation।
 - उन्नत 3D animation, विस्तृत character rigging, पूर्ण Flow-जैसा AI filmmaking।
@@ -35,7 +35,7 @@
 ## Build और test स्थिति
 
 - v0.56: GitHub Actions build successful; uploaded artifact 904,195 bytes (artifact ZIP); APK phone पर test नहीं हुआ।
-- v0.57: source commit मौजूद; CI run अभी confirm नहीं हुआ।
+- v0.57: source commit मौजूद; CI runs 52693577299, 52693581587, 52693603671 अभी in progress।\n- v0.58: source commit मौजूद; CI runs 52693686533 और 52693690269 queued/in progress।
 - Vivo Y16 पर वास्तविक install/test: अभी नहीं हुआ।
 - CI success को phone test या feature quality test नहीं माना जाएगा।
 
