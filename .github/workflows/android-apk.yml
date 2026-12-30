@@ -2,7 +2,7 @@ name: Build Sarathi Cartoon Movie Studio APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, simple-flow-v0.38, v0.40-offline-cartoon-renderer, v0.41-scene-preview-player ]
+    branches: [ main, simple-flow-v0.38, v0.40-offline-cartoon-renderer, v0.41-scene-preview-player, v0.42-dialogue-mouth-preview ]
 jobs:
   build:
     runs-on: ubuntu-latest
