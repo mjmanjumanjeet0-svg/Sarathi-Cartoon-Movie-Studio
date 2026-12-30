@@ -5,6 +5,8 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.os.StatFs
 import android.graphics.Typeface
 import android.graphics.Color
 import android.view.Gravity
@@ -1123,10 +1125,19 @@ class MainActivity : Activity() {
                 Toast.makeText(this, "पहले कम-से-कम एक सीन जोड़ें।", Toast.LENGTH_LONG).show()
                 return@button
             }
-            val totalFrames = totalDurationSeconds * 24
+            val totalFrames = totalDurationSeconds.toLong() * 24L
             val minutes = totalDurationSeconds / 60
             val seconds = totalDurationSeconds % 60
-            val estimate = "एक्सपोर्ट से पहले जाँच\n\nसीन: ${snapshot.length()}\nवीडियो अवधि: ${minutes} मिनट ${seconds} सेकंड\nकुल फ्रेम: ${totalFrames}\nगुणवत्ता: 1280 × 720, 24 FPS\n\nवीडियो बनने में कम-से-कम वीडियो की अवधि जितना समय लग सकता है। लंबे प्रोजेक्ट में अधिक समय और फोन की खाली जगह चाहिए। ऐप खुला रखें।"
+            val movieDir = getExternalFilesDir(Environment.DIRECTORY_MOVIES) ?: filesDir
+            val availableBytes = try { StatFs(movieDir.absolutePath).availableBytes } catch (_: Exception) { -1L }
+            // Encoder target is 3 Mbps; include a 20% safety margin for container overhead.
+            val estimatedBytes = totalDurationSeconds.toLong() * 450_000L
+            val estimatedMb = String.format(Locale.ROOT, "%.1f", estimatedBytes / (1024.0 * 1024.0))
+            val availableMb = if (availableBytes >= 0) String.format(Locale.ROOT, "%.1f", availableBytes / (1024.0 * 1024.0)) else "पता नहीं"
+            val storageNote = if (availableBytes >= 0 && availableBytes < estimatedBytes + 50L * 1024L * 1024L) {
+                "\n\n⚠️ खाली जगह कम हो सकती है। पहले फोन में जगह खाली करें।"
+            } else ""
+            val estimate = "एक्सपोर्ट से पहले जाँच\n\nसीन: \${snapshot.length()}\nवीडियो अवधि: \${minutes} मिनट \${seconds} सेकंड\nकुल फ्रेम: \${totalFrames}\nगुणवत्ता: 1280 × 720, 24 FPS\nअनुमानित फाइल: लगभग \${estimatedMb} MB\nउपलब्ध जगह: \${availableMb} MB\n\nवीडियो बनने में कम-से-कम वीडियो की अवधि जितना समय लग सकता है। लंबी फिल्म में अधिक समय और जगह चाहिए। ऐप खुला रखें।\${storageNote}"
             AlertDialog.Builder(this)
                 .setTitle("MP4 एक्सपोर्ट की पुष्टि")
                 .setMessage(estimate)
