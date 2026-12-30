@@ -34,7 +34,7 @@ object StoryboardVideoExporter {
     data class Result(val uri: Uri?, val file: File?)
 
     private data class AvatarLook(val name: String, val wardrobe: String, val colorPalette: String)
-    private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characters: List<AvatarLook>)
+    private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characters: List<AvatarLook>, val durationSeconds: Int)
 
     fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), callback: (Result?, String?) -> Unit) {
         Thread {
