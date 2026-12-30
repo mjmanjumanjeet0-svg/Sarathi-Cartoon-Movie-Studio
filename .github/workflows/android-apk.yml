@@ -10,7 +10,7 @@ on:
     branches: [ main, simple-flow-v0.38 ]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,6 +35,11 @@ jobs:
           api-level: 29
           arch: x86_64
           profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-boot-timeout: 900
           script: gradle connectedDebugAndroidTest
       - name: Build debug APK
         run: gradle assembleDebug
