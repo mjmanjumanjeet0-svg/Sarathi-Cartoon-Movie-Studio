@@ -161,3 +161,11 @@
 - Artifact ID: 18223557711; ZIP आकार 914,863 bytes; ZIP integrity test PASS।
 - ZIP में app-debug.apk मौजूद है; आकार 922,572 bytes; SHA256: 0e1fb4930ddceeb8472ac3b5ab55abe87483ab7f9ae34a7bc702e1ab2e5229fe.
 - यह CI build और ZIP/APK file verification है; Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है। ऐप final release नहीं है।
+
+
+## v0.69 — पात्रों की आँखों का रंग (कोड/दस्तावेज़ जोड़े; CI लंबित)
+- Branch: `v0.69-character-eye-color-cues`.
+- saved look text से नीली/blue, हरी/green, भूरी/brown और ग्रे/gray/grey आँखों के सीमित keyword cues जोड़े; default काला है।
+- यह procedural 2D vector preview है, फोटो-आधारित पहचान या generative AI नहीं।
+- Documentation: `docs/V0.69_CHARACTER_EYE_COLOR_CUES_HI.md`; Android workflow में v0.69 branch शामिल।
+- CI build/APK artifact अभी लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
