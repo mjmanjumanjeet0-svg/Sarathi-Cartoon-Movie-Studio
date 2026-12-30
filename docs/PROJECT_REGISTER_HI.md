@@ -211,3 +211,11 @@
 - Documentation: `docs/V0.72_CHARACTER_CLOTHING_STYLE_CUES_HI.md`; workflow में v0.72 branch शामिल।
 - CI build/APK verification लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
 - यह procedural 2D preview है, वास्तविक कपड़ा simulation या generative AI नहीं।
+
+
+## v0.72 — CI और APK सत्यापन अपडेट (30 दिसंबर 2026)
+- CI run 52711409796 सफल; Android debug APK build और artifact upload दोनों सफल।
+- Artifact ID: 18224630802; ZIP आकार 918,068 bytes; ZIP integrity test PASS।
+- ZIP में app-debug.apk मौजूद है; आकार 925,844 bytes; APK SHA256: 5b483ab04b69d57d7460632367acd3981e0d8cd2038f3511c0b8aabd4a713e2d.
+- Artifact ZIP SHA256: 7eb6b83eb30a7abb23d0756fff794cf28c70287dbf9df89b8a1778f97ce9d254.
+- Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है; यह final release नहीं है।
