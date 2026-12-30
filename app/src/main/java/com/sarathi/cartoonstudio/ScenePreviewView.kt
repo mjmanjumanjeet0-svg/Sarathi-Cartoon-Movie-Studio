@@ -288,6 +288,23 @@ class ScenePreviewView(
                 c.drawCircle(x + 8f, headY, 2.5f, paint)
             }
         }
+        // Eyebrow style can be customized through the saved character look.
+        val eyebrowStyle = lookDetails.lowercase()
+        paint.style = Paint.Style.STROKE
+        paint.color = hairColor
+        paint.strokeWidth = when {
+            listOf("घनी भौंह", "मोटी भौंह", "thick eyebrows", "bushy eyebrows").any { eyebrowStyle.contains(it) } -> 4.5f
+            listOf("पतली भौंह", "हल्की भौंह", "thin eyebrows", "fine eyebrows").any { eyebrowStyle.contains(it) } -> 1.4f
+            else -> 2.5f
+        }
+        if (listOf("मुड़ी भौंह", "धनुषाकार भौंह", "arched eyebrows", "curved eyebrows").any { eyebrowStyle.contains(it) }) {
+            c.drawArc(x - 17f, headY - 17f, x - 2f, headY - 8f, 195f, 150f, false, paint)
+            c.drawArc(x + 2f, headY - 17f, x + 17f, headY - 8f, 195f, 150f, false, paint)
+        } else {
+            c.drawLine(x - 16f, headY - 12f, x - 3f, headY - 12f, paint)
+            c.drawLine(x + 3f, headY - 12f, x + 16f, headY - 12f, paint)
+        }
+        paint.style = Paint.Style.FILL
         // Facial expression details are deliberately simple, readable vector cues.
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2.8f
