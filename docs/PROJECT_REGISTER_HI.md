@@ -392,3 +392,13 @@
 - ZIP integrity test PASS; इसमें app-debug.apk 934,092 bytes मौजूद है।
 - APK SHA256 5b1ee25889377e7ba27293d1923f1beb5515a5dd15cee6d4fd8f5b31387f5d62।
 - यह CI build और archive/APK file verification है; Vivo Y16 पर install, playback, export और performance परीक्षण अभी बाकी है। यह final release नहीं है।
+
+
+### v0.80 — कैमरा मूवमेंट संकेत (कोड/दस्तावेज़ जोड़े; CI लंबित)
+
+- Branch: `v0.80-camera-motion-cues`, v0.79 से।
+- सीन विवरण में ज़ूम इन/आउट के cues से हल्का camera zoom; कैमरा बाएं/दाएं या pan left/right से हल्का horizontal pan।
+- Preview pause होने पर camera movement स्थिर रहती है।
+- Documentation: `docs/V0.80_CAMERA_MOTION_CUES_HI.md`; Android workflow में v0.80 branch शामिल।
+- CI build/APK सत्यापन लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+- यह procedural 2D camera effect है, वास्तविक AI video generation नहीं।
