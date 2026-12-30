@@ -114,6 +114,7 @@ class ScenePreviewView(
         color(if (water) Color.rgb(62, 158, 205) else Color.rgb(83, 164, 87))
         canvas.drawRect(0f, hh - 42f, 640f, hh, paint)
         drawSceneProps(canvas, hh)
+        drawEnvironmentCues(canvas, hh)
         val tick = if (playing) frame.toFloat() else 0f
         val phase = sin(tick * 0.22f)
         val bob = when (action) {
@@ -597,6 +598,59 @@ class ScenePreviewView(
             c.drawRoundRect(RectF(220f, hh - 105f, 350f, hh - 96f), 4f, 4f, paint)
             c.drawRect(232f, hh - 96f, 240f, hh - 43f, paint)
             c.drawRect(330f, hh - 96f, 338f, hh - 43f, paint)
+        }
+    }
+
+    /** Lightweight nature/environment cues from the scene description. */
+    private fun drawEnvironmentCues(c: Canvas, hh: Float) {
+        val text = description.lowercase()
+        fun has(vararg words: String) = words.any { text.contains(it) }
+        if (has("पेड़", "पेड़", "वृक्ष", "tree")) {
+            paint.color = Color.rgb(112, 76, 48)
+            c.drawRoundRect(RectF(570f, hh - 190f, 586f, hh - 42f), 5f, 5f, paint)
+            paint.color = Color.rgb(56, 135, 76)
+            c.drawCircle(578f, hh - 210f, 42f, paint)
+            c.drawCircle(550f, hh - 185f, 29f, paint)
+            c.drawCircle(607f, hh - 183f, 30f, paint)
+        }
+        if (has("पहाड़", "पहाड़", "पर्वत", "mountain")) {
+            paint.color = Color.rgb(116, 132, 145)
+            val path = Path().apply {
+                moveTo(265f, hh - 42f); lineTo(365f, 125f); lineTo(465f, hh - 42f); close()
+            }
+            c.drawPath(path, paint)
+            paint.color = Color.rgb(235, 239, 240)
+            val snow = Path().apply {
+                moveTo(335f, 165f); lineTo(365f, 125f); lineTo(395f, 165f); lineTo(380f, 157f); lineTo(367f, 170f); lineTo(352f, 157f); close()
+            }
+            c.drawPath(snow, paint)
+        }
+        if (has("बादल", "बादल छाए", "cloud")) {
+            paint.color = Color.rgb(238, 242, 246)
+            c.drawCircle(175f, 105f, 24f, paint)
+            c.drawCircle(202f, 91f, 31f, paint)
+            c.drawCircle(232f, 108f, 23f, paint)
+            c.drawRoundRect(RectF(155f, 105f, 250f, 126f), 12f, 12f, paint)
+        }
+        if (has("सूरज", "धूप", "sun", "sunny")) {
+            paint.color = Color.rgb(247, 192, 63)
+            c.drawCircle(535f, 105f, 28f, paint)
+            for (i in 0..7) {
+                val a = i * (Math.PI / 4.0)
+                val x1 = 535f + (36f * kotlin.math.cos(a)).toFloat()
+                val y1 = 105f + (36f * kotlin.math.sin(a)).toFloat()
+                val x2 = 535f + (49f * kotlin.math.cos(a)).toFloat()
+                val y2 = 105f + (49f * kotlin.math.sin(a)).toFloat()
+                c.drawLine(x1, y1, x2, y2, paint)
+            }
+        }
+        if (has("नदी", "तालाब", "झील", "river", "pond", "lake")) {
+            paint.color = Color.rgb(76, 151, 190)
+            c.drawRoundRect(RectF(0f, hh - 76f, 640f, hh - 42f), 10f, 10f, paint)
+            paint.color = Color.rgb(194, 226, 239)
+            c.drawLine(45f, hh - 64f, 145f, hh - 64f, paint)
+            c.drawLine(260f, hh - 54f, 375f, hh - 54f, paint)
+            c.drawLine(455f, hh - 67f, 570f, hh - 67f, paint)
         }
     }
 
