@@ -136,3 +136,12 @@
 - Documentation: `docs/V0.67_CHARACTER_FACE_SHAPE_CUES_HI.md`.
 - Workflow में v0.67 branch शामिल।
 - CI build और APK artifact अभी लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+
+
+## v0.67 — CI और APK सत्यापन अपडेट (30 दिसंबर 2026)
+- Branch: `v0.67-character-face-shape-cues`.
+- CI run 52709846850 सफल; build और artifact upload दोनों सफल।
+- Artifact ID: 18223603307; ZIP आकार 914,139 bytes।
+- ZIP integrity test PASS; ZIP में `app-debug.apk` मौजूद है, आकार 921,856 bytes।
+- Artifact ZIP SHA256: `1e7ac7aec622f9a6ef9c8eabb1ed5a18863cab54f112fb757b2df6805c02ccbb`.
+- Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है; इसे final release नहीं माना गया है।
