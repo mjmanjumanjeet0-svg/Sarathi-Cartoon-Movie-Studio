@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.app.ProgressDialog
 import android.content.Intent
+import java.util.concurrent.atomic.AtomicBoolean
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -1144,6 +1145,7 @@ class MainActivity : Activity() {
                 .setMessage(estimate)
                 .setNegativeButton("अभी नहीं", null)
                 .setPositiveButton("वीडियो बनाएँ") { _, _ ->
+                    val cancelRequested = AtomicBoolean(false)
                     val progressDialog = ProgressDialog(this).apply {
                         setTitle("MP4 वीडियो बन रहा है")
                         setMessage("फ्रेम तैयार हो रहे हैं…")
@@ -1151,6 +1153,10 @@ class MainActivity : Activity() {
                         max = 1000
                         progress = 0
                         setCancelable(false)
+                        setButton(android.content.DialogInterface.BUTTON_NEGATIVE, "रद्द करें") { _, _ ->
+                            cancelRequested.set(true)
+                            setMessage("रद्द किया जा रहा है…")
+                        }
                         show()
                     }
                     StoryboardVideoExporter.export(
@@ -1164,7 +1170,8 @@ class MainActivity : Activity() {
                                     progressDialog.setMessage("फ्रेम: $completed / $total")
                                 }
                             }
-                        }
+                        },
+                        { cancelRequested.get() }
                     ) { result, error ->
                         runOnUiThread {
                             if (progressDialog.isShowing) progressDialog.dismiss()
