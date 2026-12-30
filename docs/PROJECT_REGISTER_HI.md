@@ -227,5 +227,6 @@
 - नया/संपादन character dialog में pattern लिखने के लिए हिंदी hint जोड़ा।
 - पैटर्न garment silhouette के भीतर clip होता है; रंग saved character palette से आता है।
 - Documentation: `docs/V0.73_CHARACTER_CLOTHING_PATTERN_CUES_HI.md`; Android workflow में v0.73 branch शामिल।
-- CI build/APK verification लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
+- पहली CI run `52711691721` सफल; artifact `18225025165` डाउनलोड और ZIP integrity PASS। ZIP 919,632 bytes; `app-debug.apk` 927,408 bytes; APK SHA256 `e5bad9f7f36850a03b22bb9ea0f71bcc8c0c6763fb78cc856a319b15ac4d665c`।
+- Editor hint सहित बाद की CI run `52711816244` चल रही है; उसका परिणाम अलग से दर्ज होगा। Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
 - यह procedural 2D preview है, वास्तविक कपड़ा simulation या generative AI नहीं।
