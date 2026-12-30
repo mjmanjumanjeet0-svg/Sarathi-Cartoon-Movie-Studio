@@ -80,3 +80,4 @@
 - Vivo Y16 phone test अभी भी confirmed नहीं है। ऐप version अभी 0.51.0 ही है; केवल test infrastructure जोड़ा गया है।
 
 अगला कदम: नए unit-test CI run का परिणाम देखना; fail हो तो fix करना। Success पर image missing/revoked permission के Android manual checks और scene-editor status सुधारना।
+- Test-infra CI runs: MainActivity helper integration #52675188976, helper file #52675197316, unit-test file #52675201541 — ये तीनों अभी in progress; Gradle config #52675214800 और workflow test-step #52675220016 queued हैं।
