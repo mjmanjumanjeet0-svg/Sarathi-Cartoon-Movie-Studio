@@ -462,3 +462,12 @@
 - CI और ZIP/APK file verification सफल है; Vivo Y16 पर install, timeline व्यवहार, playback, export और performance परीक्षण अभी नहीं हुआ।
 - Timeline अभी planning summary है; scene duration को वास्तविक multi-scene playback और MP4 export timing से जोड़ना बाकी है।
 - यह final release नहीं है; user को intermediate APK डाउनलोड करने की आवश्यकता नहीं।
+
+
+## v0.83 — MP4 export में scene duration जोड़ना (30 दिसंबर 2026)
+
+- `StoryboardVideoExporter.kt` में हर scene के `durationSeconds` को पढ़ना जोड़ा; पुरानी project files में default 4 सेकंड और सीमा 1–30 सेकंड है।
+- अब प्रत्येक सीन के लिए चुनी अवधि × 24 FPS के अनुसार frame count बनेगा; पहले exporter हर सीन को स्थिर 4 सेकंड render करता था।
+- Source commit: `e0ddc808eadfa0e22197294026365fd24d6a84bc`; docs commit: `1c7a228f80711c781611825dd3916baef0464737`.
+- इस नए बदलाव का CI build अभी लंबित है; सफल v0.83 artifact 18225029204 पुराने exporter बदलाव से पहले का है और इसे इस integration का प्रमाण नहीं माना जाएगा।
+- Vivo Y16 पर export-duration और playback परीक्षण बाकी हैं।
