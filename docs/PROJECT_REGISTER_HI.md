@@ -353,3 +353,13 @@
 - ZIP SHA256: `dd39e8172cbd1e8a0986961cb8a5fd81fc07f38bf614cf52e80512348b18636f`।
 - दिन/रात cues वाला procedural 2D preview build में शामिल है; यह generative AI video नहीं।
 - Vivo Y16 पर install, playback, export और performance परीक्षण बाकी हैं; यह final release नहीं है।
+
+
+### v0.78 सुबह/शाम दृश्य संकेत — Build लंबित
+
+- नया branch `v0.78-morning-evening-scene-cues`, v0.77 से बनाया।
+- सीन विवरण में सुबह/प्रातः/सवेरा/भोर/morning/sunrise/dawn पर गुलाबी-नारंगी आकाश और क्षितिज के पास सूरज।
+- शाम/संध्या/सूर्यास्त/evening/sunset/dusk पर नारंगी-लाल आकाश और नीचे सूरज। रात के cue को प्राथमिकता।
+- स्रोत commit `cce456db91a2a9c843634de7911920ca4b58b82b`; workflow commit `210a1e77e2221e03b3b04fcd9d7fe0bd810e37dc`।
+- विवरण `docs/V0.78_MORNING_EVENING_SCENE_CUES_HI.md`।
+- CI Build/APK लंबित; Vivo Y16 परीक्षण नहीं हुआ; final release नहीं।
