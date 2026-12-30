@@ -11,12 +11,14 @@
   - v0.47 scene character editor: `42138107518dbe2633f33d4dbfc1e58cbe2d7ccc`
   - Android version metadata: `fac567392246d16af920e6c4df5d54d35a8366db`
   - Home screen version label: `a1a74fddd9ddea9abe86d7b61dd3bcbc5e4105f6`
+  - Nullable character reference safety fix: `488c925b546ee3186840034308df81291476b6ea`
 
 ## बिल्ड और टेस्ट स्थिति
 - v0.46 का GitHub Actions APK build सफल: run [52674009878](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674009878).
 - v0.45 का GitHub Actions APK build सफल: run [52673926711](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52673926711).
 - v0.47 का पहला build run [52674400681](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674400681) अभी जाँच के समय चल रहा था।
-- version metadata वाले commit का build run [52674417674](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674417674) अभी queued था।
+- version metadata build [52674417674](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674417674) जाँच के समय चल रहा था।
+- नवीनतम nullable-reference fix build [52674465900](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674465900) queued था।
 - **फोन टेस्ट:** Vivo Y16 पर इंस्टॉल करके परीक्षण की पुष्टि अभी नहीं है।
 - **APK final/ready:** अभी घोषित नहीं; v0.47 build और फोन टेस्ट बाकी हैं।
 
