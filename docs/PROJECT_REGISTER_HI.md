@@ -115,3 +115,13 @@
 - Vivo Y16 पर install/permission/manual test की पुष्टि नहीं है; final signed release APK घोषित नहीं है।
 
 अगला कदम: stale URI और revoked permission के लिए Android integration/manual test path जोड़ना; Vivo Y16 device test की पुष्टि अलग से करनी होगी।
+
+
+### v0.53.0 — reference image picker permission validation (30 दिसंबर 2026)
+- Document picker से लौटे `Intent` flags अब जाँचे जाते हैं: ऐप केवल तभी persisted URI read permission माँगता है जब result में READ और PERSISTABLE दोनों grants हों।
+- दोनों में से कोई grant न होने पर URI को project में सेव नहीं किया जाता; character picker की pending selection reset होती है और उपयोगकर्ता को दूसरी तस्वीर चुनने का संदेश मिलता है।
+- `ReferenceImageGrantPolicy` pure helper और चार unit tests जोड़े: दोनों flags मौजूद, read flag गायब, persistable flag गायब, और कोई flag नहीं। ये policy tests हैं; Android document-provider के वास्तविक व्यवहार का integration test नहीं हैं।
+- ऐप version metadata: **0.53.0 / versionCode 53**।
+- CI परिणाम, artifact और SHA-256 अभी verify होना बाकी है। Vivo Y16 test, final signed APK और वास्तविक AI generation अभी भी बाकी हैं।
+
+अगला कदम: v0.53 CI में unit tests और APK build verify करना; उसके बाद picker cancellation, missing permission और URI revoke के Android integration/manual test plan पर काम करना।
