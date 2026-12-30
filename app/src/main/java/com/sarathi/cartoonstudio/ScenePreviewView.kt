@@ -262,7 +262,7 @@ class ScenePreviewView(
             c.drawLine(x + 9f, bodyTop + 66f, x + 15f + legSwing, floor, paint)
         }
         // Clothing silhouette is selected from the saved wardrobe/look text.
-        val clothingText = (lookDetails + " " + characterLooksForWardrobe()).lowercase()
+        val clothingText = lookDetails.lowercase()
         paint.color = shirtColor
         when {
             listOf("फ्रॉक", "frock", "dress").any { clothingText.contains(it) } -> {
