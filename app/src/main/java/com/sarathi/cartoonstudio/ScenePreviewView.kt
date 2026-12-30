@@ -289,6 +289,44 @@ class ScenePreviewView(
             }
             else -> c.drawRoundRect(x - 25f, bodyTop, x + 25f, bodyTop + 70f, 10f, 10f, paint)
         }
+        // Simple wardrobe pattern cues, clipped to the selected garment silhouette.
+        val clothingPattern = when {
+            listOf("चेक", "चेकदार", "checked", "plaid").any { clothingText.contains(it) } -> "check"
+            listOf("बिंदी", "बिंदु", "डॉट", "dotted", "polka").any { clothingText.contains(it) } -> "dots"
+            listOf("खड़ी धारी", "खड़ी धारियां", "vertical stripes").any { clothingText.contains(it) } -> "vertical"
+            listOf("धारीदार", "धारियां", "पट्टी", "striped", "stripes").any { clothingText.contains(it) } -> "horizontal"
+            else -> ""
+        }
+        if (clothingPattern.isNotBlank()) {
+            val garmentClip = android.graphics.Path().apply {
+                when {
+                    listOf("फ्रॉक", "frock", "dress").any { clothingText.contains(it) } -> {
+                        moveTo(x - 22f, bodyTop + 2f); lineTo(x + 22f, bodyTop + 2f)
+                        lineTo(x + 34f, bodyTop + 68f); lineTo(x - 34f, bodyTop + 68f); close()
+                    }
+                    else -> addRoundRect(RectF(x - 25f, bodyTop, x + 25f, bodyTop + 70f), 8f, 8f, android.graphics.Path.Direction.CW)
+                }
+            }
+            c.save()
+            c.clipPath(garmentClip)
+            paint.color = Color.argb(175, 255, 255, 255)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2.2f
+            when (clothingPattern) {
+                "horizontal" -> for (yy in 12..60 step 12) c.drawLine(x - 36f, bodyTop + yy, x + 36f, bodyTop + yy, paint)
+                "vertical" -> for (xx in -20..20 step 10) c.drawLine(x + xx, bodyTop, x + xx, bodyTop + 70f, paint)
+                "check" -> {
+                    for (yy in 12..60 step 18) c.drawLine(x - 36f, bodyTop + yy, x + 36f, bodyTop + yy, paint)
+                    for (xx in -20..20 step 16) c.drawLine(x + xx, bodyTop, x + xx, bodyTop + 70f, paint)
+                }
+                "dots" -> {
+                    paint.style = Paint.Style.FILL
+                    for (yy in 12..60 step 16) for (xx in -18..18 step 12) c.drawCircle(x + xx, bodyTop + yy, 2f, paint)
+                }
+            }
+            c.restore()
+            paint.style = Paint.Style.FILL
+        }
         paint.color = skinColor
         // Face silhouette follows the saved character look; circle remains the default.
         val faceShape = lookDetails.lowercase()
