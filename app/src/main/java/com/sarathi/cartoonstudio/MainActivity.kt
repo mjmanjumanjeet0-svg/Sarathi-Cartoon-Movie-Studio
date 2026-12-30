@@ -522,7 +522,7 @@ class MainActivity : Activity() {
 
     private fun addSceneCharacterPreviews(p: JSONObject, scene: JSONObject, container: LinearLayout) {
         val assigned = scene.optJSONArray("characterNames") ?: return
-        val chars = p.optJSONArray("characters") ?: return
+        val chars = p.optJSONArray("characters") ?: JSONArray()
         for (i in 0 until assigned.length()) {
             val wanted = assigned.optString(i).trim()
             if (wanted.isEmpty()) continue
@@ -531,9 +531,24 @@ class MainActivity : Activity() {
                 val candidate = chars.optJSONObject(j) ?: continue
                 if (candidate.optString("name").trim() == wanted) { match = candidate; break }
             }
-            val uriText = match?.optString("referenceImageUri").orEmpty()
+            if (match == null) {
+                container.addView(label("⚠ $wanted: कैरेक्टर प्रोफाइल नहीं मिला।", 13f))
+                continue
+            }
+            val role = match.optString("role").trim()
+            val look = match.optString("look").trim()
+            val profile = buildString {
+                if (role.isNotBlank()) append("भूमिका: ").append(role).append("\\n")
+                if (look.isNotBlank()) append("स्थायी पहचान/कपड़े: ").append(look)
+            }.trim()
+            container.addView(label(
+                if (profile.isBlank()) "कैरेक्टर प्रोफाइल: $wanted — पहचान का विवरण अभी नहीं भरा है।"
+                else "कैरेक्टर प्रोफाइल — $wanted\\n$profile",
+                13f
+            ))
+            val uriText = match.optString("referenceImageUri").trim()
             if (uriText.isNotBlank()) {
-                container.addView(label("रेफरेंस: $wanted", 13f))
+                container.addView(label("रेफरेंस तस्वीर: $wanted", 12f))
                 try {
                     container.addView(ImageView(this).apply {
                         setImageURI(Uri.parse(uriText))
@@ -544,6 +559,8 @@ class MainActivity : Activity() {
                 } catch (_: Exception) {
                     container.addView(label("कैरेक्टर तस्वीर नहीं खुल सकी: $wanted", 12f))
                 }
+            } else {
+                container.addView(label("रेफरेंस तस्वीर अभी नहीं जोड़ी गई।", 12f))
             }
         }
     }
