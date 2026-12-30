@@ -383,3 +383,12 @@
 - Documentation: `docs/V0.79_WIND_TREE_MOTION_CUES_HI.md`; Android workflow में v0.79 branch शामिल।
 - CI build/APK अभी लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
 - यह procedural 2D animation है, वास्तविक wind simulation या generative AI नहीं।
+
+
+### v0.79 — हवा और पेड़ की गति: CI/APK सत्यापन सफल (30 दिसंबर 2026)
+
+- CI run 52714329367 सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID 18225381710; ZIP आकार 926,358 bytes; ZIP SHA256 15c9d736f73a7dbfb2ce27978fedd2029c4ba164f3c36fe684b503162927b4b0।
+- ZIP integrity test PASS; इसमें app-debug.apk 934,092 bytes मौजूद है।
+- APK SHA256 5b1ee25889377e7ba27293d1923f1beb5515a5dd15cee6d4fd8f5b31387f5d62।
+- यह CI build और archive/APK file verification है; Vivo Y16 पर install, playback, export और performance परीक्षण अभी बाकी है। यह final release नहीं है।
