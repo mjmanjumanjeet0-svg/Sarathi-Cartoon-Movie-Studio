@@ -219,3 +219,12 @@
 - ZIP में app-debug.apk मौजूद है; आकार 925,844 bytes; APK SHA256: 5b483ab04b69d57d7460632367acd3981e0d8cd2038f3511c0b8aabd4a713e2d.
 - Artifact ZIP SHA256: 7eb6b83eb30a7abb23d0756fff794cf28c70287dbf9df89b8a1778f97ce9d254.
 - Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है; यह final release नहीं है।
+
+
+## v0.73 — कपड़ों के पैटर्न (कोड/दस्तावेज़ जोड़े; CI लंबित)
+- Branch: `v0.73-character-clothing-pattern-cues`.
+- saved look/wardrobe text से धारीदार, खड़ी धारी, चेकदार और बिंदीदार कपड़े के सरल vector pattern cues जोड़े।
+- पैटर्न garment silhouette के भीतर clip होता है; रंग saved character palette से आता है।
+- Documentation: `docs/V0.73_CHARACTER_CLOTHING_PATTERN_CUES_HI.md`; Android workflow में v0.73 branch शामिल।
+- CI build/APK verification लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
+- यह procedural 2D preview है, वास्तविक कपड़ा simulation या generative AI नहीं।
