@@ -80,4 +80,6 @@
 - Vivo Y16 phone test अभी भी confirmed नहीं है। ऐप version अभी 0.51.0 ही है; केवल test infrastructure जोड़ा गया है।
 
 अगला कदम: नए unit-test CI run का परिणाम देखना; fail हो तो fix करना। Success पर image missing/revoked permission के Android manual checks और scene-editor status सुधारना।
-- Test-infra CI runs: MainActivity helper integration #52675188976, helper file #52675197316, unit-test file #52675201541 — ये तीनों अभी in progress; Gradle config #52675214800 और workflow test-step #52675220016 queued हैं।
+- Test-infra CI परिणाम अपडेट: helper file run #52675197316 success; MainActivity integration #52675188976 और Gradle config #52675192793 failure हुए क्योंकि उन commits में helper source file उपलब्ध नहीं था (Kotlin unresolved reference)। यह failure कारण पहचान लिया गया; बाद का helper-file commit सफल है।
+- Unit-test file run #52675201541, Gradle config #52675214800, workflow test-step #52675220016 और register update #52675242811 जाँच के समय in progress थे। इनका अंतिम परिणाम बाकी है।
+- helper source file और उसके बाद के commits में dependency ordering सुधर गई है; अगला निर्णायक run #52675220016 / उसके बाद का workflow run है, जहाँ tests APK से पहले चलेंगे।
