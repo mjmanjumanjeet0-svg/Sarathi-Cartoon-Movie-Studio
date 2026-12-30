@@ -216,6 +216,18 @@ class ScenePreviewView(
         canvas.drawRoundRect(RectF(12f, 10f, 628f, 44f), 9f, 9f, paint)
         paint.color = Color.WHITE; paint.textSize = 17f
         canvas.drawText(if (playing) "▶ प्रीव्यू चल रहा है  •  टैप करें रोकने के लिए" else "⏸ प्रीव्यू रुका है  •  टैप करें चलाने के लिए", 25f, 33f, paint)
+        // Lightweight scene-transition cues: fade in/out and brief dip-to-black.
+        // This is a preview overlay, not a multi-scene video compositor.
+        val transitionText = description.lowercase()
+        val fadeCue = listOf("फेड", "धीरे प्रकट", "धीरे गायब", "fade", "fade in", "fade out", "dissolve", "विलय").any { transitionText.contains(it) }
+        val cutCue = listOf("कट टू ब्लैक", "blackout", "dip to black", "काला पर्दा").any { transitionText.contains(it) }
+        if (fadeCue || cutCue) {
+            val wave = if (playing) (sin(frame * 0.035f) * 0.5f + 0.5f) else 0.5f
+            val alpha = if (cutCue) (wave * 150f).toInt() else (wave * 72f).toInt()
+            paint.color = Color.argb(alpha.coerceIn(0, 150), 0, 0, 0)
+            paint.style = Paint.Style.FILL
+            canvas.drawRect(0f, 0f, 640f, hh, paint)
+        }
         canvas.restore()
         canvas.restore()
         if (playing) {
