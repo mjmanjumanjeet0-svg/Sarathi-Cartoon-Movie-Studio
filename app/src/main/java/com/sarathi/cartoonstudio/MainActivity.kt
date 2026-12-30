@@ -1286,6 +1286,49 @@ class MainActivity : Activity() {
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
             addSceneCharacterPreviews(p, s, currentContent)
+            val sceneActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            sceneActions.addView(Button(this).apply {
+                text = "✎ एडिट"
+                isAllCaps = false
+                setOnClickListener { editScene(p, i); showStoryboard() }
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            sceneActions.addView(Button(this).apply {
+                text = "↑ ऊपर"
+                isAllCaps = false
+                isEnabled = i > 0
+                setOnClickListener {
+                    val updated = JSONArray()
+                    for (index in 0 until scenes.length()) {
+                        when (index) {
+                            i - 1 -> updated.put(scenes.optJSONObject(i))
+                            i -> updated.put(scenes.optJSONObject(i - 1))
+                            else -> updated.put(scenes.optJSONObject(index))
+                        }
+                    }
+                    p.put("scenes", updated)
+                    saveProjects()
+                    showStoryboard()
+                }
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            sceneActions.addView(Button(this).apply {
+                text = "↓ नीचे"
+                isAllCaps = false
+                isEnabled = i < scenes.length() - 1
+                setOnClickListener {
+                    val updated = JSONArray()
+                    for (index in 0 until scenes.length()) {
+                        when (index) {
+                            i -> updated.put(scenes.optJSONObject(i + 1))
+                            i + 1 -> updated.put(scenes.optJSONObject(i))
+                            else -> updated.put(scenes.optJSONObject(index))
+                        }
+                    }
+                    p.put("scenes", updated)
+                    saveProjects()
+                    showStoryboard()
+                }
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            currentContent.addView(sceneActions)
         }
         button("प्रोजेक्ट में वापस जाएँ") { showProject(p) }
     }
