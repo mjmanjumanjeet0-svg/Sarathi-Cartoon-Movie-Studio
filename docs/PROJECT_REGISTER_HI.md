@@ -253,3 +253,14 @@
 - ZIP डाउनलोड करके integrity जाँची: PASS; `app-debug.apk` 929,576 bytes।
 - यह build backpack सहित v0.73 source और register update से पहले वाले source commit पर बना है; बाद का register-only दस्तावेज़ commit code नहीं बदलता।
 - Vivo Y16 पर install/व्यवहार परीक्षण बाकी है। ऐप final release नहीं है।
+
+
+## v0.74 — सीन में वस्तुओं के संकेत (कोड जोड़ा; CI जाँच लंबित)
+
+- Branch: `v0.74-scene-prop-cues`.
+- Scene description के हिंदी/अंग्रेज़ी शब्दों से मेज़, कुर्सी, दरवाज़ा, खिड़की, कार, फूल और बेंच के हल्के vector props जोड़े।
+- Props को ScenePreviewView के Canvas पर स्थिर 2D shapes के रूप में बनाया गया; यह 3D/AI-generated objects नहीं हैं।
+- Documentation: `docs/V0.74_SCENE_PROP_CUES_HI.md`.
+- Source commit `5008270bc55d5b6a8ea6134ecfecbe5f2cbbdee6`; workflow commit `abdadb92d1a87fd10060ca770dce55f41ecbc19d`; docs commit `d83602c3684f44d2433c432c57fcc8ce889c31c8`.
+- CI build/APK verification अभी लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+- v0.73 APK final release नहीं है; फोन पर परीक्षण और बाकी मुख्य फीचर सत्यापन अभी आवश्यक हैं।
