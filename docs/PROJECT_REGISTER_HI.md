@@ -145,3 +145,12 @@
 - ZIP integrity test PASS; ZIP में `app-debug.apk` मौजूद है, आकार 921,856 bytes।
 - Artifact ZIP SHA256: `1e7ac7aec622f9a6ef9c8eabb1ed5a18863cab54f112fb757b2df6805c02ccbb`.
 - Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है; इसे final release नहीं माना गया है।
+
+
+## v0.68 — पात्रों की भौंहों की शैली (कोड/दस्तावेज़ जोड़े; CI लंबित)
+- Branch: `v0.68-character-eyebrow-style-cues`.
+- saved look text से मोटी, पतली और धनुषाकार भौंहों के साधारण vector cues जोड़े।
+- कोई matching cue न होने पर सामान्य भौंहें default हैं।
+- Documentation: `docs/V0.68_CHARACTER_EYEBROW_STYLE_CUES_HI.md`.
+- Android workflow में v0.68 branch शामिल।
+- CI build/APK artifact अभी सत्यापित नहीं; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
