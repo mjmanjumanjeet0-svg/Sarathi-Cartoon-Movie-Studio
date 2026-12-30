@@ -1263,7 +1263,22 @@ class MainActivity : Activity() {
                 val spoken = line.optString("text").trim()
                 if (spoken.isBlank()) null else "$speaker: $spoken"
             }.joinToString("\n")
-            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue)
+            val assignedNames = s.optJSONArray("characterNames") ?: JSONArray()
+            val savedCharacters = p.optJSONArray("characters") ?: JSONArray()
+            val referenceUris = mutableMapOf<String, String>()
+            for (nameIndex in 0 until assignedNames.length()) {
+                val wantedName = assignedNames.optString(nameIndex).trim()
+                if (wantedName.isBlank()) continue
+                for (characterIndex in 0 until savedCharacters.length()) {
+                    val character = savedCharacters.optJSONObject(characterIndex) ?: continue
+                    if (character.optString("name").trim() == wantedName) {
+                        val uri = character.optString("referenceImageUri").orEmpty()
+                        if (uri.isNotBlank()) referenceUris[wantedName] = uri
+                        break
+                    }
+                }
+            }
+            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, referenceUris)
             currentContent.addView(label("🎬 सीन " + (i + 1) + " का चलने वाला कार्टून प्रीव्यू", 15f))
             currentContent.addView(preview, LinearLayout.LayoutParams(-1, dp(190)).apply { setMargins(0, 4, 0, 4) })
             button("▶ / ⏸ सीन " + (i + 1) + " प्रीव्यू चलाएँ / रोकें") { preview.togglePlayback() }
