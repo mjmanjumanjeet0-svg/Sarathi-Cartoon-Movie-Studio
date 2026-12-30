@@ -509,3 +509,15 @@
 - ZIP integrity test PASS; इसमें `app-debug.apk` 937,972 bytes है; APK SHA256 `b5eafd74fd92274cd187f3c150d5ba0db97af4955916c1449c11be84160f6e29`।
 - अतिरिक्त CI runs `52717836602` और `52717848786` में भी build और artifact upload सफल/पूरा हुआ; उनके artifacts `18226614531` और `18227012851` उपलब्ध हैं।
 - CI build और ZIP/APK file verification सफल है; Vivo Y16 पर install, MP4 export, playback, storage और performance परीक्षण अभी नहीं हुआ। यह final release नहीं है।
+
+
+## v0.85 — MP4 export storage preflight (30 दिसंबर 2026)
+
+- Branch: `v0.85-export-storage-preflight`, v0.84 से।
+- Export confirmation में उपलब्ध storage और अनुमानित MP4 आकार दिखाने का काम जोड़ा।
+- अनुमान 3 Mbps target bitrate पर 20% margin सहित है; यह वास्तविक आकार की गारंटी नहीं।
+- अनुमानित आकार के बाद लगभग 50 MB reserve न बचे तो चेतावनी दिखाई जाती है; export block नहीं होता।
+- Frame count calculation को Long में बदला।
+- Documentation: `docs/V0.85_EXPORT_STORAGE_PREFLIGHT_HI.md`.
+- CI build/APK verification लंबित; Vivo Y16 पर install/export/playback/storage/performance परीक्षण नहीं हुआ।
+- यह preflight सुविधा है, MP4 export की सफलता का प्रमाण नहीं; final release नहीं।
