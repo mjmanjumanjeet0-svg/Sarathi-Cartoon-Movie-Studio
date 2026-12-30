@@ -660,7 +660,7 @@ class MainActivity : Activity() {
                 val rules = field("निरंतरता नियम", ch.optString("continuityRules"), 2)
                 val box = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
-                    addView(label("आँखों का रंग और नाक की शैली दिखावट/पहचान में लिखें: नीली आँख/हरी आँख/भूरी आँख/ग्रे आँख; छोटी नाक/गोल नाक/लंबी नाक (blue/green/brown/gray eyes; small/round/long nose)।", 12f))
+                    addView(label("आँखों का रंग, नाक और त्वचा का रंग दिखावट/पहचान में लिखें: नीली/हरी/भूरी/ग्रे आँख; छोटी/गोल/लंबी नाक; हल्की/गेहुँआ/सांवली त्वचा (blue/green/brown/gray eyes; small/round/long nose; fair/wheatish/dark skin)।", 12f))
                     addView(look); addView(wardrobe); addView(palette); addView(rules)
                 }
                 AlertDialog.Builder(this).setTitle(ch.optString("name") + " — पहचान सेटिंग").setView(box)
