@@ -108,13 +108,13 @@
 3. जब ऐप का मुख्य फीचर सेट पूरा हो, तब ही final APK बनाकर Vivo Y16 पर install और व्यवहार परीक्षण करना।
 
  
-## v0.66 — पात्रों की आँख और चश्मे की शैली (काम जोड़ा गया; CI परिणाम लंबित)
+## v0.66 — पात्रों की आँख और चश्मे की शैली (CI सफल; APK सत्यापित)
 - Branch: `v0.66-character-eye-and-glasses-cues`.
 - saved character look में बड़ी/छोटी/बंद आँख के हिंदी/अंग्रेज़ी keyword cues जोड़े।
 - चश्मे के लिए चौकोर फ्रेम और मोटे फ्रेम के cues जोड़े; सामान्य गोल फ्रेम default है।
 - Workflow में v0.66 branch शामिल की।
 - Documentation: `docs/V0.66_CHARACTER_EYE_AND_GLASSES_CUES_HI.md`.
-- अभी CI build/ APK artifact सत्यापित नहीं हुआ; Vivo Y16 पर परीक्षण नहीं हुआ।
+- तीन CI runs सफल और तीन APK artifacts ZIP integrity सहित सत्यापित; विवरण नीचे v0.66 सत्यापन अनुभाग में। Vivo Y16 पर परीक्षण नहीं हुआ।
 
 
 ## v0.66 — CI और APK सत्यापन अपडेट (30 दिसंबर 2026)
@@ -126,3 +126,13 @@
 - Artifact 18223641539: ZIP 913,483 bytes; APK 921,232 bytes; APK SHA256 `0118b9f8d0687d3f62fdb663c69d1ffa6e3db021708e4406294db0c52e58dbd3`.
 - CI build और artifact सत्यापित हैं; इसका अर्थ फोन पर परीक्षण सफल होना नहीं है। Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है।
 - ऐप अभी final release नहीं है; वास्तविक generative AI video और Flow-जैसी क्षमताएँ अधूरी हैं।
+
+
+## v0.67 — saved look से चेहरे का आकार (काम जोड़ा गया; CI लंबित)
+- Branch: `v0.67-character-face-shape-cues`.
+- saved look में "लंबा चेहरा/अंडाकार चेहरा/oval face/long face" से अंडाकार चेहरा।
+- "चौकोर चेहरा/वर्गाकार चेहरा/square face/boxy face" से rounded-square चेहरा।
+- कोई cue न हो तो पुराना गोल चेहरा default।
+- Documentation: `docs/V0.67_CHARACTER_FACE_SHAPE_CUES_HI.md`.
+- Workflow में v0.67 branch शामिल।
+- CI build और APK artifact अभी लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
