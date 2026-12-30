@@ -143,3 +143,9 @@
 - पिछले permission validation के MainActivity fix run #52676960580 और register update run #52676965853 जाँच के समय दोनों in progress थे; इन्हें success नहीं माना गया है।
 - Android instrumentation test अभी project में configured नहीं है: app module में फिलहाल केवल JUnit 4 unit-test dependency है, manifest में test runner नहीं है, और GitHub workflow emulator launch नहीं करता। इसलिए वर्तमान CI केवल local JVM unit tests और debug APK build करता है; picker/provider integration test का दावा नहीं किया जाएगा।
 - अगला कदम: सभी pending CI runs verify करना; उसके बाद emulator-based instrumentation test जोड़ने की लागत/व्यवहार्यता तय करना। Vivo Y16 manual test अभी भी बाकी है।
+
+
+### v0.53.0 — permission fix CI की पुष्टि (30 दिसंबर 2026)
+- अतिरिक्त MainActivity permission-order सुधार का run #52676960580 **success**: unit tests, debug APK build और artifact upload सभी सफल। Artifact ID **18210540838**, आकार **892,805 bytes** (debug APK)।
+- उस सुधार के बाद register update run #52676965853 भी **success**।
+- Home screen पर संस्करण label सुधार commit `4bb7953cd5029c89574c497b90e2fbf0e8cc01ff` का run #52677127884 अभी **queued** है; इसका परिणाम आने तक इस UI बदलाव को CI-verified नहीं कहा जाएगा।
