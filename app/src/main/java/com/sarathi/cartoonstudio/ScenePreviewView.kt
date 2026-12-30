@@ -86,10 +86,24 @@ class ScenePreviewView(
         canvas.scale(scale, scale)
         val hh = h / scale
         fun color(c: Int) { paint.color = c; paint.style = Paint.Style.FILL }
-        val nightScene = listOf("रात", "रात्रि", "चाँदनी", "चांदनी", "night", "midnight", "moonlight").any { description.contains(it, true) }
-        color(if (nightScene) Color.rgb(31, 43, 82) else if (frame % 160 < 80) Color.rgb(139, 204, 238) else Color.rgb(126, 190, 228))
+        val sceneText = description.lowercase()
+        val nightScene = listOf("रात", "रात्रि", "चाँदनी", "चांदनी", "night", "midnight", "moonlight").any { sceneText.contains(it) }
+        val morningScene = !nightScene && listOf("सुबह", "प्रातः", "सवेरा", "भोर", "morning", "sunrise", "dawn").any { sceneText.contains(it) }
+        val eveningScene = !nightScene && !morningScene && listOf("शाम", "संध्या", "सूर्यास्त", "ढलता सूरज", "evening", "sunset", "dusk").any { sceneText.contains(it) }
+        val skyColor = when {
+            nightScene -> Color.rgb(31, 43, 82)
+            morningScene -> Color.rgb(255, 190, 145)
+            eveningScene -> Color.rgb(224, 126, 112)
+            else -> if (frame % 160 < 80) Color.rgb(139, 204, 238) else Color.rgb(126, 190, 228)
+        }
+        color(skyColor)
         canvas.drawRect(0f, 0f, 640f, hh, paint)
-        if (nightScene) {
+        if (morningScene || eveningScene) {
+            color(if (morningScene) Color.rgb(255, 221, 151) else Color.rgb(255, 174, 105))
+            canvas.drawCircle(540f, if (morningScene) hh - 150f else hh - 125f, 43f, paint)
+            color(if (morningScene) Color.rgb(255, 235, 190) else Color.rgb(246, 151, 116))
+            canvas.drawCircle(540f, if (morningScene) hh - 150f else hh - 125f, 30f, paint)
+        } else if (nightScene) {
             color(Color.rgb(239, 235, 198))
             canvas.drawCircle(540f, 48f, 23f, paint)
             color(Color.rgb(31, 43, 82))
