@@ -108,7 +108,10 @@
 - Storyboard में हर assigned character के लिए reference image status अब स्पष्ट है: URI नहीं जोड़ा, image खुल रही है, या URI सेव है लेकिन image नहीं खुल रही।
 - नया pure helper `ReferenceImageStatus` और तीन unit tests जोड़े। ये status text की जाँच करते हैं; Android content URI / revoked permission integration test नहीं हैं।
 - नवीनतम status-UI commits: MainActivity `9bae7c543d1dc8de5e2fe16f4906818869a9f9bf`; helper `cfa26528508e17fda78024af6de83accfbc98176`; tests `df6f44a9b22a40f504231fe5abffa08f8cabba31`.
-- इन बदलावों के CI runs #52676174193 और #52676179418 अभी queued हैं; final परिणाम बाकी हैं।
+- MainActivity-only run #52676174193 में compile failure आया क्योंकि वह helper file `ReferenceImageStatus.kt` commit होने से पहले का snapshot था; log में `Unresolved reference ReferenceImageStatus` है। यह बाद के पूर्ण source snapshot का परिणाम नहीं है।
+- Helper-only run #52676179418 ने tests चलाए; उसका अंतिम workflow status अलग से verify करना बाकी है।
+- पूरा source snapshot (MainActivity + helper + tests) run #52676183435 **success**: unit tests, debug APK build और artifact upload सभी सफल। Artifact ID `18208598842`, size 892,315 bytes, SHA-256 `46a0fd381e644052292f5a653747d2991f90bff0693158c731fdae951388f12e`.
+- Register update commit का run #52676199617 अभी चल रहा है।
 - Vivo Y16 पर install/permission/manual test की पुष्टि नहीं है; final signed release APK घोषित नहीं है।
 
-अगला कदम: queued runs #52676174193 और #52676179418 के tests/build/upload परिणाम देखना; सफल होने पर stale URI और revoked permission के लिए Android integration/manual test path जोड़ना।
+अगला कदम: stale URI और revoked permission के लिए Android integration/manual test path जोड़ना; Vivo Y16 device test की पुष्टि अलग से करनी होगी।
