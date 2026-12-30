@@ -521,3 +521,14 @@
 - Documentation: `docs/V0.85_EXPORT_STORAGE_PREFLIGHT_HI.md`.
 - CI build/APK verification लंबित; Vivo Y16 पर install/export/playback/storage/performance परीक्षण नहीं हुआ।
 - यह preflight सुविधा है, MP4 export की सफलता का प्रमाण नहीं; final release नहीं।
+
+
+## v0.86 — MP4 export progress feedback (30 दिसंबर 2026)
+
+- Branch: `v0.86-export-progress-feedback`, v0.85 से।
+- Exporter हर लगभग एक सेकंड में rendered frame count और total frames का progress callback देता है।
+- UI में horizontal progress dialog दिखता है; success/failure पर dialog बंद कर परिणाम या error दिखाया जाता है।
+- प्रतिशत केवल frame rendering को दर्शाता है; अंतिम encoder/muxer finalize चरण का सटीक progress नहीं।
+- Documentation: `docs/V0.86_EXPORT_PROGRESS_FEEDBACK_HI.md`.
+- CI build/APK verification pending; Vivo Y16 पर install, real MP4 export, playback और performance test बाकी।
+- यह procedural 2D export सुविधा है; generative AI video नहीं और final release नहीं।
