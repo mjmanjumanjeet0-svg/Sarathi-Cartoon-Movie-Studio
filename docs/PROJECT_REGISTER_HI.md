@@ -224,6 +224,7 @@
 ## v0.73 — कपड़ों के पैटर्न (कोड/दस्तावेज़ जोड़े; CI लंबित)
 - Branch: `v0.73-character-clothing-pattern-cues`.
 - saved look/wardrobe text से धारीदार, खड़ी धारी, चेकदार और बिंदीदार कपड़े के सरल vector pattern cues जोड़े।
+- नया/संपादन character dialog में pattern लिखने के लिए हिंदी hint जोड़ा।
 - पैटर्न garment silhouette के भीतर clip होता है; रंग saved character palette से आता है।
 - Documentation: `docs/V0.73_CHARACTER_CLOTHING_PATTERN_CUES_HI.md`; Android workflow में v0.73 branch शामिल।
 - CI build/APK verification लंबित; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
