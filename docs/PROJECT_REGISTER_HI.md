@@ -6,11 +6,11 @@
 
 | संस्करण | काम | स्थिति |
 |---|---|---|
-| v0.61 | सेव किए गए प्रति-पात्र रंग पैलेट को 2D सीन प्रीव्यू में लागू करना | दो CI builds सफल; run 52694755262 का artifact 18217915636 (909,583 bytes ZIP), run 52694759715 का artifact 18216974190 (909,584 bytes ZIP) |
+| v0.62 | पात्र के saved look विवरण से बालों का रंग; कपड़ों का रंग v0.61 palette से अलग | कोड और workflow commit; CI build शुरू/परिणाम प्रतीक्षित |\n| v0.61 | सेव किए गए प्रति-पात्र रंग पैलेट को 2D सीन प्रीव्यू में लागू करना | दो CI builds सफल; run 52694755262 का artifact 18217915636 (909,583 bytes ZIP), run 52694759715 का artifact 18216974190 (909,584 bytes ZIP) |
 | v0.60 | तीन-पात्र सीमा में पहले डायलॉग स्पीकर दिखाना; डायलॉग में मौजूद लेकिन assigned न किए गए पात्रों के expression controls और reference preview जोड़ना | CI build सफल; run 52694447347; artifact 18217251656, 908,271 bytes ZIP |
 | v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना | CI builds सफल; artifacts 18216388226, 18217351135 और 18216513370 |
 
-## v0.61 में जोड़ा गया
+## v0.62 में जोड़ा गया\n\n- saved character look text से सीमित हिंदी/अंग्रेज़ी रंग शब्द पहचानकर बालों का रंग बदला जाता है।\n- कपड़ों का रंग v0.61 के colorPalette से अलग रहता है।\n- रंग न पहचाने जाने पर पुराना गहरा बाल रंग fallback है।\n- यह procedural vector preview है; generative AI नहीं।\n\n## v0.61 में जोड़ा गया
 
 - कैरेक्टर स्टूडियो के saved `colorPalette` text को सीन प्रीव्यू तक भेजा जाता है।
 - सीमित हिंदी/अंग्रेज़ी रंग शब्दों से प्रत्येक पात्र की कमीज़ का रंग अलग दिखता है।
@@ -45,7 +45,7 @@
 - v0.56: CI build सफल; artifact 18215784054 (904,195 bytes)।
 - Vivo Y16 पर फोन परीक्षण अभी तक नहीं हुआ। CI success को phone test या feature quality test नहीं माना जाएगा।
 
-## v0.61 build
+## v0.62 build\n\n- Branch: `v0.62-character-hair-palette`.\n- ScenePreviewView में characterLooks map और hairColorFor() जोड़ा; MainActivity से saved `look` value भेजी जाती है।\n- Workflow में v0.62 branch जोड़ी गई।\n- CI build/artifact: अभी जाँचना बाकी।\n- Vivo Y16 पर परीक्षण نہیں हुआ।\n\n## v0.61 build
 
 - Branch: `v0.61-character-palette-preview`.
 - MainActivity और ScenePreviewView में प्रति-पात्र palette pass/render जोड़ा गया।
