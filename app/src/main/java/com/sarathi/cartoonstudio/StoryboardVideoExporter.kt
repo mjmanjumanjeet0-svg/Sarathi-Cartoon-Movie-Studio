@@ -32,7 +32,8 @@ import kotlin.math.sin
 object StoryboardVideoExporter {
     data class Result(val uri: Uri?, val file: File?)
 
-    private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characterName: String, val wardrobe: String, val colorPalette: String)
+    private data class AvatarLook(val name: String, val wardrobe: String, val colorPalette: String)
+    private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characters: List<AvatarLook>)
 
     fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), callback: (Result?, String?) -> Unit) {
         Thread {
@@ -65,18 +66,28 @@ object StoryboardVideoExporter {
                         else -> "meadow"
                     }
                     val assigned = item.optJSONArray("characterNames") ?: JSONArray()
-                    val speakerName = if (dialogueArray != null && dialogueArray.length() > 0)
-                        dialogueArray.optJSONObject(0)?.optString("speaker").orEmpty() else ""
-                    val wantedName = if (speakerName.isNotBlank()) speakerName else if (assigned.length() > 0) assigned.optString(0) else ""
-                    var savedCharacter: org.json.JSONObject? = null
-                    for (characterIndex in 0 until characters.length()) {
-                        val candidate = characters.optJSONObject(characterIndex) ?: continue
-                        if (candidate.optString("name").trim() == wantedName.trim()) { savedCharacter = candidate; break }
+                    val wantedNames = ArrayList<String>()
+                    for (nameIndex in 0 until assigned.length()) {
+                        val name = assigned.optString(nameIndex).trim()
+                        if (name.isNotBlank() && !wantedNames.contains(name)) wantedNames.add(name)
+                    }
+                    if (dialogueArray != null) {
+                        for (dialogueIndex in 0 until dialogueArray.length()) {
+                            val speaker = dialogueArray.optJSONObject(dialogueIndex)?.optString("speaker").orEmpty().trim()
+                            if (speaker.isNotBlank() && !wantedNames.contains(speaker)) wantedNames.add(speaker)
+                        }
+                    }
+                    val looks = wantedNames.take(3).map { wantedName ->
+                        var savedCharacter: org.json.JSONObject? = null
+                        for (characterIndex in 0 until characters.length()) {
+                            val candidate = characters.optJSONObject(characterIndex) ?: continue
+                            if (candidate.optString("name").trim() == wantedName) { savedCharacter = candidate; break }
+                        }
+                        AvatarLook(wantedName, savedCharacter?.optString("wardrobe").orEmpty(),
+                            savedCharacter?.optString("colorPalette").orEmpty())
                     }
                     sceneData.add(Scene(item.optString("title", "सीन ${i + 1}"), description, dialogue,
-                        listOf("खरगोश", "rabbit", "hare").any { description.contains(it, true) }, location,
-                        wantedName, savedCharacter?.optString("wardrobe").orEmpty(),
-                        savedCharacter?.optString("colorPalette").orEmpty()))
+                        listOf("खरगोश", "rabbit", "hare").any { description.contains(it, true) }, location, looks))
                 }
                 if (sceneData.isEmpty()) throw IllegalArgumentException("वीडियो बनाने के लिए पहले कम-से-कम एक सीन जोड़ें।")
 
@@ -247,19 +258,25 @@ object StoryboardVideoExporter {
             c.drawLine(x, 590f, x - 7f, 575f, p(Color.rgb(45, 126, 67), 3f))
         }
 
-        val centerX = 630f + walk
-        val shirtColor = when {
-            s.colorPalette.contains("नीला") || s.colorPalette.contains("blue", true) -> Color.rgb(55, 105, 190)
-            s.colorPalette.contains("हरा") || s.colorPalette.contains("green", true) -> Color.rgb(55, 145, 85)
-            s.colorPalette.contains("पीला") || s.colorPalette.contains("yellow", true) -> Color.rgb(225, 180, 45)
-            s.colorPalette.contains("लाल") || s.colorPalette.contains("red", true) -> Color.rgb(190, 55, 55)
-            s.colorPalette.contains("काला") || s.colorPalette.contains("black", true) -> Color.rgb(48, 48, 55)
-            s.colorPalette.contains("सफेद") || s.colorPalette.contains("white", true) -> Color.rgb(235, 235, 225)
-            else -> Color.rgb(221, 69, 61)
+        val avatarLooks = if (s.characters.isEmpty()) listOf(AvatarLook("पात्र", "", "")) else s.characters
+        val positions = listOf(430f, 650f, 870f)
+        avatarLooks.forEachIndexed { index, look ->
+            val x = positions[index]
+            val shirtColor = when {
+                look.colorPalette.contains("नीला") || look.colorPalette.contains("blue", true) -> Color.rgb(55, 105, 190)
+                look.colorPalette.contains("हरा") || look.colorPalette.contains("green", true) -> Color.rgb(55, 145, 85)
+                look.colorPalette.contains("पीला") || look.colorPalette.contains("yellow", true) -> Color.rgb(225, 180, 45)
+                look.colorPalette.contains("लाल") || look.colorPalette.contains("red", true) -> Color.rgb(190, 55, 55)
+                look.colorPalette.contains("काला") || look.colorPalette.contains("black", true) -> Color.rgb(48, 48, 55)
+                look.colorPalette.contains("सफेद") || look.colorPalette.contains("white", true) -> Color.rgb(235, 235, 225)
+                else -> Color.rgb(221, 69, 61)
+            }
+            drawBoy(c, x + walk * (index - 1), 535f + bob, frame, Color.rgb(229, 157, 105), shirtColor)
+            val namePaint = p(Color.WHITE).apply { textSize = 19f; typeface = Typeface.DEFAULT_BOLD; textAlign = Paint.Align.CENTER }
+            c.drawText(look.name.take(18), x, 345f, namePaint)
         }
-        drawBoy(c, centerX, 535f + bob, frame, Color.rgb(229, 157, 105), shirtColor)
-        if (s.hasRabbit) drawRabbit(c, 850f - walk * 0.35f, 548f + sin(frame * 0.4f) * 5f, frame)
-        else if (s.description.contains("मीरा") || s.description.contains("लड़की") || s.description.contains("girl", true)) {
+        if (s.hasRabbit) drawRabbit(c, 1030f - walk * 0.2f, 548f + sin(frame * 0.4f) * 5f, frame)
+        else if (avatarLooks.size == 1 && (s.description.contains("मीरा") || s.description.contains("लड़की") || s.description.contains("girl", true))) {
             drawGirl(c, 875f - walk * 0.25f, 535f - bob * 0.6f, frame)
         }
 
