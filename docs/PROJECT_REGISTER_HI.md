@@ -205,3 +205,12 @@
 - यह अभी code-level validation है; CI result इस register update के समय pending है। यह real document-provider integration test या Vivo Y16 test नहीं है।
 - v0.54 emulator workflow में unit tests सफल थे; emulator instrumentation step की अंतिम स्थिति और debug APK artifact अभी निर्णायक रूप से verify होने बाकी हैं।
 - अगला कदम: नवीनतम source snapshot के CI में URI policy tests, emulator instrumentation, APK build और artifact upload verify करना; failure आए तो logs के आधार पर fix करना।
+
+### Reference URI authority validation — malformed link सुरक्षा (30 दिसंबर 2026)
+- URI validation को और सख्त किया: अब सिर्फ `content://` prefix काफी नहीं है; provider authority भी खाली नहीं होनी चाहिए और उसमें whitespace नहीं होना चाहिए।
+- `content:///path`, `content://   /path`, खाली URI तथा गैर-content schemes reject करने के tests जोड़े।
+- Helper update commit: `b181ac303e4c3162eac541a95dbcdbb298156532`।
+- Test update commit: `f1b38eda85f4552dbf9b64e418d5fc3498987c38`।
+- नवीनतम पूर्ण-source CI run #52678010798 की पिछली जाँच में unit tests चल रहे थे; emulator, APK build और artifact upload pending थे। नए helper/test commits के बाद अंतिम CI run की पुष्टि बाकी है।
+- पुराने v0.54 runs में unit tests success थे, लेकिन emulator step लंबे समय तक in progress दिखा; इसे emulator success नहीं माना गया है।
+- अगला कदम: नए source snapshot में unit tests और emulator test पूरा होने की प्रतीक्षा; फिर APK build/artifact verify करना। Vivo Y16 test और actual AI video generation अभी बाकी हैं।
