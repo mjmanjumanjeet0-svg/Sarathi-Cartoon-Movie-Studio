@@ -214,3 +214,12 @@
 - नवीनतम पूर्ण-source CI run #52678010798 की पिछली जाँच में unit tests चल रहे थे; emulator, APK build और artifact upload pending थे। नए helper/test commits के बाद अंतिम CI run की पुष्टि बाकी है।
 - पुराने v0.54 runs में unit tests success थे, लेकिन emulator step लंबे समय तक in progress दिखा; इसे emulator success नहीं माना गया है।
 - अगला कदम: नए source snapshot में unit tests और emulator test पूरा होने की प्रतीक्षा; फिर APK build/artifact verify करना। Vivo Y16 test और actual AI video generation अभी बाकी हैं।
+
+
+### Android emulator CI boot failure और workflow सुधार (30 दिसंबर 2026)
+- नवीनतम पूर्ण-source run #52678135930 असफल हुआ। Unit tests सफल थे, लेकिन emulator boot नहीं हुआ: लॉग में बार-बार `adb: device 'emulator-5554' not found` और अंत में `Timeout waiting for emulator to boot` मिला।
+- इसलिए instrumentation tests execute नहीं हुए; `Build debug APK` और `Upload APK` skipped हुए। इस run में कोई APK artifact नहीं है। इसे ऐप के URI policy code की test failure नहीं माना जाएगा; यह CI emulator startup failure है।
+- Workflow सुधार commit: `71aa24e68ac20e5be804b69731ff7e37850a4b26`। Runner को Ubuntu 22.04 पर pin किया, emulator को headless software graphics/no audio/no boot animation के साथ चलाने, animations disable करने, 2048M RAM/512M heap और 900-second boot timeout की settings जोड़ीं।
+- सुधार के बाद का नया Actions run अभी इस register update के समय दिखाई/verify नहीं हुआ है।
+- वर्तमान स्थिति: unit tests पिछले run में सफल; emulator instrumentation pending; debug APK build/upload pending; कोई verified नया artifact नहीं। Vivo Y16 manual test, final signed APK और वास्तविक AI image/video generation अभी भी बाकी हैं।
+- अगला कदम: workflow सुधार वाले run में emulator boot, instrumentation, debug APK build और artifact upload अलग-अलग verify करना; emulator फिर भी boot न हो तो logs के आधार पर runner/system-image strategy बदलना।
