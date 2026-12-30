@@ -45,7 +45,15 @@ class MainActivity : Activity() {
             return
         }
         if ((requestCode == referenceImageRequest || requestCode == characterImageRequest) && resultCode == RESULT_OK) {
-            val uri = data?.data ?: return
+            val uri = data?.data
+            if (uri == null) {
+                if (requestCode == characterImageRequest) {
+                    pendingCharacterIndex = -1
+                    returnToStoryboardAfterCharacterImage = false
+                    Toast.makeText(this, "तस्वीर नहीं चुनी गई।", Toast.LENGTH_SHORT).show()
+                }
+                return
+            }
             try {
                 contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 val p = getActive()
@@ -575,11 +583,33 @@ class MainActivity : Activity() {
                         type = "image/*"
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
                     }
-                    startActivityForResult(pick, characterImageRequest)
+                    try {
+                        startActivityForResult(pick, characterImageRequest)
+                    } catch (_: Exception) {
+                        pendingCharacterIndex = -1
+                        returnToStoryboardAfterCharacterImage = false
+                        Toast.makeText(this@MainActivity, "तस्वीर चुनने वाला ऐप नहीं खुल सका।", Toast.LENGTH_LONG).show()
+                    }
                 }
             })
             val uriText = character.optString("referenceImageUri").trim()
             if (uriText.isNotBlank()) {
+                container.addView(Button(this).apply {
+                    text = "तस्वीर हटाएँ"
+                    isAllCaps = false
+                    setOnClickListener {
+                        AlertDialog.Builder(this@MainActivity)
+                            .setTitle("रेफरेंस तस्वीर हटाएँ?")
+                            .setMessage("$wanted की सेव की हुई रेफरेंस तस्वीर हट जाएगी।")
+                            .setNegativeButton("रद्द", null)
+                            .setPositiveButton("हटाएँ") { _, _ ->
+                                character.remove("referenceImageUri")
+                                saveProjects()
+                                showStoryboard()
+                            }
+                            .show()
+                    }
+                })
                 container.addView(label("रेफरेंस तस्वीर: $wanted", 12f))
                 try {
                     container.addView(ImageView(this).apply {
