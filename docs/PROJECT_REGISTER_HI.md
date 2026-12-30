@@ -6,7 +6,7 @@
 
 | संस्करण | काम | स्थिति |
 |---|---|---|
-| v0.63 | saved look text से साधारण टोपी/चश्मा cues | कोड और workflow commit; CI परिणाम प्रतीक्षित |
+| v0.63 | saved look text से साधारण टोपी/चश्मा cues | CI build सफल; run 52708530541; artifact 18223925119, ZIP 911,152 bytes; अंदर app-debug.apk 918,852 bytes; ZIP सूची जाँची |
 | v0.62 | पात्र के saved look विवरण से बालों का रंग; कपड़ों का रंग v0.61 palette से अलग | CI build सफल; run 52708212728; artifact 18222353185, ZIP 910,410 bytes; ZIP में app-debug.apk 918,128 bytes |
 | v0.61 | सेव किए गए प्रति-पात्र रंग पैलेट को 2D सीन प्रीव्यू में लागू करना | दो CI builds सफल; run 52694755262 का artifact 18217915636 (909,583 bytes ZIP), run 52694759715 का artifact 18216974190 (909,584 bytes ZIP) |
 | v0.60 | तीन-पात्र सीमा में पहले डायलॉग स्पीकर दिखाना; डायलॉग में मौजूद लेकिन assigned न किए गए पात्रों के expression controls और reference preview जोड़ना | CI build सफल; run 52694447347; artifact 18217251656, 908,271 bytes ZIP |
@@ -65,7 +65,7 @@
 - Branch: `v0.63-character-accessory-preview`.
 - ScenePreviewView में saved look के आधार पर hat और glasses cues जोड़े गए।
 - Workflow में v0.63 branch जोड़ी गई।
-- CI build/artifact: परिणाम प्रतीक्षित।
+- CI run 52708530541 सफल; artifact 18223925119 (ZIP 911,152 bytes; APK 918,852 bytes)। Vivo Y16 पर परीक्षण नहीं हुआ।
 - Vivo Y16 पर परीक्षण नहीं हुआ।
 
 ## v0.62 build
