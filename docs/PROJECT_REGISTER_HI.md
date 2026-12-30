@@ -223,3 +223,13 @@
 - सुधार के बाद का नया Actions run अभी इस register update के समय दिखाई/verify नहीं हुआ है।
 - वर्तमान स्थिति: unit tests पिछले run में सफल; emulator instrumentation pending; debug APK build/upload pending; कोई verified नया artifact नहीं। Vivo Y16 manual test, final signed APK और वास्तविक AI image/video generation अभी भी बाकी हैं।
 - अगला कदम: workflow सुधार वाले run में emulator boot, instrumentation, debug APK build और artifact upload अलग-अलग verify करना; emulator फिर भी boot न हो तो logs के आधार पर runner/system-image strategy बदलना।
+
+
+### Android emulator CI hang और job timeout सुरक्षा (30 दिसंबर 2026)
+- Workflow सुधार के बाद run #52680066745 में unit tests सफल हुए, लेकिन emulator instrumentation step कई घंटों तक `in_progress` रहा; उसके बाद APK build और upload pending ही रहे।
+- Job steps का log blob GitHub से उपलब्ध नहीं हुआ (`BlobNotFound`), इसलिए emulator के अंदर की failure का कारण निश्चित नहीं किया जा सकता।
+- Workflow में `timeout-minutes: 30` जोड़ा गया ताकि emulator या किसी अन्य step के अटकने पर पूरा job अनिश्चित समय तक न चलता रहे।
+- Timeout safeguard commit: `fc909723cb67780785849dc874d5f9855aa17648`।
+- यह workflow सुरक्षा बदलाव है, emulator test की सफलता नहीं। पुराने run #52680066745 को सफल नहीं माना गया; उसमें कोई verified APK artifact नहीं था।
+- अगला कदम: timeout बदलाव और register सहित बने नवीनतम CI run में unit tests, emulator instrumentation, debug APK build और artifact upload अलग-अलग verify करना।
+- अभी भी बाकी: वास्तविक document-provider end-to-end test, Vivo Y16 manual test, final signed APK तथा actual AI image/video generation।
