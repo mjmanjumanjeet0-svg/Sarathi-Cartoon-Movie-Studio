@@ -107,14 +107,56 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("🎬 सारथी फिल्म स्टूडियो", "आसान फिल्म निर्माण • संस्करण 0.38.0")
-        currentContent.addView(label("कहानी से फिल्म तक — सब कुछ एक ही जगह।", 17f))
-        button("＋ नई फिल्म बनाएँ") { createProject() }
-        button("मेरी फिल्में देखें") { showProjects() }
+        base("✦ सारथी स्टूडियो", "AI फिल्म निर्माण • संस्करण 0.39.0")
+        currentContent.addView(label("आप क्या बनाना चाहते हैं?", 21f))
+        currentContent.addView(label("अपनी कहानी लिखें। सारथी उसे सीन, किरदार और फिल्म की योजना में व्यवस्थित करने में मदद करेगा।", 15f))
+
+        val storyBox = field("यहाँ अपनी पूरी कहानी लिखें...\n\nउदाहरण: आरव जंगल जाता है। वहाँ मीरा से मिलता है। दोनों...", "", 5)
+        currentContent.addView(storyBox)
+        button("✦ कहानी से नई फिल्म बनाएँ") {
+            val storyText = storyBox.text.toString().trim()
+            if (storyText.isEmpty()) {
+                Toast.makeText(this, "पहले अपनी कहानी लिखें", Toast.LENGTH_SHORT).show()
+            } else {
+                val p = JSONObject()
+                    .put("id", System.currentTimeMillis().toString())
+                    .put("name", storyText.lineSequence().firstOrNull()?.take(36)?.ifBlank { "नई फिल्म" } ?: "नई फिल्म")
+                    .put("genre", "कहानी से फिल्म")
+                    .put("story", storyText)
+                    .put("scenes", JSONArray())
+                    .put("targetDurationSeconds", 600)
+                projects.put(p)
+                activeId = p.getString("id")
+                saveProjects()
+                showProject(p)
+            }
+        }
+
+        currentContent.addView(label("फिल्म का प्रकार चुनें", 18f))
+        val tiles = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf("🎨 3D कार्टून", "🖍️ 2D कार्टून", "🎥 रियलिस्टिक").forEach { choice ->
+            tiles.addView(Button(this).apply {
+                text = choice
+                isAllCaps = false
+                setOnClickListener {
+                    Toast.makeText(this@MainActivity, "नई फिल्म बनाते समय यह स्टाइल चुनें: $choice", Toast.LENGTH_SHORT).show()
+                }
+            }, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(2, 4, 2, 4) })
+        }
+        currentContent.addView(tiles)
+
+        currentContent.addView(label("आपका क्रिएटिव स्टूडियो", 18f))
+        button("👤 कैरेक्टर स्टूडियो") {
+            val p = getActive()
+            if (p == null) createProject() else showCharacters(p)
+        }
+        button("🎞️ स्टोरीबोर्ड और सीन") { showStoryboard() }
+        button("🎬 मेरी फिल्में और प्रोजेक्ट") { showProjects() }
         val last = projects.optJSONObject(projects.length() - 1)
-        if (last != null) button("▶ पिछली फिल्म जारी रखें: " + last.optString("name")) { showProject(last) }
-        currentContent.addView(label("कैसे काम करें? कहानी लिखें → सीन जोड़ें → कैरेक्टर चुनें → स्टाइल चुनें → प्रीव्यू देखें।", 14f))
-        currentContent.addView(label("ध्यान दें: अभी AI से असली तस्वीर/वीडियो जनरेशन कनेक्ट नहीं है। उपलब्ध MP4 सुविधा स्टोरीबोर्ड कार्ड का वीडियो बनाती है, AI एनिमेशन नहीं।", 13f))
+        if (last != null) button("▶ जारी रखें: " + last.optString("name")) { showProject(last) }
+
+        currentContent.addView(label("काम करने का तरीका: कहानी लिखें → सीन तैयार करें → किरदार और आवाज़ सेट करें → टाइमलाइन एडिट करें → उपलब्ध विकल्पों से वीडियो एक्सपोर्ट करें।", 14f))
+        currentContent.addView(label("महत्वपूर्ण: अभी ऐप में ऑनलाइन AI तस्वीर/वीडियो जनरेशन सेवा जुड़ी नहीं है। MP4 एक्सपोर्ट स्टोरीबोर्ड सामग्री से वीडियो बनाता है; इसे वास्तविक AI फिल्म जनरेशन न समझें।", 13f))
     }
 
     private fun createProject() {
