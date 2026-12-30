@@ -1093,7 +1093,7 @@ class MainActivity : Activity() {
         button("🎞️ स्टोरीबोर्ड से MP4 वीडियो बनाएँ") {
             val snapshot = JSONArray(scenes.toString())
             Toast.makeText(this, "वीडियो बन रहा है… कृपया ऐप खुला रखें।", Toast.LENGTH_LONG).show()
-            StoryboardVideoExporter.export(this, snapshot) { result, error ->
+            StoryboardVideoExporter.export(this, snapshot, JSONArray(p.optJSONArray("characters")?.toString() ?: "[]")) { result, error ->
                 runOnUiThread {
                     if (result != null) {
                         val saved = result.uri?.toString() ?: result.file?.absolutePath.orEmpty()
