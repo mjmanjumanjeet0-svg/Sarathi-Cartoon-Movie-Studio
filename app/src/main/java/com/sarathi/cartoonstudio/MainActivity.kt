@@ -1351,16 +1351,18 @@ class MainActivity : Activity() {
                 obj.keys().asSequence().associateWith { key -> obj.optString(key) }
             } ?: emptyMap()
             val perCharacterPalettes = mutableMapOf<String, String>()
+            val perCharacterLooks = mutableMapOf<String, String>()
             for (wantedName in previewCharacterNames) {
                 for (characterIndex in 0 until savedCharacters.length()) {
                     val character = savedCharacters.optJSONObject(characterIndex) ?: continue
                     if (character.optString("name").trim() == wantedName) {
                         perCharacterPalettes[wantedName] = character.optString("colorPalette").orEmpty()
+                        perCharacterLooks[wantedName] = character.optString("look").orEmpty()
                         break
                     }
                 }
             }
-            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, referenceUris, s.optString("expressionOverride"), perCharacterExpressions, previewCharacterNames, perCharacterPalettes)
+            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, referenceUris, s.optString("expressionOverride"), perCharacterExpressions, previewCharacterNames, perCharacterPalettes, perCharacterLooks)
             currentContent.addView(label("🎬 सीन " + (i + 1) + " का चलने वाला कार्टून प्रीव्यू", 15f))
             currentContent.addView(preview, LinearLayout.LayoutParams(-1, dp(190)).apply { setMargins(0, 4, 0, 4) })
             currentContent.addView(label("चेहरे का भाव चुनें: " + s.optString("expressionOverride").ifBlank { "ऑटो" }, 13f))
