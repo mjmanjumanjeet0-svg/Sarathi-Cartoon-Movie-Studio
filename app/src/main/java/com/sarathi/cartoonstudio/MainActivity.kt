@@ -1290,7 +1290,7 @@ class MainActivity : Activity() {
             sceneActions.addView(Button(this).apply {
                 text = "✎ एडिट"
                 isAllCaps = false
-                setOnClickListener { editScene(p, i); showStoryboard() }
+                setOnClickListener { editScene(p, i) }
             }, LinearLayout.LayoutParams(0, -2, 1f))
             sceneActions.addView(Button(this).apply {
                 text = "↑ ऊपर"
