@@ -479,3 +479,14 @@
 - सुधार commit `a5145b235b8e4017a4cde250f11d22ac4cb72557`: scene JSON से `durationSeconds` पढ़कर 1–30 सेकंड clamp किया; पुराने प्रोजेक्ट में default 4 सेकंड। प्रत्येक scene के लिए frame count अब चुनी अवधि × 24 FPS है।
 - सुधार के बाद नया CI run स्वतः शुरू होना चाहिए; उसकी build और artifact जाँच अभी लंबित है।
 - Vivo Y16 पर वास्तविक export/playback जाँच बाकी है; final release नहीं।
+
+
+## v0.83 — MP4 duration integration build verification (30 दिसंबर 2026)
+
+- सुधार commit `a5145b235b8e4017a4cde250f11d22ac4cb72557` के बाद CI run `52717301033` सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18227415162`; ZIP 929,349 bytes; ZIP SHA256 `26a4a5a087d41ded92dbdf02d9295bb3db7b22be7c96304679e54f2821257462`; ZIP integrity PASS।
+- ZIP में `app-debug.apk` मौजूद; आकार 937,100 bytes; APK SHA256 `c8ae891b5eb1a99459bbe8d9c4592768553f2358e5dffb4e15a9345e3da462b4`।
+- अब exporter JSON से प्रति-सिन duration पढ़ता है; पुरानी project files में default 4 सेकंड और सीमा 1–30 सेकंड है; frames की संख्या duration × 24 FPS के अनुसार बनती है।
+- यह CI build और ZIP/APK file verification है। Vivo Y16 पर install, अलग-अलग duration के साथ वास्तविक MP4 export, playback और performance परीक्षण बाकी हैं।
+- ऐप final release नहीं है; यह procedural 2D exporter है, वास्तविक generative AI/Google Flow जैसी video generation नहीं।
+- विस्तृत रिकॉर्ड: `docs/V0.83_MP4_DURATION_BUILD_VERIFICATION_HI.md`।
