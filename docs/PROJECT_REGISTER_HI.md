@@ -159,3 +159,16 @@
 - Commits: runner/dependencies `9dcbf49f66e2dc3fd4f29b1f876a193325856e27`; instrumentation test `0b43102bcccf8eb5b35b76469dcde87831aeb7c1`; emulator workflow `394f5f09842e2f5fe7080990bc36290f7967b33f`। CI results अभी pending हैं।
 - Home version label change run #52677127884, register update runs #52677138272 और #52677159792 पिछली जाँच में in progress थे; अभी final status verify करना बाकी है।
 - अगला कदम: पूरे source tree के बाद वाले Actions run में unit tests, emulator instrumentation tests, APK build और artifact upload के परिणाम जाँचना; failure हो तो logs देखकर fix करना। Vivo Y16 manual test अभी बाकी है।
+
+
+### v0.53.0 — कैरेक्टर स्टूडियो में रेफरेंस तस्वीर सुरक्षा सुधार (30 दिसंबर 2026)
+- कैरेक्टर स्टूडियो में अब तस्वीर दिखाने से पहले वही सुरक्षित bitmap loader इस्तेमाल होता है जो storyboard में है; बड़ी तस्वीर preview के लिए downsample होती है।
+- URI सेव है लेकिन तस्वीर नहीं खुलती तो साफ स्थिति/चेतावनी दिखाई जाती है।
+- कैरेक्टर स्टूडियो से तस्वीर हटाते समय अब पुष्टि माँगी जाती है और सेव की हुई persistable read permission छोड़ने की कोशिश होती है।
+- तस्वीर चुनने वाला ऐप न खुले तो pending character selection reset होती है और हिन्दी संदेश दिखता है।
+- बदलाव commit: `0d95fd867f60ce0f871948a0e74a63ba4a5447a3`।
+- इस बदलाव का CI run अभी verify होना बाकी है।
+- Android emulator instrumentation workflow run #52677256364 अभी in progress है; उसमें unit tests के बाद emulator instrumentation, फिर APK build/upload होना है। यह वास्तविक document-provider end-to-end test नहीं है।
+- Vivo Y16 पर वास्तविक picker, missing/revoked URI और save/reopen परीक्षण अभी बाकी हैं।
+
+अगला कदम: नए character-studio बदलाव का CI परिणाम देखना; emulator instrumentation run का अंतिम परिणाम भी दर्ज करना।
