@@ -3,70 +3,63 @@
 कार्य शाखा: `simple-flow-v0.38`
 रिपॉजिटरी: https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio
 
-## अभी का संस्करण
-- ऐप संस्करण: **v0.48.0** (versionCode 48)
-- नया काम: स्टोरीबोर्ड सीन के अंदर से उसी सीन के कैरेक्टर की भूमिका और स्थायी पहचान/कपड़ों का विवरण सीधे संपादित करना।
-- सेव करने पर कैरेक्टर प्रोफाइल अपडेट होता है और स्टोरीबोर्ड फिर खुलता है।
-- बदलाव के commit:
-  - v0.47 scene character editor: `42138107518dbe2633f33d4dbfc1e58cbe2d7ccc`
-  - Android version metadata: `fac567392246d16af920e6c4df5d54d35a8366db`
-  - Home screen version label: `a1a74fddd9ddea9abe86d7b61dd3bcbc5e4105f6`
-  - Nullable character reference safety fix: `488c925b546ee3186840034308df81291476b6ea`
-  - v0.48 storyboard reference image picker: `22e5331336ddbf14fb39de5c0aceef233eb993b0`
-  - v0.48 version metadata: `668358deecb033aa313b4fd7ff9ec91d6ec25bfc`
-  - v0.48 home version label: `d0dec96f0c315090507a4c5ecd2337bb604c3da2`
+## वर्तमान संस्करण
+- ऐप संस्करण: **v0.49.0** (versionCode 49)
+- v0.49: स्टोरीबोर्ड से कैरेक्टर की रेफरेंस तस्वीर हटाने का विकल्प; हटाने से पहले पुष्टि माँगी जाती है।
+- तस्वीर चुनने वाला ऐप न खुलने, उपयोगकर्ता द्वारा रद्द करने और खाली परिणाम की स्थिति में pending selection reset/सूचना जोड़ी गई।
+- v0.49 commits:
+  - फीचर: `f9b0445d26b3c9b5c9aeeed060225204d9a96074`
+  - version metadata: `78dbf8745b0ee6babb28a45d9986fef728abd795`
+  - Home version label: `62d50ab2b4d6ff96988f526882edd7e418f54272`
 
-## बिल्ड और टेस्ट स्थिति
-- v0.46 का GitHub Actions APK build सफल: run [52674009878](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674009878).
-- v0.45 का GitHub Actions APK build सफल: run [52673926711](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52673926711).
-- v0.47 का build सफल: run [52674400681](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674400681) completed/success।
-- v0.47 के बाद के metadata/fix/register runs में कुछ अतिरिक्त runs queued/in progress रहे; सबसे हाल का v0.47 register build [52674480551](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674480551) जाँच के समय in progress था।
-- version metadata build [52674417674](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674417674) जाँच के समय चल रहा था।
-- v0.47 register update build [52674480551](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674480551) जाँच के समय चल रहा था।
-- **फोन टेस्ट:** Vivo Y16 पर इंस्टॉल करके परीक्षण की पुष्टि अभी नहीं है।
-- v0.48 के code build [52674543660](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674543660), version metadata build [52674556311](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674556311), और home label build [52674564608](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674564608) जाँच के समय in progress थे।
-- **APK final/ready:** अभी घोषित नहीं; नवीनतम build और फोन टेस्ट बाकी हैं।
+## बिल्ड और डिवाइस टेस्ट
+- v0.47 मुख्य फीचर build: [52674400681 — success](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674400681).
+- v0.47 के अतिरिक्त safety/register runs: [52674465900](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674465900) और [52674480551](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674480551) सफल।
+- v0.48 फीचर build [52674543660](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674543660) और version/home-label builds [52674556311](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674556311), [52674564608](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674564608) जाँच के समय in progress थे; अंतिम success की पुष्टि अभी नहीं।
+- v0.49 फीचर build [52674653291](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674653291) queued था; version build [52674664128](https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio/actions/runs/52674664128) भी queued था।
+- Vivo Y16 पर इंस्टॉल/चलाकर परीक्षण की पुष्टि नहीं है।
+- Final APK / release readiness घोषित नहीं है।
 
-## पूरा हुआ / कोड में मौजूद फीचर
-- v0.39: Flow से प्रेरित Home Studio, कहानी लिखने और प्रोजेक्ट शुरू करने का UI।
-- v0.40: 3D कार्टून, 2D कार्टून और रियलिस्टिक visual-style विकल्प।
-- v0.41: स्टोरीबोर्ड सीन संपादन और ऊपर/नीचे क्रम बदलना।
-- v0.42: कहानी के शब्दों से कुछ स्थान और समय के संकेत पहचानना (नियम-आधारित)।
-- v0.43: कैरेक्टर नाम/सीन असाइनमेंट की continuity जाँच।
-- v0.44: कैरेक्टर की भूमिका और स्थायी पहचान/कपड़ों का विवरण संपादित करना।
-- v0.45: स्टोरीबोर्ड में कैरेक्टर प्रोफाइल और रेफरेंस तस्वीर का प्रीव्यू।
-- v0.46: खाली पहचान विवरण और missing reference image की continuity जाँच।
-- v0.47: सीन के अंदर से कैरेक्टर प्रोफाइल संपादन।
-- v0.48: स्टोरीबोर्ड सीन में कैरेक्टर की रेफरेंस तस्वीर चुनने/बदलने का विकल्प; चयनित तस्वीर उसी कैरेक्टर प्रोफाइल में सेव होती है और स्टोरीबोर्ड फिर खुलता है। (कोड commit; build pending)
-- हाल के v0.39–v0.46 GitHub Actions builds सफल दिखे।
+## पूरा हुआ (कोड में)
+- v0.39 Flow-प्रेरित Home Studio और कहानी शुरू करने का UI।
+- v0.40 2D cartoon, 3D cartoon और realistic visual style चयन।
+- v0.41 storyboard scene edit और reorder।
+- v0.42 कुछ स्थान/समय संकेतों की rule-based पहचान।
+- v0.43 character name/scene assignment continuity audit।
+- v0.44 character role और permanent look/clothing profile edit।
+- v0.45 scene में character profile/reference image preview।
+- v0.46 missing look/reference image continuity warnings।
+- v0.47 scene से character profile edit।
+- v0.48 scene से character reference image choose/replace।
+- v0.49 scene से reference image remove; picker cancellation/launch failure पर pending state reset।
 
 ## अधूरा / आंशिक
-- कहानी को सीन में बाँटना और पात्र/डायलॉग/स्थान/समय निकालना सामान्य text rules पर आधारित है; यह पूर्ण AI story understanding नहीं है।
-- कैरेक्टर प्रोफाइल और reference image सेव/दिखते हैं; वे अभी AI-generated वीडियो में अपने-आप visual consistency लागू नहीं करते।
-- कैमरा, VFX, संगीत, transition और action suggestions योजना/टेक्स्ट स्तर पर हैं; वास्तविक सिनेमैटिक rendering नहीं।
-- MP4 export स्टोरीबोर्ड कार्ड/प्रीव्यू है, असली AI animation नहीं।
-- वॉइस स्टूडियो फोन के Text-to-Speech पर निर्भर है; रिकॉर्ड की गई हर पात्र की अपनी आवाज़/AI voice पूरी तरह उपलब्ध होने की पुष्टि नहीं।
-- v0.38 README कहता है कि यह नया scaffold है और पुराने v0.37 source का विकल्प नहीं; पुराने v0.37 ZIP की उपलब्धता/सभी पुराने मॉड्यूल का संरक्षण अभी पूरी तरह सत्यापित नहीं। मौजूदा branch में कई studio screens मौजूद हैं, लेकिन पुराने source से पूर्ण तुलना बाकी है।
+- Story-to-scenes parsing heuristic/rule-based है, पूर्ण AI story understanding नहीं।
+- Character reference image/profile सेव और preview होता है, पर AI video में automatic visual consistency नहीं लागू होती।
+- Camera/VFX/music/transition अभी planning/text स्तर पर; वास्तविक cinematic rendering नहीं।
+- MP4 export storyboard-card preview है, AI animated movie नहीं।
+- Voice studio phone TTS पर निर्भर; per-character recorded voice workflow पूर्ण नहीं।
+- v0.38 scaffold और पुराने v0.37 source के बीच पूर्ण feature parity audit बाकी है।
 
-## अभी नहीं हुआ / लक्ष्य से बाकी
-- वास्तविक text-to-video और image-to-video AI इंजन जोड़ना।
-- वास्तविक cartoon/3D/realistic animated video generation।
-- पात्रों की चेहरे/कपड़ों/आवाज़ की वास्तविक cross-scene consistency।
-- उपयोगकर्ता की अपनी रिकॉर्ड की हुई character voices और सही speaker-to-voice mapping।
-- वास्तविक VFX, camera animation, scene compositing, music/sound mixing और पूर्ण video timeline editor।
-- लंबी फिल्म का वास्तविक render/export और गुणवत्ता जाँच।
-- offline AI generation model को फोन पर चलाने की व्यवहार्यता/गुणवत्ता का परीक्षण; अभी वास्तविक AI generation उपलब्ध नहीं।
-- backup/restore, version history/rollback और project integrity/security की पूर्ण end-to-end जाँच।
-- Vivo Y16 पर install, permission, performance, storage, save/reopen और export परीक्षण।
-- अंतिम signed/release APK और अंतिम उपयोगकर्ता-परीक्षण।
+## अभी नहीं हुआ
+- वास्तविक text-to-video / image-to-video generation engine।
+- असली 2D/3D/realistic animated video rendering।
+- cross-scene face/clothes/voice consistency engine।
+- recorded voice capture और speaker-to-voice mapping।
+- वास्तविक VFX, animated camera, compositing, sound mixing और full timeline editor।
+- long-form movie render/export।
+- phone पर offline AI model feasibility/performance test।
+- backup/restore/version rollback/integrity security का पूर्ण end-to-end audit।
+- Vivo Y16 पर install, permissions, performance, save/reopen और export testing।
+- final signed release APK और user acceptance test।
 
 ## अगला काम
-1. v0.47 build result जाँचना; failure हो तो पहले ठीक करना।
-2. scene editor में character reference image को भी उसी सीन से बदलने/चुनने का सुरक्षित flow जोड़ना।
-3. उसके बाद storyboard continuity report को अधिक उपयोगी बनाना और project register अपडेट करना।
+1. v0.49 build result जाँचना; failure पर पहले fix करना।
+2. v0.48 और v0.49 build outcomes verify करके register में final status लिखना।
+3. फिर storyboard continuity report में reference-image missing/removed स्थिति को स्पष्ट और actionable बनाना।
 
-## नियम
-- हर बदलाव के बाद commit, build status, phone test status और बाकी काम अलग-अलग दर्ज होंगे।
-- CI build success को फोन टेस्ट या final APK readiness नहीं माना जाएगा।
-- कोई वास्तविक AI generation सुविधा जुड़ने और परीक्षण होने से पहले उसे उपलब्ध नहीं बताया जाएगा।
-- पुराना Sarathi AI प्रोजेक्ट इस काम के दायरे से बाहर है; उसमें कोई बदलाव नहीं करना।
+## काम के नियम
+- हर बदलाव के बाद commit, build, device test, blocker और next step अलग दर्ज होंगे।
+- CI success को phone test या final APK नहीं माना जाएगा।
+- वास्तविक AI generation जुड़ने और जाँचे जाने तक उसे उपलब्ध नहीं बताया जाएगा।
+- पुराना Sarathi AI प्रोजेक्ट इस दायरे से बाहर है; उसमें कोई बदलाव नहीं करना।
