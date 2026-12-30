@@ -154,3 +154,10 @@
 - Documentation: `docs/V0.68_CHARACTER_EYEBROW_STYLE_CUES_HI.md`.
 - Android workflow में v0.68 branch शामिल।
 - CI build/APK artifact अभी सत्यापित नहीं; Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
+
+
+## v0.68 — CI और APK सत्यापन अपडेट (30 दिसंबर 2026)
+- CI run 52710198614 सफल; build और APK upload दोनों सफल।
+- Artifact ID: 18223557711; ZIP आकार 914,863 bytes; ZIP integrity test PASS।
+- ZIP में app-debug.apk मौजूद है; आकार 922,572 bytes; SHA256: 0e1fb4930ddceeb8472ac3b5ab55abe87483ab7f9ae34a7bc702e1ab2e5229fe.
+- यह CI build और ZIP/APK file verification है; Vivo Y16 पर install/व्यवहार परीक्षण अभी बाकी है। ऐप final release नहीं है।
