@@ -555,3 +555,14 @@
 - Artifact ID `18227826624`; ZIP आकार 932,041 bytes; ZIP SHA256 `05351c0fa4fbd79c4247e20a7d1624130dda4cbe9424a6691a26180921808c7e`।
 - ZIP integrity test PASS; इसमें `app-debug.apk` 939,824 bytes मौजूद है।
 - यह CI build और archive verification है। Vivo Y16 पर install, वास्तविक MP4 export, playback, progress accuracy और performance परीक्षण अभी बाकी हैं। ऐप final release नहीं है।
+
+
+## v0.87 — MP4 export रद्द करने का विकल्प (30 दिसंबर 2026)
+
+- Branch: `v0.87-cancel-mp4-export`, v0.86 से।
+- Export progress dialog में “रद्द करें” बटन जोड़ा; cancellation flag को exporter तक भेजा जाता है।
+- Exporter frame loop और encoder finalize loop में cancellation जाँचता है।
+- रद्द होने पर cleanup path codec/muxer release करता है और अधूरी output URI/file हटाने की कोशिश करता है।
+- Source changes और documentation commit किए गए; CI build/APK verification अभी लंबित है।
+- Vivo Y16 पर cancellation, cleanup, normal MP4 export, playback और performance परीक्षण बाकी हैं। यह final release नहीं है।
+- विस्तृत विवरण: `docs/V0.87_CANCEL_MP4_EXPORT_HI.md`।
