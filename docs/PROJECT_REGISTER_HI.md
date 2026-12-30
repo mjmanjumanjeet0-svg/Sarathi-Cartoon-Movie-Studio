@@ -6,10 +6,10 @@
 
 | संस्करण | काम | स्थिति |
 |---|---|---|
-| v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना; डायलॉग स्पीकरों को भी शामिल करना | कोड और workflow commit; CI build जारी |
+| v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना; डायलॉग स्पीकरों को भी शामिल करना | कोड और workflow commit; CI build सफल (runs 52693925980, 52693936924, 52693993064); artifacts 18216388226, 18217351135 और 18216513370 उपलब्ध |
 |---|---|---|
 | v0.56 | expression preview parameter जोड़ना/जोड़कर build | GitHub Actions build सफल; artifact ID 18215784054 |
-| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | दो CI runs सफल; APK artifact ID 18217272271, 904,314 bytes; तीसरा register-only run अभी in progress |
+| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | दो CI runs सफल; APK artifact ID 18217272271, 904,314 bytes; तीसरा register-only run भी सफल |
 | v0.58 | हर पात्र के लिए अलग expression controls | कोड, workflow और हिंदी दस्तावेज़ commit; दो CI runs सफल; artifacts 18216403158 और 18217151942 उपलब्ध |
 
 ## v0.59 में जोड़ा गया
@@ -53,12 +53,12 @@
 
 - Branch: `v0.59-assigned-character-preview`.
 - ScenePreviewView, MainActivity और workflow के बदलाव commit किए गए।
-- CI build trigger/परिणाम अभी सत्यापित करना बाकी है।
-- फोन परीक्षण अभी नहीं हुआ।
+- CI runs 52693925980, 52693936924 और 52693993064 सफल।
+- APK artifacts 18216388226 (906,876 bytes), 18217351135 (906,875 bytes) और 18216513370 (906,871 bytes) उपलब्ध; ये artifact ZIP के आकार हैं।
+- Vivo Y16 पर फोन परीक्षण अभी नहीं हुआ; APK को अंतिम रिलीज़ नहीं माना गया है।
 
 ## अगला कदम
 
-1. v0.59 CI build का परिणाम जाँचना और build error हो तो ठीक करना।
-2. सफल build के APK artifact को verify करना।
-3. बिना डायलॉग वाले सीन और तीन पात्रों तक के preview व्यवहार की समीक्षा करना।
-4. बाद में Vivo Y16 पर वास्तविक परीक्षण करना।
+1. v0.59 के कोड की समीक्षा करना, विशेषकर तीन पात्रों की सीमा और dialogue speaker priority।
+2. preview के UI और export व्यवहार को जाँचना।
+3. बाद में Vivo Y16 पर वास्तविक परीक्षण करना।
