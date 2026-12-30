@@ -1148,7 +1148,7 @@ class MainActivity : Activity() {
                         setTitle("MP4 वीडियो बन रहा है")
                         setMessage("फ्रेम तैयार हो रहे हैं…")
                         setProgressStyle(ProgressDialog.STYLE_HORIZONTAL)
-                        max = totalFrames
+                        max = 1000
                         progress = 0
                         setCancelable(false)
                         show()
@@ -1160,8 +1160,7 @@ class MainActivity : Activity() {
                         { completed, total ->
                             runOnUiThread {
                                 if (progressDialog.isShowing) {
-                                    progressDialog.max = total.coerceAtLeast(1)
-                                    progressDialog.progress = completed
+                                    progressDialog.progress = ((completed.toLong() * 1000L) / total.coerceAtLeast(1).toLong()).toInt().coerceIn(0, 1000)
                                     progressDialog.setMessage("फ्रेम: $completed / $total")
                                 }
                             }
