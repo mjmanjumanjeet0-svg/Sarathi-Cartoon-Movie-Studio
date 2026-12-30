@@ -620,12 +620,12 @@ class MainActivity : Activity() {
             val name = field("कैरेक्टर का नाम")
             val role = field("भूमिका (हीरो, दोस्त, विलेन आदि)")
             val look = field("दिखावट/पहचान (जैसे बाल, चेहरा, कद)", "", 3)
-            val wardrobe = field("स्थायी कपड़े/पोशाक", "", 2)
+            val wardrobe = field("स्थायी कपड़े/पोशाक (शर्ट/कुर्ता/फ्रॉक/जैकेट)", "", 2)
             val palette = field("मुख्य रंग (जैसे नीला, पीला)", "", 2)
             val rules = field("निरंतरता नियम (क्या नहीं बदलना चाहिए?)", "", 2)
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(20, 4, 20, 4)
-                addView(name); addView(role); addView(look); addView(wardrobe); addView(palette); addView(rules)
+                addView(name); addView(role); addView(look); addView(label("पोशाक के लिए: शर्ट, कुर्ता, फ्रॉक या जैकेट लिख सकते हैं।", 12f)); addView(wardrobe); addView(palette); addView(rules)
             }
             AlertDialog.Builder(this).setTitle("नया कैरेक्टर").setView(box)
                 .setNegativeButton("रद्द", null)
@@ -1358,7 +1358,7 @@ class MainActivity : Activity() {
                     val character = savedCharacters.optJSONObject(characterIndex) ?: continue
                     if (character.optString("name").trim() == wantedName) {
                         perCharacterPalettes[wantedName] = character.optString("colorPalette").orEmpty()
-                        perCharacterLooks[wantedName] = character.optString("look").orEmpty()
+                        perCharacterLooks[wantedName] = listOf(character.optString("look"), character.optString("wardrobe")).filter { it.isNotBlank() }.joinToString(" ")
                         break
                     }
                 }
