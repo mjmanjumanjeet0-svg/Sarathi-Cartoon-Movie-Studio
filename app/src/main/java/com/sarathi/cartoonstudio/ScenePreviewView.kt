@@ -636,12 +636,29 @@ class ScenePreviewView(
         val text = description.lowercase()
         fun has(vararg words: String) = words.any { text.contains(it) }
         if (has("पेड़", "पेड़", "वृक्ष", "tree")) {
+            // Gentle wind sway: rotate the complete tree around its trunk base.
+            val sway = if (playing) sin(frame * 0.045f) * 3.5f else 0f
+            c.save()
+            c.rotate(sway, 578f, hh - 42f)
             paint.color = Color.rgb(112, 76, 48)
             c.drawRoundRect(RectF(570f, hh - 190f, 586f, hh - 42f), 5f, 5f, paint)
             paint.color = Color.rgb(56, 135, 76)
             c.drawCircle(578f, hh - 210f, 42f, paint)
             c.drawCircle(550f, hh - 185f, 29f, paint)
             c.drawCircle(607f, hh - 183f, 30f, paint)
+            c.restore()
+        }
+        if (has("हवा", "हवा चल", "तेज हवा", "पवन", "wind", "breeze", "windy")) {
+            // Small moving wind strokes make the cue visible without heavy effects.
+            paint.color = Color.argb(150, 235, 245, 250)
+            paint.strokeWidth = 2.2f
+            val drift = if (playing) (frame * 2.2f) % 700f else 0f
+            for (i in 0..3) {
+                val x = ((i * 175f + drift) % 700f) - 55f
+                val y = 150f + i * 42f
+                c.drawLine(x, y, x + 38f, y - 5f, paint)
+                c.drawLine(x + 38f, y - 5f, x + 52f, y - 2f, paint)
+            }
         }
         if (has("पहाड़", "पहाड़", "पर्वत", "mountain")) {
             paint.color = Color.rgb(116, 132, 145)
