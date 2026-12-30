@@ -471,3 +471,11 @@
 - Source commit: `e0ddc808eadfa0e22197294026365fd24d6a84bc`; docs commit: `1c7a228f80711c781611825dd3916baef0464737`.
 - इस नए बदलाव का CI build अभी लंबित है; सफल v0.83 artifact 18225029204 पुराने exporter बदलाव से पहले का है और इसे इस integration का प्रमाण नहीं माना जाएगा।
 - Vivo Y16 पर export-duration और playback परीक्षण बाकी हैं।
+
+
+## v0.83 — MP4 duration integration build fix (30 दिसंबर 2026)
+
+- पहले CI run `52716933915` में Kotlin compile failure आया: `Scene` constructor को `durationSeconds` नहीं दिया गया था; इसलिए उस run में APK बना/अपलोड नहीं हुआ।
+- सुधार commit `a5145b235b8e4017a4cde250f11d22ac4cb72557`: scene JSON से `durationSeconds` पढ़कर 1–30 सेकंड clamp किया; पुराने प्रोजेक्ट में default 4 सेकंड। प्रत्येक scene के लिए frame count अब चुनी अवधि × 24 FPS है।
+- सुधार के बाद नया CI run स्वतः शुरू होना चाहिए; उसकी build और artifact जाँच अभी लंबित है।
+- Vivo Y16 पर वास्तविक export/playback जाँच बाकी है; final release नहीं।
