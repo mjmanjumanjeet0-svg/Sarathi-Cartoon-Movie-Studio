@@ -54,6 +54,14 @@ class MainActivity : Activity() {
                 }
                 return
             }
+            if (!ReferenceImageUriPolicy.isSupported(uri.toString())) {
+                if (requestCode == characterImageRequest) {
+                    pendingCharacterIndex = -1
+                    returnToStoryboardAfterCharacterImage = false
+                }
+                Toast.makeText(this, "यह तस्वीर लिंक समर्थित नहीं है। फ़ाइल ऐप से दूसरी तस्वीर चुनें।", Toast.LENGTH_LONG).show()
+                return
+            }
             val grantedFlags = data.flags
             if (!ReferenceImageGrantPolicy.canPersistRead(grantedFlags)) {
                 if (requestCode == characterImageRequest) {
