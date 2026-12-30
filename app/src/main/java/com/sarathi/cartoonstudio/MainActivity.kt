@@ -126,7 +126,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("✦ सारथी स्टूडियो", "AI फिल्म निर्माण • संस्करण 0.51.0")
+        base("✦ सारथी स्टूडियो", "AI फिल्म निर्माण • संस्करण 0.52.0")
         currentContent.addView(label("आप क्या बनाना चाहते हैं?", 21f))
         currentContent.addView(label("अपनी कहानी लिखें। सारथी उसे सीन, किरदार और फिल्म की योजना में व्यवस्थित करने में मदद करेगा।", 15f))
 
@@ -615,8 +615,11 @@ class MainActivity : Activity() {
                             .show()
                     }
                 })
-                container.addView(label("रेफरेंस तस्वीर: $wanted", 12f))
                 val referenceBitmap = loadCharacterReferenceBitmap(uriText)
+                container.addView(label(
+                    ReferenceImageStatus.describe(hasReferenceUri = true, isReadable = referenceBitmap != null),
+                    12f
+                ))
                 if (referenceBitmap != null) {
                     container.addView(ImageView(this).apply {
                         setImageBitmap(referenceBitmap)
@@ -625,10 +628,13 @@ class MainActivity : Activity() {
                         scaleType = ImageView.ScaleType.FIT_CENTER
                     }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(8, 2, 8, 8) })
                 } else {
-                    container.addView(label("⚠ $wanted की रेफरेंस तस्वीर खुल नहीं सकी। फाइल हट गई हो सकती है या पढ़ने की अनुमति नहीं है। नीचे दिए बटन से तस्वीर दोबारा चुनें।", 12f))
+                    container.addView(label("⚠ $wanted की तस्वीर नहीं खुल रही। फाइल हट गई हो सकती है या पढ़ने की अनुमति नहीं है। ऊपर दिए बटन से तस्वीर दोबारा चुनें, या तस्वीर हटाएँ।", 12f))
                 }
             } else {
-                container.addView(label("रेफरेंस तस्वीर अभी नहीं जोड़ी गई।", 12f))
+                container.addView(label(
+                    ReferenceImageStatus.describe(hasReferenceUri = false, isReadable = false),
+                    12f
+                ))
             }
         }
     }
