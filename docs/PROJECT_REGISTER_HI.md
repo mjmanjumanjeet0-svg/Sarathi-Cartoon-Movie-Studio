@@ -490,3 +490,13 @@
 - यह CI build और ZIP/APK file verification है। Vivo Y16 पर install, अलग-अलग duration के साथ वास्तविक MP4 export, playback और performance परीक्षण बाकी हैं।
 - ऐप final release नहीं है; यह procedural 2D exporter है, वास्तविक generative AI/Google Flow जैसी video generation नहीं।
 - विस्तृत रिकॉर्ड: `docs/V0.83_MP4_DURATION_BUILD_VERIFICATION_HI.md`।
+
+
+## v0.84 — MP4 export preflight summary (30 दिसंबर 2026)
+
+- Branch: `v0.84-export-preflight-summary`.
+- MP4 export शुरू करने से पहले confirmation dialog में scene count, total duration, estimated frame count at 24 FPS और 1280×720 output दिखाने का UI जोड़ा।
+- खाली storyboard पर export शुरू करने के बजाय संदेश दिखता है। लंबी export के समय और storage की जरूरत के बारे में चेतावनी दी जाती है।
+- यह केवल export से पहले की जानकारी है; वास्तविक MP4 render success या फोन performance का परीक्षण नहीं।
+- Documentation: `docs/V0.84_EXPORT_PREFLIGHT_SUMMARY_HI.md`.
+- CI build/APK verification अभी लंबित; Vivo Y16 पर install/export परीक्षण नहीं हुआ। ऐप final release नहीं है।
