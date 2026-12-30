@@ -182,3 +182,13 @@
 - v0.69 CI run 52710624217 सफल; artifact 18223118426, ZIP 915,734 bytes; ZIP integrity PASS; app-debug.apk 923,464 bytes; APK SHA256 `3cd47e7f4857d5e1d004cea0ed175263bc05a76b87d5a65b4a4b7906dbba1736`।
 - Vivo Y16 पर install/व्यवहार परीक्षण नहीं हुआ।
 - यह procedural 2D vector preview है, generative AI नहीं।
+
+
+## v0.71 — पात्रों की त्वचा के रंग के विकल्प (कोड/दस्तावेज़ जोड़े; CI लंबित)
+- Branch: `v0.71-character-skin-tone-cues`.
+- saved look से हल्की, गेहुँआ और सांवली त्वचा के सीमित हिंदी/अंग्रेज़ी cues; default मौजूदा रंग है।
+- Character editor में उदाहरण hint जोड़ा।
+- Documentation: `docs/V0.71_CHARACTER_SKIN_TONE_CUES_HI.md`.
+- Workflow में v0.71 branch शामिल।
+- CI/APK सत्यापन और Vivo Y16 परीक्षण लंबित।
+- यह केवल procedural 2D character design है; किसी व्यक्ति की त्वचा का अनुमान या generative AI नहीं।
