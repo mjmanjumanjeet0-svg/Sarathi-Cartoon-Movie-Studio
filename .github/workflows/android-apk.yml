@@ -1,4 +1,9 @@
 name: Build Sarathi Cartoon Movie Studio APK
+
+# Keep only the newest CI run for this branch; avoid piling up emulator jobs.
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
 on:
   workflow_dispatch:
   push:
