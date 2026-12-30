@@ -1409,10 +1409,15 @@ class MainActivity : Activity() {
         }.toSet()
         val counts = linkedMapOf<String, Int>()
         val issues = mutableListOf<String>()
+        val missingReferenceByCharacter = linkedMapOf<String, Int>()
+        var scenesWithoutCharacters = 0
         for (i in 0 until scenes.length()) {
             val scene = scenes.optJSONObject(i) ?: continue
             val assigned = scene.optJSONArray("characterNames") ?: JSONArray()
-            if (assigned.length() == 0) issues.add("सीन ${i + 1}: कोई कैरेक्टर तय नहीं है।")
+            if (assigned.length() == 0) {
+                scenesWithoutCharacters++
+                issues.add("सीन ${i + 1}: कोई कैरेक्टर तय नहीं है।")
+            }
             for (j in 0 until assigned.length()) {
                 val name = assigned.optString(j).trim()
                 if (name.isBlank()) continue
@@ -1432,7 +1437,8 @@ class MainActivity : Activity() {
                         issues.add("सीन ${i + 1}: '$name' की स्थायी पहचान/कपड़ों का विवरण खाली है।")
                     }
                     if (profile != null && profile.optString("referenceImageUri").isBlank()) {
-                        issues.add("सीन ${i + 1}: '$name' की रेफरेंस तस्वीर नहीं जोड़ी गई है।")
+                        missingReferenceByCharacter[name] = (missingReferenceByCharacter[name] ?: 0) + 1
+                        issues.add("सीन ${i + 1}: '$name' की रेफरेंस तस्वीर मौजूद नहीं है। तस्वीर हटाई गई हो सकती है या अभी जोड़ी नहीं गई है।")
                     }
                 }
             }
@@ -1447,6 +1453,12 @@ class MainActivity : Activity() {
         val report = StringBuilder("कैरेक्टर उपस्थिति:\\n")
         if (counts.isEmpty()) report.append("अभी सीन में कैरेक्टर असाइन नहीं हैं।\\n")
         counts.forEach { (name, count) -> report.append("• ").append(name).append(": ").append(count).append(" सीन\\n") }
+        report.append("\\nरेफरेंस तस्वीर की स्थिति:\\n")
+        if (missingReferenceByCharacter.isEmpty()) report.append("सभी असाइन किए गए और पहचाने गए कैरेक्टर के लिए तस्वीर का URI सेव है।\\n")
+        else missingReferenceByCharacter.forEach { (name, count) ->
+            report.append("• ").append(name).append(": ").append(count).append(" सीन में तस्वीर नहीं है।\\n")
+        }
+        report.append("बिना कैरेक्टर वाले सीन: ").append(scenesWithoutCharacters).append("\\n")
         report.append("\\nजाँच परिणाम:\\n")
         if (issues.isEmpty()) report.append("इस जाँच में कोई स्पष्ट नाम/असाइनमेंट समस्या नहीं मिली।")
         else issues.take(30).forEach { report.append("• ").append(it).append("\\n") }
