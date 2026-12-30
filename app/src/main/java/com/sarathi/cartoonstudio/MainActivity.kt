@@ -1114,17 +1114,37 @@ class MainActivity : Activity() {
         }
         button("🎞️ स्टोरीबोर्ड से MP4 वीडियो बनाएँ") {
             val snapshot = JSONArray(scenes.toString())
-            Toast.makeText(this, "वीडियो बन रहा है… कृपया ऐप खुला रखें।", Toast.LENGTH_LONG).show()
-            StoryboardVideoExporter.export(this, snapshot, JSONArray(p.optJSONArray("characters")?.toString() ?: "[]")) { result, error ->
-                runOnUiThread {
-                    if (result != null) {
-                        val saved = result.uri?.toString() ?: result.file?.absolutePath.orEmpty()
-                        Toast.makeText(this, "MP4 वीडियो सेव हो गया: " + saved, Toast.LENGTH_LONG).show()
-                    } else {
-                        Toast.makeText(this, error ?: "वीडियो नहीं बन सका।", Toast.LENGTH_LONG).show()
+            var totalDurationSeconds = 0
+            for (sceneIndex in 0 until snapshot.length()) {
+                val scene = snapshot.optJSONObject(sceneIndex) ?: continue
+                totalDurationSeconds += scene.optInt("durationSeconds", 4).coerceIn(1, 30)
+            }
+            if (snapshot.length() == 0 || totalDurationSeconds == 0) {
+                Toast.makeText(this, "पहले कम-से-कम एक सीन जोड़ें।", Toast.LENGTH_LONG).show()
+                return@button
+            }
+            val totalFrames = totalDurationSeconds * 24
+            val minutes = totalDurationSeconds / 60
+            val seconds = totalDurationSeconds % 60
+            val estimate = "एक्सपोर्ट से पहले जाँच\n\nसीन: ${snapshot.length()}\nवीडियो अवधि: ${minutes} मिनट ${seconds} सेकंड\nकुल फ्रेम: ${totalFrames}\nगुणवत्ता: 1280 × 720, 24 FPS\n\nवीडियो बनने में कम-से-कम वीडियो की अवधि जितना समय लग सकता है। लंबे प्रोजेक्ट में अधिक समय और फोन की खाली जगह चाहिए। ऐप खुला रखें।"
+            AlertDialog.Builder(this)
+                .setTitle("MP4 एक्सपोर्ट की पुष्टि")
+                .setMessage(estimate)
+                .setNegativeButton("अभी नहीं", null)
+                .setPositiveButton("वीडियो बनाएँ") { _, _ ->
+                    Toast.makeText(this, "वीडियो बन रहा है… कृपया ऐप खुला रखें।", Toast.LENGTH_LONG).show()
+                    StoryboardVideoExporter.export(this, snapshot, JSONArray(p.optJSONArray("characters")?.toString() ?: "[]")) { result, error ->
+                        runOnUiThread {
+                            if (result != null) {
+                                val saved = result.uri?.toString() ?: result.file?.absolutePath.orEmpty()
+                                Toast.makeText(this, "MP4 वीडियो सेव हो गया: " + saved, Toast.LENGTH_LONG).show()
+                            } else {
+                                Toast.makeText(this, error ?: "वीडियो नहीं बन सका।", Toast.LENGTH_LONG).show()
+                            }
+                        }
                     }
                 }
-            }
+                .show()
         }
         button("वापस") { showProject(p) }
     }
