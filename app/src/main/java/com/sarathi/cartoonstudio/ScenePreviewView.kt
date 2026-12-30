@@ -166,6 +166,17 @@ class ScenePreviewView(
         listOf("गुस्सा", "क्रोध", "नाराज", "angry", "anger", "furious").any { text.contains(it, true) } -> "angry"
         else -> "neutral"
     }
+
+    private fun drawPerson(
+        c: Canvas,
+        x: Float,
+        floor: Float,
+        bob: Float,
+        phase: Float,
+        action: String,
+        speaking: Boolean,
+        expression: String = "neutral"
+    ) {
         val seated = action == "sit"
         val bodyTop = if (seated) floor - 82f else floor - 95f - bob
         val headY = if (seated) floor - 100f else floor - 112f - bob
