@@ -244,3 +244,12 @@
 - Vivo Y16 पर install/व्यवहार परीक्षण अभी नहीं हुआ; यह final release नहीं है।
 - अन्य editor-hint और documentation commits के CI runs `52712098307` और `52712104818` भी सफल हैं।
 - नवीनतम register commit का CI run `52712162293` अभी चल रहा है; उसका परिणाम और artifact अलग से जाँचना बाकी है।
+
+
+## v0.73 — नवीनतम CI build की पुष्टि (30 दिसंबर 2026)
+
+- CI run `52712162293` पूर्ण और सफल; सभी build/upload/post steps सफल।
+- Artifact ID: `18224802626`; ZIP आकार 921,860 bytes; ZIP SHA256 `79f8b4290d151f9010f271f6b7cfd5fa7063d79db4ef4d078e25223a482d5129`।
+- ZIP डाउनलोड करके integrity जाँची: PASS; `app-debug.apk` 929,576 bytes।
+- यह build backpack सहित v0.73 source और register update से पहले वाले source commit पर बना है; बाद का register-only दस्तावेज़ commit code नहीं बदलता।
+- Vivo Y16 पर install/व्यवहार परीक्षण बाकी है। ऐप final release नहीं है।
