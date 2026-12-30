@@ -107,7 +107,7 @@ class MainActivity : Activity() {
         }
 
     private fun showHome() {
-        base("✦ सारथी स्टूडियो", "AI फिल्म निर्माण • संस्करण 0.39.0")
+        base("✦ सारथी स्टूडियो", "AI फिल्म निर्माण • संस्करण 0.47.0")
         currentContent.addView(label("आप क्या बनाना चाहते हैं?", 21f))
         currentContent.addView(label("अपनी कहानी लिखें। सारथी उसे सीन, किरदार और फिल्म की योजना में व्यवस्थित करने में मदद करेगा।", 15f))
 
