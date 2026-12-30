@@ -6,14 +6,14 @@
 
 | संस्करण | काम | स्थिति |
 |---|---|---|
-| v0.65 | saved look से मूंछ/दाढ़ी के साधारण vector cues | कोड और workflow commit; CI परिणाम प्रतीक्षित |\n| v0.64 | saved look के रंग शब्द से टोपी का रंग | CI build सफल; run 52708640650; artifact 18222978783, ZIP 911,740 bytes; app-debug.apk 919,456 bytes; SHA256 9592ef8964f942e43d91368528959f6eee74c1cdb24cee63967c0d2fa4fb80b8 |
+| v0.65 | saved look से मूंछ/दाढ़ी के साधारण vector cues | CI run 52708962053 सफल; artifact 18223975625; ZIP 912,337 bytes; app-debug.apk 920,060 bytes; SHA256 a82c003891e6b219f1240ebca7ef52a536de5c79d913ecd9fc07a7744926d20a |\n| v0.64 | saved look के रंग शब्द से टोपी का रंग | CI build सफल; run 52708640650; artifact 18222978783, ZIP 911,740 bytes; app-debug.apk 919,456 bytes; SHA256 9592ef8964f942e43d91368528959f6eee74c1cdb24cee63967c0d2fa4fb80b8 |
 | v0.63 | saved look text से साधारण टोपी/चश्मा cues | CI build सफल; run 52708530541; artifact 18223925119, ZIP 911,152 bytes; app-debug.apk 918,852 bytes |
 | v0.62 | पात्र के saved look विवरण से बालों का रंग; कपड़ों का रंग v0.61 palette से अलग | CI build सफल; run 52708212728; artifact 18222353185, ZIP 910,410 bytes; ZIP में app-debug.apk 918,128 bytes |
 | v0.61 | सेव किए गए प्रति-पात्र रंग पैलेट को 2D सीन प्रीव्यू में लागू करना | दो CI builds सफल; run 52694755262 का artifact 18217915636 (909,583 bytes ZIP), run 52694759715 का artifact 18216974190 (909,584 bytes ZIP) |
 | v0.60 | तीन-पात्र सीमा में पहले डायलॉग स्पीकर दिखाना; डायलॉग में मौजूद लेकिन assigned न किए गए पात्रों के expression controls और reference preview जोड़ना | CI build सफल; run 52694447347; artifact 18217251656, 908,271 bytes ZIP |
 | v0.59 | असाइन किए गए पात्रों को बिना डायलॉग वाले सीन प्रीव्यू में भी दिखाना | CI builds सफल; artifacts 18216388226, 18217351135 और 18216513370 |
 
-## v0.65 में जोड़ा गया\n\n- saved look में मूंछ/moustache/mustache शब्द से साधारण vector मूंछ।\n- saved look में दाढ़ी/beard शब्द से साधारण vector दाढ़ी।\n- CI build और APK जाँच प्रतीक्षित; Vivo Y16 पर परीक्षण नहीं हुआ।\n\n## v0.64 में जोड़ा गया
+## v0.65 में जोड़ा गया\n\n- saved look में मूंछ/moustache/mustache शब्द से साधारण vector मूंछ।\n- saved look में दाढ़ी/beard शब्द से साधारण vector दाढ़ी।\n- CI run 52708962053 सफल; artifact ZIP 912,337 bytes; ZIP integrity PASS; `app-debug.apk` 920,060 bytes; SHA256 `a82c003891e6b219f1240ebca7ef52a536de5c79d913ecd9fc07a7744926d20a`।\n- Vivo Y16 पर परीक्षण नहीं हुआ।\n\n## v0.64 में जोड़ा गया
 
 - saved look में रंग शब्द से टोपी का रंग चुना जाता है; अज्ञात रंग पर गहरा default।
 - CI run 52708640650 सफल; artifact ZIP डाउनलोड और सूची जाँची; `app-debug.apk` 919,456 bytes; SHA256 `9592ef8964f942e43d91368528959f6eee74c1cdb24cee63967c0d2fa4fb80b8`।
@@ -68,7 +68,7 @@
 - v0.56: CI build सफल; artifact 18215784054 (904,195 bytes)।
 - Vivo Y16 पर फोन परीक्षण अभी तक नहीं हुआ। CI success को phone test या feature quality test नहीं माना जाएगा।
 
-## v0.65 build\n\n- Branch: `v0.65-character-face-style-cues`.\n- ScenePreviewView में saved look से मूंछ और दाढ़ी के cues जोड़े गए।\n- Workflow में v0.65 branch शामिल।\n- CI परिणाम प्रतीक्षित; Vivo Y16 पर परीक्षण नहीं हुआ।\n\n## v0.64 build
+## v0.65 build\n\n- Branch: `v0.65-character-face-style-cues`.\n- ScenePreviewView में saved look से मूंछ और दाढ़ी के cues जोड़े गए।\n- Workflow में v0.65 branch शामिल।\n- CI run 52708962053 सफल; artifact 18223975625 डाउनलोड और ZIP integrity जाँची; `app-debug.apk` 920,060 bytes।\n- Vivo Y16 पर परीक्षण नहीं हुआ।\n\n## v0.64 build
 
 - Branch: `v0.64-accessory-color-controls`.
 - ScenePreviewView में accessoryColorFor() जोड़ा; saved look text से टोपी का रंग चुना जाता है।
