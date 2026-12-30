@@ -481,6 +481,22 @@ class MainActivity : Activity() {
                 if (candidate.optString("name").trim() == wanted) { match = candidate; break }
             }
             container.addView(label("कैरेक्टर: $wanted", 13f))
+            val expressionMap = scene.optJSONObject("characterExpressions") ?: JSONObject().also { scene.put("characterExpressions", it) }
+            val selectedExpression = expressionMap.optString(wanted).ifBlank { "auto" }
+            container.addView(label("इस पात्र का चेहरा: " + when (selectedExpression) {
+                "happy" -> "खुश"; "sad" -> "उदास"; "surprised" -> "हैरान"; "angry" -> "गुस्सा"; else -> "ऑटो"
+            }, 12f))
+            fun setCharacterExpression(value: String) {
+                val updated = scene.optJSONObject("characterExpressions") ?: JSONObject().also { scene.put("characterExpressions", it) }
+                if (value == "auto") updated.remove(wanted) else updated.put(wanted, value)
+                saveProjects()
+                showStoryboard()
+            }
+            button("😊 $wanted — खुश") { setCharacterExpression("happy") }
+            button("😢 $wanted — उदास") { setCharacterExpression("sad") }
+            button("😮 $wanted — हैरान") { setCharacterExpression("surprised") }
+            button("😠 $wanted — गुस्सा") { setCharacterExpression("angry") }
+            button("ऑटो भाव — $wanted") { setCharacterExpression("auto") }
             val lookNote = appearanceNotes.optString(wanted).trim()
             if (lookNote.isNotBlank()) container.addView(label("इस सीन का पहचान नोट: $lookNote", 12f))
             match?.let { saved ->
