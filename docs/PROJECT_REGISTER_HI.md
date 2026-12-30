@@ -372,3 +372,14 @@
 - नवीनतम artifact ID: `18225712179`; artifact ZIP 925,965 bytes; ZIP SHA256 `d9a61ade04cfca504484f413cca7f823d87aa7ae1e7171db91f9a2d2b36e53b0`।
 - ZIP integrity test PASS; `app-debug.apk` 933,732 bytes; APK SHA256 `2d6d6489827c575319fcb97dbcde413275a010c5be50300b72679fb0e9f4624d`।
 - Build और APK archive सत्यापित हैं; Vivo Y16 पर install/playback/export/performance परीक्षण अभी नहीं हुआ। यह final release नहीं है।
+
+
+### v0.79 — हवा और पेड़ की हल्की गति (कोड जोड़ा; CI लंबित)
+
+- Branch: `v0.79-wind-tree-motion-cues`, v0.78 से।
+- पेड़/tree cue मिलने पर पेड़ को trunk base के आसपास हल्का sway animation दिया।
+- हवा/wind/breeze/windy cue मिलने पर चलती हवा की हल्की रेखाएँ जोड़ीं।
+- Preview pause होने पर animation स्थिर रहती है; चलने पर frame के साथ गति होती है।
+- Documentation: `docs/V0.79_WIND_TREE_MOTION_CUES_HI.md`; Android workflow में v0.79 branch शामिल।
+- CI build/APK अभी लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+- यह procedural 2D animation है, वास्तविक wind simulation या generative AI नहीं।
