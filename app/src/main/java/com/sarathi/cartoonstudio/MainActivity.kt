@@ -607,6 +607,7 @@ class MainActivity : Activity() {
                             .setMessage("$wanted की सेव की हुई रेफरेंस तस्वीर हट जाएगी।")
                             .setNegativeButton("रद्द", null)
                             .setPositiveButton("हटाएँ") { _, _ ->
+                                releaseCharacterReferencePermission(uriText)
                                 character.remove("referenceImageUri")
                                 saveProjects()
                                 showStoryboard()
@@ -629,6 +630,19 @@ class MainActivity : Activity() {
             } else {
                 container.addView(label("रेफरेंस तस्वीर अभी नहीं जोड़ी गई।", 12f))
             }
+        }
+    }
+
+    private fun releaseCharacterReferencePermission(uriText: String) {
+        try {
+            contentResolver.releasePersistableUriPermission(
+                Uri.parse(uriText),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+            )
+        } catch (_: SecurityException) {
+            // The grant may already have been revoked; removing the saved reference must still work.
+        } catch (_: Exception) {
+            // A stale or malformed URI must not block removal from the project.
         }
     }
 
