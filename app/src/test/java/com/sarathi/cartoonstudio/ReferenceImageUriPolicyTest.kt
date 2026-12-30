@@ -24,6 +24,8 @@ class ReferenceImageUriPolicyTest {
     @Test fun rejectsEmptyOrMalformedUri() {
         assertFalse(ReferenceImageUriPolicy.isSupported(""))
         assertFalse(ReferenceImageUriPolicy.isSupported("content://"))
+        assertFalse(ReferenceImageUriPolicy.isSupported("content:///path/photo.jpg"))
+        assertFalse(ReferenceImageUriPolicy.isSupported("content://   /path"))
         assertFalse(ReferenceImageUriPolicy.isSupported("   "))
     }
 }
