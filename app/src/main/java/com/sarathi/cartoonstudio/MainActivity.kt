@@ -639,10 +639,7 @@ class MainActivity : Activity() {
             val boundsStream = contentResolver.openInputStream(uri) ?: return null
             boundsStream.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-            var sampleSize = 1
-            while (bounds.outWidth / sampleSize > 1200 || bounds.outHeight / sampleSize > 1200) {
-                sampleSize *= 2
-            }
+            val sampleSize = ReferenceImageSizing.sampleSize(bounds.outWidth, bounds.outHeight)
             val options = android.graphics.BitmapFactory.Options().apply { inSampleSize = sampleSize }
             contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, options) }
         } catch (_: SecurityException) {
