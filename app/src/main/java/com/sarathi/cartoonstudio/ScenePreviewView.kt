@@ -261,6 +261,23 @@ class ScenePreviewView(
             c.drawLine(x - 9f, bodyTop + 66f, x - 15f - legSwing, floor, paint)
             c.drawLine(x + 9f, bodyTop + 66f, x + 15f + legSwing, floor, paint)
         }
+        // Small backpack cue, drawn behind the torso when requested in the saved look.
+        val bagText = lookDetails.lowercase()
+        val hasBag = listOf("बैग", "स्कूल बैग", "पीठ पर बैग", "backpack", "school bag").any { bagText.contains(it) }
+        if (hasBag) {
+            paint.color = when {
+                listOf("लाल बैग", "red bag").any { bagText.contains(it) } -> Color.rgb(175, 55, 48)
+                listOf("नीला बैग", "blue bag").any { bagText.contains(it) } -> Color.rgb(45, 85, 160)
+                listOf("हरा बैग", "green bag").any { bagText.contains(it) } -> Color.rgb(50, 125, 75)
+                else -> Color.rgb(105, 75, 145)
+            }
+            c.drawRoundRect(x - 34f, bodyTop + 14f, x - 20f, bodyTop + 54f, 5f, 5f, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2.5f
+            paint.color = Color.rgb(55, 45, 40)
+            c.drawLine(x - 21f, bodyTop + 17f, x - 16f, bodyTop + 44f, paint)
+            paint.style = Paint.Style.FILL
+        }
         // Footwear is a lightweight vector cue from saved character look/wardrobe text.
         val footwearText = lookDetails.lowercase()
         if (!listOf("नंगे पैर", "बिना जूते", "barefoot", "no shoes").any { footwearText.contains(it) }) {
