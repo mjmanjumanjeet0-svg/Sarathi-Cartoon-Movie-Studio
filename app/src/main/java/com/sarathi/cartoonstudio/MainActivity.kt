@@ -1331,6 +1331,21 @@ class MainActivity : Activity() {
                 counts[name] = (counts[name] ?: 0) + 1
                 if (knownNames.isNotEmpty() && name !in knownNames) {
                     issues.add("सीन ${i + 1}: '$name' कैरेक्टर स्टूडियो की सूची में नहीं मिला।")
+                } else {
+                    var profile: JSONObject? = null
+                    for (characterIndex in 0 until chars.length()) {
+                        val candidate = chars.optJSONObject(characterIndex) ?: continue
+                        if (candidate.optString("name").trim() == name) {
+                            profile = candidate
+                            break
+                        }
+                    }
+                    if (profile != null && profile.optString("look").isBlank()) {
+                        issues.add("सीन ${i + 1}: '$name' की स्थायी पहचान/कपड़ों का विवरण खाली है।")
+                    }
+                    if (profile != null && profile.optString("referenceImageUri").isBlank()) {
+                        issues.add("सीन ${i + 1}: '$name' की रेफरेंस तस्वीर नहीं जोड़ी गई है।")
+                    }
                 }
             }
             val lines = scene.optJSONArray("dialogues") ?: JSONArray()
