@@ -4,7 +4,7 @@
 रिपॉजिटरी: https://github.com/mjmanjumanjeet0-svg/Sarathi-Cartoon-Movie-Studio
 
 ## वर्तमान संस्करण
-- ऐप संस्करण: **v0.53.0** (versionCode 53)
+- ऐप संस्करण: **v0.54.0** (versionCode 54)
 - v0.51 में reference image को पढ़ने योग्य bitmap के रूप में खोलने की जाँच है; बड़ी तस्वीरों को preview के लिए downsample किया जाता है।
 - तस्वीर की फाइल/पढ़ने की अनुमति उपलब्ध न हो तो स्पष्ट चेतावनी दिखाई जाती है और उपयोगकर्ता मौजूदा “तस्वीर चुनें / बदलें” बटन से दूसरी तस्वीर चुन सकता है।
 - URI permission save fail होने पर pending character selection reset होती है।
@@ -172,3 +172,17 @@
 - Vivo Y16 पर वास्तविक picker, missing/revoked URI और save/reopen परीक्षण अभी बाकी हैं।
 
 अगला कदम: नए character-studio बदलाव का CI परिणाम देखना; emulator instrumentation run का अंतिम परिणाम भी दर्ज करना।
+
+### v0.54.0 — कैरेक्टर reference image सुरक्षा और version update (30 दिसंबर 2026)
+- कैरेक्टर स्टूडियो में reference image preview अब सुरक्षित downsample bitmap loader से होता है; unreadable URI की स्पष्ट स्थिति/चेतावनी दिखाई जाती है।
+- तस्वीर हटाने से पहले confirmation और persistable read permission cleanup जोड़ा गया।
+- picker launch exception पर pending character selection reset होती है।
+- ऐप metadata और Home label को **0.54.0 / versionCode 54** किया।
+- कोड commits: character studio `0d95fd867f60ce0f871948a0e74a63ba4a5447a3`; metadata `b8afb9e6300b7e142d07012fca10bb11ef076a08`; Home label `50e1947ef638d39660e47a891216e1713278db9f`।
+- metadata commit CI run #52677469081 queued है; character studio commit #52677376497 और उसका register update #52677393978 जाँच के समय in progress हैं।
+- emulator workflow run #52677256364 में unit tests success हैं और Android instrumentation step चल रहा है; APK build/upload अभी pending हैं।
+- instrumentation test file commit #52677247362 और runner/dependency commit #52677239350 CI success हुए हैं; emulator run का final status अलग है और अभी pending है।
+- ये emulator checks केवल grant-policy helper के चार cases हैं। असली document provider, URI revoke/missing file और Vivo Y16 behaviour अभी verify नहीं हुए।
+- Vivo Y16 install/manual test, final signed APK और actual AI video generation अभी बाकी हैं।
+
+अगला कदम: v0.54 metadata/Home CI और emulator instrumentation workflow का final result जाँचना; किसी failure पर logs देखकर सुधार करना।
