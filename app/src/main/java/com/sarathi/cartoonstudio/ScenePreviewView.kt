@@ -20,6 +20,10 @@ class ScenePreviewView(
 ) : View(context) {
     private val dialogueEntries = dialogue.lines().map { it.trim() }.filter { it.isNotBlank() }
     private fun activeDialogue(): String = if (dialogueEntries.isEmpty()) "" else dialogueEntries[(frame / 96) % dialogueEntries.size]
+    private val speakerNames = dialogueEntries.map { line ->
+        line.substringBefore(":").trim().ifBlank { "कैरेक्टर" }
+    }.distinct().take(3)
+    private fun activeSpeaker(): String = activeDialogue().substringBefore(":").trim().ifBlank { "कैरेक्टर" }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var playing = true
     private var frame = 0
@@ -101,8 +105,25 @@ class ScenePreviewView(
             else -> 0f
         }
         val currentDialogue = activeDialogue()
-        drawPerson(canvas, 290f + walk, hh - 42f, bob, phase, action, currentDialogue.isNotBlank() && (frame % 24 < 15))
-        if (rabbit) drawRabbit(canvas, 440f - walk * 0.3f, hh - 42f, bob)
+        val names = if (speakerNames.isEmpty()) listOf("पात्र") else speakerNames
+        val positions = when (names.size) {
+            1 -> listOf(320f + walk)
+            2 -> listOf(205f + walk * 0.5f, 435f - walk * 0.5f)
+            else -> listOf(145f, 320f + walk * 0.25f, 495f - walk * 0.25f)
+        }
+        names.forEachIndexed { index, name ->
+            val isActive = name == activeSpeaker() && currentDialogue.isNotBlank()
+            val x = positions[index]
+            drawPerson(canvas, x, hh - 42f, if (isActive) bob else 0f, if (isActive) phase else 0f,
+                if (isActive) action else "sit", isActive && (frame % 24 < 15))
+            paint.color = if (isActive) Color.rgb(25, 85, 55) else Color.argb(190, 35, 45, 40)
+            paint.textSize = 14f
+            val labelWidth = paint.measureText(name.take(14))
+            canvas.drawRoundRect(RectF(x - labelWidth / 2f - 8f, hh - 190f, x + labelWidth / 2f + 8f, hh - 166f), 6f, 6f, paint)
+            paint.color = Color.WHITE
+            canvas.drawText(name.take(14), x - labelWidth / 2f, hh - 173f, paint)
+        }
+        if (rabbit) drawRabbit(canvas, 560f, hh - 42f, bob)
         if (currentDialogue.isNotBlank()) {
             paint.color = Color.argb(205, 20, 35, 30)
             canvas.drawRoundRect(RectF(12f, hh - 82f, 628f, hh - 48f), 8f, 8f, paint)
