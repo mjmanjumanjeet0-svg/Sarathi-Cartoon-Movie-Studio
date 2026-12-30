@@ -1,0 +1,47 @@
+# सारथी कार्टून मूवी स्टूडियो — प्रोजेक्ट रजिस्टर
+
+अंतिम अपडेट: 30 दिसंबर 2026
+
+## नवीनतम प्रगति
+
+| संस्करण | काम | स्थिति |
+|---|---|---|
+| v0.56 | expression preview parameter जोड़ना/जोड़कर build | GitHub Actions build सफल; artifact ID 18215784054 |
+| v0.57 | चेहरे के भावों की स्पष्ट Canvas ड्रॉइंग | कोड और हिंदी दस्तावेज़ branch `v0.57-visible-expression-drawing` में commit; CI build अभी सत्यापित नहीं |
+
+## v0.57 में जोड़ा गया
+
+- खुशी: मुस्कान और आँखों के पास भाव-रेखाएँ।
+- उदासी: झुकी भौंहें और उदास मुँह।
+- आश्चर्य: उठी भौंहें और खुला मुँह।
+- गुस्सा: तिरछी भौंहें और कसी हुई मुँह-रेखा।
+- सामान्य: शांत आँखें और बोलने पर मुँह खुलना।
+
+## पहले से मौजूद क्षमताएँ
+
+- स्थानीय/procedural 2D storyboard preview और MP4 export का आधार।
+- scene/dialogue preview, सीमित multi-character speaker focus।
+- character reference/continuity fields और कुछ palette/style cues।
+- scene-level expression override/auto keyword detection।
+
+## अभी अधूरा / नहीं किया गया
+
+- हर पात्र के लिए अलग-अलग expression control।
+- वास्तविक आवाज़ से phoneme/audio-synced lip-sync।
+- realistic/human-like generative video; cartoon/realistic AI generation।
+- उन्नत 3D animation, विस्तृत character rigging, पूर्ण Flow-जैसा AI filmmaking।
+- final APK release, performance और compatibility verification।
+
+## Build और test स्थिति
+
+- v0.56: GitHub Actions build successful; uploaded artifact 904,195 bytes (artifact ZIP); APK phone पर test नहीं हुआ।
+- v0.57: source commit मौजूद; CI run अभी confirm नहीं हुआ।
+- Vivo Y16 पर वास्तविक install/test: अभी नहीं हुआ।
+- CI success को phone test या feature quality test नहीं माना जाएगा।
+
+## अगला कदम
+
+1. v0.57 के लिए GitHub Actions build को trigger/verify करना।
+2. build fail हो तो logs से ठीक करना।
+3. build success होने पर APK artifact metadata verify करना।
+4. फिर per-character expression controls पर काम करना।
