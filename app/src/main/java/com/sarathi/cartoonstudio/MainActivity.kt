@@ -1256,9 +1256,14 @@ class MainActivity : Activity() {
                 text = "सीन " + (i + 1) + ": " + s.optString("title") + "\n" + s.optString("description") + names + dialogueText + "\n\n" + characterAction + "\n" + visualFocus + "\n" + shotSuggestion + "\n" + sceneLook + "\n" + musicMood + "\n" + transition
                 textSize = 16f; setTextColor(ink); setPadding(14, 14, 14, 14); setBackgroundColor(Color.WHITE)
             }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 6, 0, 6) })
-            val previewDialogue = s.optJSONArray("dialogues")?.optJSONObject(0)?.optString("text").orEmpty()
-            val previewSpeaker = s.optJSONArray("dialogues")?.optJSONObject(0)?.optString("speaker").orEmpty()
-            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue, previewSpeaker)
+            val previewLines = s.optJSONArray("dialogues") ?: JSONArray()
+            val previewDialogue = (0 until previewLines.length()).mapNotNull { d ->
+                val line = previewLines.optJSONObject(d) ?: return@mapNotNull null
+                val speaker = line.optString("speaker").ifBlank { "कैरेक्टर" }
+                val spoken = line.optString("text").trim()
+                if (spoken.isBlank()) null else "$speaker: $spoken"
+            }.joinToString("\n")
+            val preview = ScenePreviewView(this, s.optString("description"), previewDialogue)
             currentContent.addView(label("🎬 सीन " + (i + 1) + " का चलने वाला कार्टून प्रीव्यू", 15f))
             currentContent.addView(preview, LinearLayout.LayoutParams(-1, dp(190)).apply { setMargins(0, 4, 0, 4) })
             button("▶ / ⏸ सीन " + (i + 1) + " प्रीव्यू चलाएँ / रोकें") { preview.togglePlayback() }
