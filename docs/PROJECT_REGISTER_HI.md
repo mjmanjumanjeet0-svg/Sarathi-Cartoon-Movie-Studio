@@ -186,3 +186,12 @@
 - Vivo Y16 install/manual test, final signed APK और actual AI video generation अभी बाकी हैं।
 
 अगला कदम: v0.54 metadata/Home CI और emulator instrumentation workflow का final result जाँचना; किसी failure पर logs देखकर सुधार करना।
+
+### CI workflow सुधार — emulator jobs की भीड़ रोकना (30 दिसंबर 2026)
+- Android APK workflow में branch के अनुसार concurrency group जोड़ा: `android-apk-${{ github.ref }}`।
+- उसी branch के पुराने workflow runs अब नए run के आने पर cancel होंगे, ताकि कई emulator jobs एक साथ queue होकर नवीनतम source verification को अनावश्यक रूप से धीमा न करें।
+- Workflow commit: `29e3a4a412e5c4a174c59723f30aa526b2c759f0`।
+- इस workflow बदलाव का नया CI परिणाम अभी verify होना बाकी है। इससे पहले v0.54 के emulator workflow और अन्य runs लंबे समय तक in progress थे; कोई APK artifact अभी उपलब्ध नहीं था।
+- यह CI scheduling सुधार है, ऐप feature या फोन test नहीं।
+
+अगला कदम: concurrency बदलाव के बाद शुरू हुए नवीनतम workflow को देखना; unit tests, emulator instrumentation, debug APK और artifact upload सभी सफल हों तभी v0.54 build को CI-success कहना।
