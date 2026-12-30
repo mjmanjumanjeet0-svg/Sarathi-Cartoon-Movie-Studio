@@ -35,9 +35,14 @@ class ScenePreviewView(
     private fun activeDialogue(): String = if (dialogueEntries.isEmpty()) "" else dialogueEntries[(frame / 96) % dialogueEntries.size]
     // Keep assigned characters visible even when a scene has no dialogue.
     // Dialogue speakers are added as well, with a three-character preview limit.
-    private val speakerNames = (assignedCharacterNames.map { it.trim() } + dialogueEntries.map { line ->
+    // Put actual dialogue speakers first so the three visible slots always include
+    // the people who need the active-speaker highlight. Fill remaining slots with
+    // assigned characters for silent scenes/continuity previews.
+    private val dialogueSpeakerNames = dialogueEntries.map { line ->
         line.substringBefore(":").trim().ifBlank { "कैरेक्टर" }
-    }).filter { it.isNotBlank() }.distinct().take(3).ifEmpty { listOf("पात्र") }
+    }.filter { it.isNotBlank() }.distinct()
+    private val speakerNames = (dialogueSpeakerNames + assignedCharacterNames.map { it.trim() })
+        .filter { it.isNotBlank() }.distinct().take(3).ifEmpty { listOf("पात्र") }
     private fun activeSpeaker(): String = activeDialogue().substringBefore(":").trim().ifBlank { "कैरेक्टर" }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var playing = true
