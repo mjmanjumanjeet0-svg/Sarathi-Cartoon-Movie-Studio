@@ -311,6 +311,25 @@ class ScenePreviewView(
             c.drawLine(x - 2f, headY, x + 2f, headY, paint)
             paint.style = Paint.Style.FILL
         }
+        // Optional facial-hair style cues from the saved character look text.
+        val faceStyle = lookDetails.lowercase()
+        if (listOf("मूंछ", "मूँछ", "moustache", "mustache").any { faceStyle.contains(it) }) {
+            paint.color = hairColor
+            c.drawOval(x - 12f, headY + 5f, x - 1f, headY + 12f, paint)
+            c.drawOval(x + 1f, headY + 5f, x + 12f, headY + 12f, paint)
+        }
+        if (listOf("दाढ़ी", "beard").any { faceStyle.contains(it) }) {
+            paint.color = hairColor
+            val beard = android.graphics.Path().apply {
+                moveTo(x - 17f, headY + 10f)
+                quadTo(x - 16f, headY + 28f, x, headY + 30f)
+                quadTo(x + 16f, headY + 28f, x + 17f, headY + 10f)
+                close()
+            }
+            c.drawPath(beard, paint)
+            paint.color = Color.rgb(220, 157, 112)
+            c.drawOval(x - 8f, headY + 8f, x + 8f, headY + 19f, paint)
+        }
         paint.color = Color.rgb(220, 157, 112)
         val armLift = when (action) {
             "wave" -> -42f - abs(phase) * 9f
