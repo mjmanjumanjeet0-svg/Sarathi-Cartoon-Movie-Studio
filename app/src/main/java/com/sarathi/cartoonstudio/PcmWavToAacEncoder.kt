@@ -149,7 +149,7 @@ object PcmWavToAacEncoder {
 
                 while (raf.filePointer + 8L <= raf.length()) {
                     val chunkId = readAscii(raf, 4)
-                    val chunkSize = Integer.toUnsignedLong(Integer.reverseBytes(raf.readInt()))
+                    val chunkSize = (Integer.reverseBytes(raf.readInt()).toLong() and 0xffffffffL)
                     val chunkStart = raf.filePointer
                     if (chunkSize > raf.length() - chunkStart) return null
 
