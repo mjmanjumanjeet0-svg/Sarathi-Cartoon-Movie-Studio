@@ -708,3 +708,10 @@
 - Documentation: `docs/V0.92_DIALOGUE_CAPTION_SEQUENCING_HI.md`.
 - यह दृश्य caption सुधार है, वास्तविक TTS/AAC audio या background music नहीं। लंबे संवाद 76 अक्षरों पर कट सकते हैं और fixed 4-second timing वास्तविक speech duration नहीं है।
 - CI build/APK verification और Vivo Y16 पर MP4 export परीक्षण pending।
+
+
+### v0.92 — ऐप संस्करण संख्या का मिलान
+
+- Android package metadata: `versionCode = 92`, `versionName = 0.92.0`.
+- Home screen version label भी `0.92.0` किया।
+- यह केवल version consistency है; audio pipeline इससे पूरी नहीं होती।
