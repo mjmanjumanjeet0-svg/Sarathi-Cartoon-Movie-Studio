@@ -698,3 +698,13 @@
 - ZIP डाउनलोड करके integrity test PASS; ZIP में `app-debug.apk` मौजूद, आकार 940,768 bytes; डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
 - CI build और APK archive verification सफल हैं। Vivo Y16 पर install, version label, timeline, 10-मिनट export, audio, playback और performance परीक्षण अभी बाकी हैं।
 - यह final release नहीं है। MP4 में वास्तविक dialogue/background audio अभी नहीं जुड़ा है; procedural 2D renderer को generative AI video न समझें।
+
+
+## v0.92 — सीन के सभी संवादों का क्रमिक कैप्शन (31 दिसंबर 2026)
+
+- MP4 exporter पहले हर सीन से केवल पहला dialogue entry पढ़ता था; अब सभी non-empty dialogue entries speaker नाम सहित रखता है।
+- कैप्शन लगभग हर 4 सेकंड पर अगले संवाद पर बदलता है, ताकि एक सीन में कई संवाद हों तो वे भी दृश्य में दिखें।
+- Source commit: `1595f9e2d83d8893ed4227862c77b615cdbb547f`; branch: `v0.92-dialogue-caption-sequencing`.
+- Documentation: `docs/V0.92_DIALOGUE_CAPTION_SEQUENCING_HI.md`.
+- यह दृश्य caption सुधार है, वास्तविक TTS/AAC audio या background music नहीं। लंबे संवाद 76 अक्षरों पर कट सकते हैं और fixed 4-second timing वास्तविक speech duration नहीं है।
+- CI build/APK verification और Vivo Y16 पर MP4 export परीक्षण pending।
