@@ -580,3 +580,23 @@
 - अगली प्राथमिकताएँ: (1) character full-body framing और leg/foot rendering सुधारना, (2) audio pipeline को अलग से डिजाइन/implement करना—dialogue TTS, ambience/music sources और MP4 muxing सहित, (3) scene-duration/total-duration validation, (4) हर बदलाव पर CI तथा फोन पर पुनः परीक्षण।
 - सावधानी: केवल scene text में ध्वनि का सुझाव लिखना ऑडियो बनाना नहीं है। जब तक वास्तविक audio stream जाँची न जाए, आवाज़/संगीत सुविधा को पूर्ण न बताया जाए।
 - अभी कोई नया APK या फोन पर सुधार सत्यापित नहीं हुआ है।
+
+
+## v0.87 — CI build verification update (31 दिसंबर 2026)
+
+- Latest register/source commit `cd998fb0ead409d99b6c0ee4be813a029f5c5634` पर GitHub Actions run `52896697576` completed with conclusion `success`।
+- Artifact ID `18301547870`; artifact ZIP size 932,881 bytes; GitHub artifact digest `sha256:95363b912f520996cb297b6b4474f983f182963ec7e683048ba0b4860d8c1e3c`।
+- CI build और artifact upload सफल हैं। ZIP के अंदर APK की अलग integrity जाँच और Vivo Y16 पर install/export/cancel/playback test अभी बाकी हैं।
+- यह final release नहीं है।
+
+## v0.88 — MP4 में पैरों और जूतों की दृश्यता (31 दिसंबर 2026)
+
+- Branch: `v0.88-avatar-feet-framing`, v0.87 से।
+- उपयोगकर्ता के MP4 निरीक्षण में पैरों/जूते अस्पष्ट दिखने के बाद exporter के `drawStyledAvatar()` में leg endpoints अलग किए और दोनों पैरों के लिए अलग vector shoes तथा sole lines जोड़ीं।
+- यह बदलाव MP4 export renderer में है; storyboard preview renderer अभी अलग है।
+- Documentation: `docs/V0.88_AVATAR_FEET_FRAMING_HI.md`।
+- Workflow में v0.88 branch जोड़ी गई।
+- CI build अभी लंबित; कोई नया APK verified नहीं है।
+- Vivo Y16 पर install, export, playback, framing और performance परीक्षण बाकी हैं।
+- Audio/TTS/music अभी इस बदलाव में शामिल नहीं; पिछले user MP4 में audio stream नहीं थी। इसे ठीक हुआ नहीं माना जाएगा।
+- ऐप अभी final release नहीं है और अभी भी procedural 2D renderer है, वास्तविक generative AI/Google Flow जैसा video generator नहीं।
