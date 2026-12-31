@@ -598,8 +598,8 @@
 - Live preview में पात्र को ground contact point के आसपास 1.32× scale किया, ताकि छोटा दिखने वाला शरीर अधिक स्पष्ट हो; पैर/जूते जमीन के contact point के साथ बने रहें।
 - Documentation: `docs/V0.88_AVATAR_FEET_FRAMING_HI.md`।
 - Workflow में v0.88 branch जोड़ी गई।
-- तीन source commits (`c81a3ba`, `2668891`, `fbbfd44`) पर CI build और APK artifact upload सफल; artifact ZIP IDs `18301114652`, `18301828253`, `18302135808`। ये अलग-अलग intermediate commits के artifacts हैं; latest preview scale change commit `fceb1ab6a09c990e59d5e6db44c925d37f43fc90` पर नया CI run `52897090481` अभी चल रहा है।
-- Latest preview scale change का APK अभी verified नहीं है।
+- Latest preview scale change commit `fceb1ab6a09c990e59d5e6db44c925d37f43fc90` पर CI run `52897247019` सफल; artifact ID `18302540301`, ZIP आकार 932,995 bytes, artifact digest `sha256:a9e13a330dd70d7e9eb12e4d4f94e4bc1f1c1465c826bd6c4a5c3c79ed870ac0`। यह APK artifact upload का प्रमाण है; ZIP के अंदर APK की अलग integrity जाँच और फोन पर परीक्षण बाकी।
+- पहले के intermediate CI artifacts: `18301114652`, `18301828253`, `18302135808`।
 - Vivo Y16 पर install, export, playback, framing और performance परीक्षण बाकी हैं।
 - Audio/TTS/music अभी इस बदलाव में शामिल नहीं; पिछले user MP4 में audio stream नहीं थी। इसे ठीक हुआ नहीं माना जाएगा।
 - ऐप अभी final release नहीं है और अभी भी procedural 2D renderer है, वास्तविक generative AI/Google Flow जैसा video generator नहीं।
@@ -622,3 +622,10 @@
 - TTS preview और MP4 audio export को अलग रखा है: इस बदलाव से MP4 में audio track नहीं जुड़ता।
 - Source commit: `1c8bc8646faef07c2f5aefe96d71a45f046a17a7`.
 - CI run इस commit पर अभी प्राप्त/सत्यापित नहीं; फोन पर हिंदी voice परीक्षण बाकी।
+
+
+### v0.88 CI verification — latest framing source commit
+
+- Source commit `fceb1ab6a09c990e59d5e6db44c925d37f43fc90` पर run `52897247019` completed success; Build debug APK और Upload APK steps दोनों सफल।
+- Artifact ID `18302540301`; ZIP 932,995 bytes; digest `sha256:a9e13a330dd70d7e9eb12e4d4f94e4bc1f1c1465c826bd6c4a5c3c79ed870ac0`।
+- यह CI build/artifact upload verification है। APK archive की अलग integrity जाँच, Vivo Y16 installation और वास्तविक MP4 playback अभी बाकी हैं।
