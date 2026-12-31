@@ -749,10 +749,47 @@ class MainActivity : Activity() {
 
 
     private var voiceEngine: TextToSpeech? = null
+    private var voiceHindiReady = false
+    private var voiceInitializing = false
+
+    private fun speakHindiDialogue(words: String, utteranceId: String) {
+        if (words.isBlank()) {
+            Toast.makeText(this, "डायलॉग खाली है", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val engine = voiceEngine
+        if (engine != null && voiceHindiReady) {
+            engine.stop()
+            engine.speak(words, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+            return
+        }
+        if (voiceInitializing) {
+            Toast.makeText(this, "हिंदी आवाज़ तैयार हो रही है। थोड़ी देर बाद फिर दबाएँ।", Toast.LENGTH_SHORT).show()
+            return
+        }
+        voiceInitializing = true
+        voiceEngine = TextToSpeech(this) { status ->
+            voiceInitializing = false
+            if (status != TextToSpeech.SUCCESS) {
+                voiceHindiReady = false
+                Toast.makeText(this, "फोन का Text-to-Speech इंजन उपलब्ध नहीं है।", Toast.LENGTH_LONG).show()
+                return@TextToSpeech
+            }
+            val result = voiceEngine?.setLanguage(Locale("hi", "IN"))
+            voiceHindiReady = result != null &&
+                result != TextToSpeech.LANG_MISSING_DATA &&
+                result != TextToSpeech.LANG_NOT_SUPPORTED
+            if (voiceHindiReady) {
+                voiceEngine?.speak(words, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+            } else {
+                Toast.makeText(this, "फोन में हिंदी आवाज़ उपलब्ध नहीं है। TTS सेटिंग में हिंदी voice install करें।", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
 
     private fun showVoiceStudio(p: JSONObject) {
         base("वॉइस स्टूडियो", p.optString("name"))
-        currentContent.addView(label("यह फोन के उपलब्ध Text-to-Speech इंजन से आपके लिखे डायलॉग पढ़ेगा। इंटरनेट या AI वॉइस की गारंटी नहीं है।"))
+        currentContent.addView(label("यह फोन के उपलब्ध Text-to-Speech इंजन से डायलॉग पढ़ता है। हिंदी voice फोन में उपलब्ध होना ज़रूरी है। यह अभी MP4 में आवाज़ नहीं जोड़ता।"))
         val lines = p.optJSONArray("dialogues") ?: JSONArray()
         if (lines.length() == 0) {
             currentContent.addView(label("पहले डायलॉग स्टूडियो में डायलॉग जोड़ें।"))
@@ -761,25 +798,7 @@ class MainActivity : Activity() {
                 val item = lines.optJSONObject(i) ?: continue
                 currentContent.addView(label(item.optString("speaker", "कैरेक्टर") + ": " + item.optString("text"), 15f))
                 button("▶ डायलॉग " + (i + 1) + " सुनें") {
-                    val words = item.optString("text")
-                    if (words.isBlank()) {
-                        Toast.makeText(this, "डायलॉग खाली है", Toast.LENGTH_SHORT).show()
-                    } else {
-                        if (voiceEngine == null) {
-                            voiceEngine = TextToSpeech(this) { status ->
-                                if (status == TextToSpeech.SUCCESS) {
-                                    val result = voiceEngine?.setLanguage(Locale("hi", "IN"))
-                                    if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                                        voiceEngine?.language = Locale.getDefault()
-                                    }
-                                    voiceEngine?.speak(words, TextToSpeech.QUEUE_FLUSH, null, "dialogue_" + i)
-                                } else Toast.makeText(this, "फोन का वॉइस इंजन उपलब्ध नहीं है", Toast.LENGTH_LONG).show()
-                            }
-                        } else {
-                            voiceEngine?.stop()
-                            voiceEngine?.speak(words, TextToSpeech.QUEUE_FLUSH, null, "dialogue_" + i)
-                        }
-                    }
+                    speakHindiDialogue(item.optString("text"), "dialogue_" + i)
                 }
             }
         }
@@ -1193,6 +1212,8 @@ class MainActivity : Activity() {
         voiceEngine?.stop()
         voiceEngine?.shutdown()
         voiceEngine = null
+        voiceHindiReady = false
+        voiceInitializing = false
         super.onDestroy()
     }
 
