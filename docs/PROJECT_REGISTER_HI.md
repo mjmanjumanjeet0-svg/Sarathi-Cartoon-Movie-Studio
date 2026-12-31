@@ -735,3 +735,11 @@
 - App version metadata और home label को `0.93.0` / versionCode 93 किया।
 - यह केवल दृश्य caption timing/layout सुधार है; वास्तविक TTS, AAC audio track, lip-sync या background music अभी नहीं जोड़े गए।
 - CI build/APK verification लंबित; Vivo Y16 पर install/export/playback परीक्षण नहीं हुआ। ऐप final release नहीं है।
+
+
+### v0.93 — CI workflow trigger सुधार स्थिति (31 दिसंबर 2026)
+
+- पहले CI trigger list में v0.93 branch गलत YAML पंक्ति में जुड़ गई थी; इसी कारण runs 52901759528, 52901768817, 52901776706, 52901788694 और 52901799964 workflow parse/start स्तर पर fail हुए; कोई APK artifact नहीं बना।
+- YAML trigger list को सही करके v0.93 branch उसी सूची के अंदर जोड़ी गई। सुधार commit: `3541f6d1fab2dc2ea3307495040f25d55bfb9bc6`.
+- सुधार के बाद नया CI run `52901823415` (run 408) queue में है। Build outcome और APK artifact अभी उपलब्ध नहीं; अगला कदम इस run को पूरा होने तक जाँचना है।
+- पहले के failed runs को सफल build नहीं माना जाएगा।
