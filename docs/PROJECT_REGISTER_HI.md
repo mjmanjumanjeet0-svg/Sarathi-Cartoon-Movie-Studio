@@ -569,3 +569,14 @@
 - यह CI build और archive/APK file verification है; Vivo Y16 पर install, cancellation behavior, cleanup, normal MP4 export, playback और performance परीक्षण बाकी हैं। यह final release नहीं है।
 - Vivo Y16 पर cancellation, cleanup, normal MP4 export, playback और performance परीक्षण बाकी हैं। यह final release नहीं है।
 - विस्तृत विवरण: `docs/V0.87_CANCEL_MP4_EXPORT_HI.md`।
+
+
+## 31 दिसंबर 2026 — उपयोगकर्ता द्वारा भेजे MP4 का वास्तविक आउटपुट निरीक्षण
+
+- उपयोगकर्ता ने `Sarathi_Cartoon_Animation_20261230_155307.mp4` भेजा।
+- मीडिया निरीक्षण: H.264 video stream, 1280×720, लगभग 17.02 सेकंड; कोई audio stream मौजूद नहीं।
+- उपयोगकर्ता ने पात्र के पैर/निचले शरीर के अस्पष्ट होने और आवाज़/बैकग्राउंड ध्वनि न होने की शिकायत की; यह रिपोर्ट वीडियो निरीक्षण से मेल खाती है।
+- निष्कर्ष: वर्तमान exporter आउटपुट में ऑडियो ट्रैक नहीं है; dialogue/ambience/music वास्तविक रूप से mux नहीं होते। 10-मिनट की कहानी अपने-आप 10-मिनट के वीडियो में नहीं बदली—भेजा गया आउटपुट लगभग 17 सेकंड है।
+- अगली प्राथमिकताएँ: (1) character full-body framing और leg/foot rendering सुधारना, (2) audio pipeline को अलग से डिजाइन/implement करना—dialogue TTS, ambience/music sources और MP4 muxing सहित, (3) scene-duration/total-duration validation, (4) हर बदलाव पर CI तथा फोन पर पुनः परीक्षण।
+- सावधानी: केवल scene text में ध्वनि का सुझाव लिखना ऑडियो बनाना नहीं है। जब तक वास्तविक audio stream जाँची न जाए, आवाज़/संगीत सुविधा को पूर्ण न बताया जाए।
+- अभी कोई नया APK या फोन पर सुधार सत्यापित नहीं हुआ है।
