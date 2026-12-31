@@ -792,3 +792,11 @@
 - App metadata और home label को 0.95.0 / versionCode 95 किया।
 - यह helper अभी MP4 exporter से जुड़ा नहीं है; AAC encoding, WAV/PCM format validation, audio/video muxing, background ambience और lip-sync अभी लागू नहीं।
 - CI compile verification और Android device पर वास्तविक TTS file generation अभी pending।
+
+### v0.95 — CI build और APK archive verification (31 दिसंबर 2026)
+
+- CI run `52936714231` सफल; Build debug APK और Upload APK steps completed success।
+- Artifact ID: `18318305787`; ZIP आकार 936,090 bytes; GitHub digest `sha256:8b00bd754ff1906ee3bd403259a71e706fc2521dd97e6bcf79af9a011149626f`।
+- ZIP डाउनलोड करके integrity test PASS; इसमें `app-debug.apk` मौजूद है, आकार 943,836 bytes। डाउनलोड ZIP SHA256 GitHub digest से match हुआ। APK container integrity test भी PASS; APK SHA256 `12150978a2afec6fee318e280d930f100ca3bccbd6883b2b3787225dfd8eafce`।
+- यह केवल CI build और ZIP/APK archive integrity verification है। Vivo Y16 पर install या वास्तविक Hindi TTS file generation का परीक्षण नहीं हुआ।
+- HindiDialogueAudioStager अभी isolated helper है; AAC encoding, MP4 audio track/muxing, background ambience और lip-sync अभी लागू नहीं। इसे final release न माना जाए।
