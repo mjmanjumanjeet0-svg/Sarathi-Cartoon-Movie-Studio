@@ -298,12 +298,17 @@ object StoryboardVideoExporter {
         val small = p(Color.WHITE).apply { textSize = 22f; typeface = Typeface.create("sans-serif", Typeface.NORMAL) }
         c.drawText(s.description.take(100), 65f, 125f, small)
         if (s.dialogues.isNotEmpty()) {
-            // Show each stored dialogue in sequence instead of silently discarding all but the first.
-            val dialogueIndex = (frame / (24 * 4)) % s.dialogues.size
-            val visibleDialogue = s.dialogues[dialogueIndex]
-            c.drawRoundRect(RectF(120f, 605f, 1160f, 690f), 22f, 22f, p(Color.argb(225, 255, 255, 255)))
-            val d = p(Color.rgb(30, 42, 35)).apply { textSize = 25f; typeface = Typeface.DEFAULT_BOLD }
-            c.drawText(visibleDialogue.take(76), 155f, 658f, d)
+            // Divide this scene's full timeline across its dialogue entries; keep the final
+            // caption visible for the remainder instead of cycling every four seconds.
+            val framesPerDialogue = (total / s.dialogues.size).coerceAtLeast(1)
+            val dialogueIndex = (frame / framesPerDialogue).coerceAtMost(s.dialogues.lastIndex)
+            val visibleDialogue = s.dialogues[dialogueIndex].take(128)
+            val firstLine = visibleDialogue.take(62)
+            val secondLine = visibleDialogue.drop(62).take(62)
+            c.drawRoundRect(RectF(90f, 590f, 1190f, 700f), 22f, 22f, p(Color.argb(230, 255, 255, 255)))
+            val d = p(Color.rgb(30, 42, 35)).apply { textSize = 24f; typeface = Typeface.DEFAULT_BOLD }
+            c.drawText(firstLine, 125f, 635f, d)
+            if (secondLine.isNotBlank()) c.drawText(secondLine, 125f, 674f, d)
             c.drawRoundRect(RectF(610f + sin(frame * 0.5f) * 5f, 250f, 660f + sin(frame * 0.5f) * 5f, 270f), 10f, 10f, p(Color.WHITE))
         }
     }
