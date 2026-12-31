@@ -680,3 +680,12 @@
 - Artifact ID `18301873844`; ZIP आकार 932,964 bytes; GitHub digest `sha256:0a6cc13e3e86d23f946fdde7b2909f06fb9a5e8d17a4713bd1f3f08ea991d11f`।
 - ZIP डाउनलोड करके integrity जाँची: ZIP test PASS; इसमें `app-debug.apk` मौजूद है, आकार 940,768 bytes। डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
 - CI build और archive/APK file verification सफल हैं; Vivo Y16 पर install, timeline display, वास्तविक MP4 duration, playback, audio और performance परीक्षण अभी बाकी हैं। इसे final release या फोन पर सफल परीक्षण नहीं माना जाएगा।
+
+
+## v0.91 — ऐप संस्करण संख्या का मिलान (31 दिसंबर 2026)
+
+- Android Gradle metadata में versionCode को 91 और versionName को 0.91.0 किया।
+- होम स्क्रीन पर दिखने वाला ऐप संस्करण भी 0.91.0 किया, ताकि स्क्रीन और Android package metadata में अलग-अलग पुराने version न दिखें।
+- Branch: `v0.91-version-label-sync`। Workflow में branch trigger जोड़ा गया।
+- यह version-label/metadata consistency सुधार है; इससे नया audio feature नहीं जुड़ता। MP4 audio track अभी भी implement नहीं हुआ है।
+- CI build और APK archive verification लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
