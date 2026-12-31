@@ -715,3 +715,12 @@
 - Android package metadata: `versionCode = 92`, `versionName = 0.92.0`.
 - Home screen version label भी `0.92.0` किया।
 - यह केवल version consistency है; audio pipeline इससे पूरी नहीं होती।
+
+
+### v0.92 — CI और APK archive सत्यापन (31 दिसंबर 2026)
+
+- CI run `52900385159` completed success; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID: `18302168967`; ZIP आकार 933,411 bytes; GitHub digest `sha256:a86bcc5ad5796fe2b835f3e223e9562174d6ef7554c8d56a2c4950f2e07d6bd3`।
+- ZIP डाउनलोड करके integrity test PASS; ZIP में `app-debug.apk` मौजूद, आकार 941,228 bytes; डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
+- यह CI build और archive/APK file verification है। Vivo Y16 पर install, v0.92 version label, सभी-dialogue captions, MP4 duration/playback और performance परीक्षण अभी बाकी हैं।
+- MP4 में वास्तविक dialogue TTS, AAC audio track और background music अभी नहीं हैं। यह final release नहीं है।
