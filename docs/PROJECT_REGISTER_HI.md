@@ -663,3 +663,12 @@
 - Artifact ID `18302094044`; ZIP आकार 933,359 bytes; digest `sha256:f1bfd6624a1316af71b3b416ddf3d648f0719228a6b33292ec65b9889114c4cf`।
 - यह CI build और artifact upload की पुष्टि है; APK के अंदर की अलग integrity जाँच और Vivo Y16 पर install/10-मिनट export/playback/performance परीक्षण अभी बाकी हैं।
 - Duration code अब planned timeline के आधार पर frame count बनाता है, लेकिन इससे अपने-आप कहानी के अनुसार नए दृश्य/गतियाँ/आवाज़ उत्पन्न नहीं होतीं। वर्तमान exporter procedural 2D visuals है और MP4 में audio track अभी नहीं है।
+
+
+### v0.90 — स्टोरीबोर्ड टाइमलाइन में planned duration दिखाना (31 दिसंबर 2026)
+
+- पहले स्टोरीबोर्ड टाइमलाइन UI पुराने `durationSeconds` (1–30 सेकंड) को दिखा रही थी, जबकि MP4 exporter `plannedDurationSeconds` (1–600 सेकंड) पढ़ता है। इससे स्क्रीन पर दिखने वाली अवधि और export अवधि अलग हो सकती थी।
+- अब स्टोरीबोर्ड टाइमलाइन प्रत्येक सीन के लिए वही `plannedDurationSeconds` प्राथमिकता से दिखाती है जो MP4 exporter उपयोग करता है; पुराना duration केवल fallback है।
+- UI पर स्पष्ट नोट जोड़ा कि अभी दृश्य procedural 2D animation हैं, कहानी के हर वाक्य के लिए अलग AI-generated shot नहीं बनता।
+- Source commit: `34c7c822334511bc104fba5d9abfbbf9170b2823`।
+- CI workflow में `v0.90-planned-timeline-display` branch जोड़ी गई। CI परिणाम अभी pending; फोन पर timeline और export अवधि की तुलना बाकी।
