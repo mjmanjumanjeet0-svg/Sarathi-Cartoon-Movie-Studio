@@ -637,3 +637,12 @@
 - Voice Studio में अलग से TTS dialogue सुनना MP4 audio export के समान नहीं है।
 - Source commit: `8b031a105849553a16a249db712b302dbe55637c`.
 - CI run और फोन पर UI परीक्षण अभी बाकी।
+
+
+### v0.89 — टाइमलाइन अवधि MP4 export में लागू
+
+- Exporter अब `plannedDurationSeconds` लेता है; fallback में पुराना `durationSeconds`; scene सीमा 1–600 सेकंड।
+- MP4 export preflight की duration और file-size estimate भी planned duration से match की।
+- इससे 10 मिनट की planned timeline अब केवल स्क्रीन पर दिखने के बजाय export duration calculation में भी उपयोग होगी। यह लंबे वीडियो के render time/storage को बढ़ाएगी और अभी भी procedural visual preview है; full story motion/audio generation नहीं।
+- Source commits: `7389763d53b70a58c6acf857994442e5ae921963`, `ffc6805adf9e80ead846a588ef57e6e305b4e7ed`.
+- CI/phone tests pending; MP4 audio pipeline अभी implement नहीं हुई।
