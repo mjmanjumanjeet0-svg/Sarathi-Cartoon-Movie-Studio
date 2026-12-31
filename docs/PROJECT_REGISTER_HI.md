@@ -672,3 +672,11 @@
 - UI पर स्पष्ट नोट जोड़ा कि अभी दृश्य procedural 2D animation हैं, कहानी के हर वाक्य के लिए अलग AI-generated shot नहीं बनता।
 - Source commit: `34c7c822334511bc104fba5d9abfbbf9170b2823`।
 - CI workflow में `v0.90-planned-timeline-display` branch जोड़ी गई। CI परिणाम अभी pending; फोन पर timeline और export अवधि की तुलना बाकी।
+
+
+### v0.90 — CI और APK archive सत्यापन (31 दिसंबर 2026)
+
+- Source/register commit `90571ea69970ae6d3caa139ac4fdadda549e08c8` पर CI run `52897854832` completed success; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18301873844`; ZIP आकार 932,964 bytes; GitHub digest `sha256:0a6cc13e3e86d23f946fdde7b2909f06fb9a5e8d17a4713bd1f3f08ea991d11f`।
+- ZIP डाउनलोड करके integrity जाँची: ZIP test PASS; इसमें `app-debug.apk` मौजूद है, आकार 940,768 bytes। डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
+- CI build और archive/APK file verification सफल हैं; Vivo Y16 पर install, timeline display, वास्तविक MP4 duration, playback, audio और performance परीक्षण अभी बाकी हैं। इसे final release या फोन पर सफल परीक्षण नहीं माना जाएगा।
