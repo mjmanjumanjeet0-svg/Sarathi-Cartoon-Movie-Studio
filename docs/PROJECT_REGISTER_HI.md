@@ -603,3 +603,13 @@
 - Vivo Y16 पर install, export, playback, framing और performance परीक्षण बाकी हैं।
 - Audio/TTS/music अभी इस बदलाव में शामिल नहीं; पिछले user MP4 में audio stream नहीं थी। इसे ठीक हुआ नहीं माना जाएगा।
 - ऐप अभी final release नहीं है और अभी भी procedural 2D renderer है, वास्तविक generative AI/Google Flow जैसा video generator नहीं।
+
+
+## v0.89 — ऑफलाइन MP4 ऑडियो पाइपलाइन की तकनीकी योजना (31 दिसंबर 2026)
+
+- `StoryboardVideoExporter` का निरीक्षण किया: वर्तमान exporter में AVC video encoder और MediaMuxer video track है; audio encoder/track/sample writing नहीं है।
+- इसलिए scene dialogue text से अभी वास्तविक आवाज़ नहीं बनती और MP4 में audio stream नहीं आती।
+- अगला चरण दस्तावेज़ित: Android on-device TTS availability, dialogue staging, AAC encoding, audio/video timestamps, MediaMuxer में दोनों tracks, local ambience/music और cancel cleanup।
+- स्वीकृति जाँच में MP4 audio stream, Hindi dialogue playback, sync, duration, cancellation cleanup और Vivo Y16 पर वास्तविक playback शामिल हैं।
+- Documentation: `docs/V0.89_AUDIO_PIPELINE_PLAN_HI.md`.
+- यह केवल तकनीकी योजना है; TTS/AAC/audio muxing अभी implement नहीं हुआ। कोई audio feature complete नहीं माना जाएगा।
