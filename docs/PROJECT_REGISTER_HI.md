@@ -653,5 +653,13 @@
 - Run `52897389246` सफल; artifact `18302392198`, ZIP 933,225 bytes, digest `sha256:c7e5bd8d974754fabe42bc8db4f0a95ee098f5073fc3f06d2ed0856c2999a574`.
 - Run `52897409241` सफल; artifact `18302455424`, ZIP 933,223 bytes, digest `sha256:3852b9504da1136a755845964eb7c9bf05373664094df80f44429b4b8835a54d`.
 - Run `52897502136` सफल; artifact `18301931886`, ZIP 933,343 bytes, digest `sha256:c18ab78749fa3671d3aabecdd4ae8e611d47345fd2217bab18ca32a6cf34cdb8`.
-- ये artifacts TTS readiness और silent MP4 warning वाले intermediate source commits के हैं। नवीनतम planned-duration बदलाव का CI run `52897627973` अभी जारी है।
+- ये artifacts TTS readiness और silent MP4 warning वाले intermediate source commits के हैं। नवीनतम planned-duration बदलाव का CI run `52897627973` भी सफल हुआ।
 - तीनों CI सफल होने से Vivo Y16 पर TTS, video duration, audio, playback या performance की पुष्टि नहीं होती।
+
+
+### v0.89 CI परिणाम — planned timeline duration (31 दिसंबर 2026)
+
+- Source commit `ffc6805adf9e80ead846a588ef57e6e305b4e7ed` पर CI run `52897627973` सफल; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID `18302094044`; ZIP आकार 933,359 bytes; digest `sha256:f1bfd6624a1316af71b3b416ddf3d648f0719228a6b33292ec65b9889114c4cf`।
+- यह CI build और artifact upload की पुष्टि है; APK के अंदर की अलग integrity जाँच और Vivo Y16 पर install/10-मिनट export/playback/performance परीक्षण अभी बाकी हैं।
+- Duration code अब planned timeline के आधार पर frame count बनाता है, लेकिन इससे अपने-आप कहानी के अनुसार नए दृश्य/गतियाँ/आवाज़ उत्पन्न नहीं होतीं। वर्तमान exporter procedural 2D visuals है और MP4 में audio track अभी नहीं है।
