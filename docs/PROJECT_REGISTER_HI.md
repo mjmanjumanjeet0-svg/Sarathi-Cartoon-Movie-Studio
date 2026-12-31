@@ -646,3 +646,12 @@
 - इससे 10 मिनट की planned timeline अब केवल स्क्रीन पर दिखने के बजाय export duration calculation में भी उपयोग होगी। यह लंबे वीडियो के render time/storage को बढ़ाएगी और अभी भी procedural visual preview है; full story motion/audio generation नहीं।
 - Source commits: `7389763d53b70a58c6acf857994442e5ae921963`, `ffc6805adf9e80ead846a588ef57e6e305b4e7ed`.
 - CI/phone tests pending; MP4 audio pipeline अभी implement नहीं हुई।
+
+
+### v0.89 CI परिणाम — TTS readiness और silent-export warning
+
+- Run `52897389246` सफल; artifact `18302392198`, ZIP 933,225 bytes, digest `sha256:c7e5bd8d974754fabe42bc8db4f0a95ee098f5073fc3f06d2ed0856c2999a574`.
+- Run `52897409241` सफल; artifact `18302455424`, ZIP 933,223 bytes, digest `sha256:3852b9504da1136a755845964eb7c9bf05373664094df80f44429b4b8835a54d`.
+- Run `52897502136` सफल; artifact `18301931886`, ZIP 933,343 bytes, digest `sha256:c18ab78749fa3671d3aabecdd4ae8e611d47345fd2217bab18ca32a6cf34cdb8`.
+- ये artifacts TTS readiness और silent MP4 warning वाले intermediate source commits के हैं। नवीनतम planned-duration बदलाव का CI run `52897627973` अभी जारी है।
+- तीनों CI सफल होने से Vivo Y16 पर TTS, video duration, audio, playback या performance की पुष्टि नहीं होती।
