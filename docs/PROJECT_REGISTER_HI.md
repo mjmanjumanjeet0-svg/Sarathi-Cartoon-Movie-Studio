@@ -800,3 +800,11 @@
 - ZIP डाउनलोड करके integrity test PASS; इसमें `app-debug.apk` मौजूद है, आकार 943,836 bytes। डाउनलोड ZIP SHA256 GitHub digest से match हुआ। APK container integrity test भी PASS; APK SHA256 `12150978a2afec6fee318e280d930f100ca3bccbd6883b2b3787225dfd8eafce`।
 - यह केवल CI build और ZIP/APK archive integrity verification है। Vivo Y16 पर install या वास्तविक Hindi TTS file generation का परीक्षण नहीं हुआ।
 - HindiDialogueAudioStager अभी isolated helper है; AAC encoding, MP4 audio track/muxing, background ambience और lip-sync अभी लागू नहीं। इसे final release न माना जाए।
+
+### v0.95 — PCM WAV से AAC/M4A encoder helper (31 दिसंबर 2026)
+
+- नया source: `PcmWavToAacEncoder.kt`; Android MediaCodec AAC-LC encoder और MediaMuxer के माध्यम से PCM16 WAV को M4A में बदलने का isolated helper जोड़ा।
+- WAV RIFF chunk parsing, mono/stereo और sample-rate/bit-depth सीमा validation, timestamped PCM input, encoder EOS, muxer cleanup तथा failure पर output cleanup शामिल हैं।
+- Helper अभी HindiDialogueAudioStager या StoryboardVideoExporter से wired नहीं है। Real device TTS WAV format, AAC output playback और A/V remux का परीक्षण बाकी है।
+- Source commit: `cd6bbab9f470c5f8a46052ddfd3c3759c06b8754`; minSdk 24 के साथ unsigned WAV chunk-size parsing compatibility fix commit: `ee58ff6b755a43282736c06dcde0c610580e44ad`।
+- इस encoder के बाद के CI runs `52936916561` और `52936931753` queued हैं; परिणाम आने तक compile success का दावा नहीं किया जाएगा।
