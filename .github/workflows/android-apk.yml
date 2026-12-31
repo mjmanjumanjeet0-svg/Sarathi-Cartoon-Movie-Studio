@@ -1,4 +1,4 @@
-name: Build Sarathi Cartoon Movie Studio APK
+name: Build Sarathi Cartoon Movie Studio APK # v0.95 source compile gate
 on:
   workflow_dispatch:
   push:
