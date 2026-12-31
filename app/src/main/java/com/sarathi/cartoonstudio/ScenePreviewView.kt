@@ -313,6 +313,11 @@ class ScenePreviewView(
         accessoryColor: Int = Color.rgb(55, 65, 78),
         skinColor: Int = Color.rgb(220, 157, 112)
     ) {
+        // Enlarge the full character around the ground contact point so the whole body is readable.
+        c.save()
+        c.translate(x, floor)
+        c.scale(1.32f, 1.32f)
+        c.translate(-x, -floor)
         val seated = action == "sit"
         val bodyTop = if (seated) floor - 82f else floor - 95f - bob
         val headY = if (seated) floor - 100f else floor - 112f - bob
@@ -606,6 +611,7 @@ class ScenePreviewView(
         paint.strokeWidth = 8f
         c.drawLine(x - 21f, bodyTop + 18f, x - 43f, bodyTop + 35f, paint)
         c.drawLine(x + 21f, bodyTop + 18f, x + 43f, bodyTop + armLift, paint)
+        c.restore()
     }
 
     /** Draw lightweight scene objects from Hindi/English scene-description keywords. */
