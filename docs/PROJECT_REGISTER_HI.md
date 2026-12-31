@@ -689,3 +689,12 @@
 - Branch: `v0.91-version-label-sync`। Workflow में branch trigger जोड़ा गया।
 - यह version-label/metadata consistency सुधार है; इससे नया audio feature नहीं जुड़ता। MP4 audio track अभी भी implement नहीं हुआ है।
 - CI build और APK archive verification लंबित; Vivo Y16 पर परीक्षण नहीं हुआ।
+
+
+### v0.91 — CI और APK archive सत्यापन (31 दिसंबर 2026)
+
+- Branch: `v0.91-version-label-sync`; CI run `52900095180` completed success; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID: `18303502002`; ZIP आकार 933,002 bytes; GitHub digest `sha256:3b0b387442a1401c70995e1cdeb0da726363ad920a41048b52d0e5cef8dfcc52`।
+- ZIP डाउनलोड करके integrity test PASS; ZIP में `app-debug.apk` मौजूद, आकार 940,768 bytes; डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
+- CI build और APK archive verification सफल हैं। Vivo Y16 पर install, version label, timeline, 10-मिनट export, audio, playback और performance परीक्षण अभी बाकी हैं।
+- यह final release नहीं है। MP4 में वास्तविक dialogue/background audio अभी नहीं जुड़ा है; procedural 2D renderer को generative AI video न समझें।
