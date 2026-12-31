@@ -782,3 +782,13 @@
 - `docs/V0.95_AUDIO_MUX_ARCHITECTURE_HI.md` में dialogue manifest → Hindi TTS file staging → AAC encode → temporary video MP4 → PTS-ordered final remux → cleanup/verification का प्रस्तावित क्रम दर्ज किया।
 - इस चरण में कोई MP4 audio code लागू नहीं किया गया; यह architecture/documentation gate है। AAC track, TTS-to-file, ambience/music, audio mixing, lip-sync और Vivo Y16 audio test अभी बाकी हैं।
 - अगला सुरक्षित engineering gate: छोटे एक-scene/एक-dialogue clip पर TTS-to-file और AAC encoding अलग से implement/test करना; उसके बाद final mux integration।
+
+
+### v0.95 — पहला Hindi TTS audio staging helper (31 दिसंबर 2026)
+
+- Branch: `v0.95-audio-mux-architecture`।
+- नया source: `HindiDialogueAudioStager.kt`; एक संवाद को installed Hindi Android TTS engine से अस्थायी audio file में synthesize करने का isolated helper।
+- खाली/बहुत लंबे संवाद, Hindi voice missing/unsupported, engine init और synthesis errors तथा output file existence की जाँच; completion पर engine shutdown।
+- App metadata और home label को 0.95.0 / versionCode 95 किया।
+- यह helper अभी MP4 exporter से जुड़ा नहीं है; AAC encoding, WAV/PCM format validation, audio/video muxing, background ambience और lip-sync अभी लागू नहीं।
+- CI compile verification और Android device पर वास्तविक TTS file generation अभी pending।
