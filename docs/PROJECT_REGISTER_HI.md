@@ -743,3 +743,12 @@
 - YAML trigger list को सही करके v0.93 branch उसी सूची के अंदर जोड़ी गई। सुधार commit: `3541f6d1fab2dc2ea3307495040f25d55bfb9bc6`.
 - सुधार के बाद नया CI run `52901823415` (run 408) queue में है। Build outcome और APK artifact अभी उपलब्ध नहीं; अगला कदम इस run को पूरा होने तक जाँचना है।
 - पहले के failed runs को सफल build नहीं माना जाएगा।
+
+
+### v0.93 — CI और APK archive सत्यापन (31 दिसंबर 2026)
+
+- CI run `52901823415` (run 408) completed success; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID: `18304440436`; ZIP आकार 933,665 bytes; GitHub digest `sha256:f52f82fe5bcfad710c951679a1ddcb2b1ec359c04f946bbf331a5bde7bbbc358`।
+- Artifact ZIP डाउनलोड किया; ZIP integrity test PASS; इसमें `app-debug.apk` मौजूद है, आकार 941,472 bytes; डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ। APK स्वयं ZIP container integrity test भी PASS।
+- CI build और APK archive/file verification सफल हैं। Vivo Y16 पर install, संवाद कैप्शन, लंबा MP4 export, audio और playback परीक्षण अभी बाकी हैं।
+- यह final release नहीं है। MP4 में वास्तविक dialogue TTS, AAC audio track और background music अभी नहीं हैं; procedural 2D animation को generative AI video न समझें।
