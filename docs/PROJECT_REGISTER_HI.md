@@ -593,7 +593,8 @@
 
 - Branch: `v0.88-avatar-feet-framing`, v0.87 से।
 - उपयोगकर्ता के MP4 निरीक्षण में पैरों/जूते अस्पष्ट दिखने के बाद exporter के `drawStyledAvatar()` में leg endpoints अलग किए और दोनों पैरों के लिए अलग vector shoes तथा sole lines जोड़ीं।
-- यह बदलाव MP4 export renderer में है; storyboard preview renderer अभी अलग है।
+- `ScenePreviewView.drawPerson()` में भी दोनों पैरों के नीचे जूते जोड़े; walk/run preview में जूते पैर के swing के साथ चलते हैं।
+- बदलाव MP4 export और live storyboard preview दोनों में है।
 - Documentation: `docs/V0.88_AVATAR_FEET_FRAMING_HI.md`।
 - Workflow में v0.88 branch जोड़ी गई।
 - CI build अभी लंबित; कोई नया APK verified नहीं है।
