@@ -764,3 +764,12 @@
 - Documentation: `docs/V0.94_HINDI_TTS_RETRY_CLEANUP_HI.md`।
 - यह Voice Studio के on-device TTS preview की reliability सुधार है, MP4 audio feature नहीं। MP4 exporter अभी video-only है; AAC, audio/video muxing, background music और lip-sync अभी अधूरे हैं।
 - CI build/APK archive verification pending; Vivo Y16 पर install और Hindi TTS retry test नहीं हुआ।
+
+
+### v0.94 — CI और APK archive सत्यापन (31 दिसंबर 2026)
+
+- CI run `52902308718` completed success; Build debug APK और Upload APK दोनों सफल।
+- Artifact ID: `18303478268`; ZIP आकार 933,692 bytes; GitHub digest `sha256:e839dbcc0abcf6147d3a4de6c9857a08b59b2ff0911dda2bf2f033f9d04b7766`।
+- Artifact ZIP डाउनलोड किया; ZIP integrity test PASS; इसमें `app-debug.apk` मौजूद है, आकार 941,468 bytes। डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
+- यह CI build और archive verification है। Vivo Y16 पर install, Hindi TTS retry/voice-pack availability, MP4 export, audio और playback परीक्षण अभी बाकी हैं।
+- v0.94 MP4 में dialogue audio या background music नहीं जोड़ता। Exporter अभी video-only है; यह final release नहीं है।
