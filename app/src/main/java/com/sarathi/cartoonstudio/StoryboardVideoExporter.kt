@@ -35,7 +35,7 @@ object StoryboardVideoExporter {
     data class Result(val uri: Uri?, val file: File?)
 
     private data class AvatarLook(val name: String, val wardrobe: String, val colorPalette: String)
-    private data class Scene(val title: String, val description: String, val dialogue: String, val hasRabbit: Boolean, val location: String, val characters: List<AvatarLook>, val durationSeconds: Int)
+    private data class Scene(val title: String, val description: String, val dialogues: List<String>, val hasRabbit: Boolean, val location: String, val characters: List<AvatarLook>, val durationSeconds: Int)
 
     fun export(context: Context, scenes: JSONArray, characters: JSONArray = JSONArray(), onProgress: ((Int, Int) -> Unit)? = null, shouldCancel: (() -> Boolean)? = null, callback: (Result?, String?) -> Unit) {
         Thread {
@@ -56,10 +56,15 @@ object StoryboardVideoExporter {
                     val item = scenes.optJSONObject(i) ?: continue
                     val description = item.optString("description")
                     val dialogueArray = item.optJSONArray("dialogues")
-                    val dialogue = if (dialogueArray != null && dialogueArray.length() > 0) {
-                        val first = dialogueArray.optJSONObject(0)
-                        (first?.optString("speaker") ?: "पात्र") + ": " + (first?.optString("text") ?: "")
-                    } else ""
+                    val dialogueLines = mutableListOf<String>()
+                    if (dialogueArray != null) {
+                        for (dialogueIndex in 0 until dialogueArray.length()) {
+                            val entry = dialogueArray.optJSONObject(dialogueIndex) ?: continue
+                            val speaker = entry.optString("speaker", "पात्र").trim().ifBlank { "पात्र" }
+                            val words = entry.optString("text").trim()
+                            if (words.isNotBlank()) dialogueLines.add("$speaker: $words")
+                        }
+                    }
                     val location = when {
                         listOf("जंगल", "वन", "forest", "पेड़").any { description.contains(it, true) } -> "forest"
                         listOf("घर", "कमरा", "house", "room").any { description.contains(it, true) } -> "home"
@@ -88,7 +93,7 @@ object StoryboardVideoExporter {
                         AvatarLook(wantedName, savedCharacter?.optString("wardrobe").orEmpty(),
                             savedCharacter?.optString("colorPalette").orEmpty())
                     }
-                    sceneData.add(Scene(item.optString("title", "सीन ${i + 1}"), description, dialogue,
+                    sceneData.add(Scene(item.optString("title", "सीन ${i + 1}"), description, dialogueLines,
                         listOf("खरगोश", "rabbit", "hare").any { description.contains(it, true) }, location, looks, item.optInt("plannedDurationSeconds", item.optInt("durationSeconds", 4)).coerceIn(1, 600)))
                 }
                 if (sceneData.isEmpty()) throw IllegalArgumentException("वीडियो बनाने के लिए पहले कम-से-कम एक सीन जोड़ें।")
@@ -292,10 +297,13 @@ object StoryboardVideoExporter {
         c.drawText("सीन ${sceneIndex + 1}: ${s.title.take(52)}", 65f, 82f, titlePaint)
         val small = p(Color.WHITE).apply { textSize = 22f; typeface = Typeface.create("sans-serif", Typeface.NORMAL) }
         c.drawText(s.description.take(100), 65f, 125f, small)
-        if (s.dialogue.isNotBlank()) {
-            c.drawRoundRect(RectF(170f, 605f, 1110f, 690f), 22f, 22f, p(Color.argb(220, 255, 255, 255)))
+        if (s.dialogues.isNotEmpty()) {
+            // Show each stored dialogue in sequence instead of silently discarding all but the first.
+            val dialogueIndex = (frame / (24 * 4)) % s.dialogues.size
+            val visibleDialogue = s.dialogues[dialogueIndex]
+            c.drawRoundRect(RectF(120f, 605f, 1160f, 690f), 22f, 22f, p(Color.argb(225, 255, 255, 255)))
             val d = p(Color.rgb(30, 42, 35)).apply { textSize = 25f; typeface = Typeface.DEFAULT_BOLD }
-            c.drawText(s.dialogue.take(68), 205f, 658f, d)
+            c.drawText(visibleDialogue.take(76), 155f, 658f, d)
             c.drawRoundRect(RectF(610f + sin(frame * 0.5f) * 5f, 250f, 660f + sin(frame * 0.5f) * 5f, 270f), 10f, 10f, p(Color.WHITE))
         }
     }
