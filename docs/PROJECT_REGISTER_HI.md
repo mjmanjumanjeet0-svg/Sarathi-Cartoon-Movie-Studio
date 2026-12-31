@@ -773,3 +773,12 @@
 - Artifact ZIP डाउनलोड किया; ZIP integrity test PASS; इसमें `app-debug.apk` मौजूद है, आकार 941,468 bytes। डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
 - यह CI build और archive verification है। Vivo Y16 पर install, Hindi TTS retry/voice-pack availability, MP4 export, audio और playback परीक्षण अभी बाकी हैं।
 - v0.94 MP4 में dialogue audio या background music नहीं जोड़ता। Exporter अभी video-only है; यह final release नहीं है।
+
+
+## v0.95 — MP4 ऑडियो pipeline architecture (31 दिसंबर 2026)
+
+- Branch: `v0.95-audio-mux-architecture`, v0.94 से।
+- `StoryboardVideoExporter.kt` और Gradle configuration की समीक्षा की; exporter में अभी H.264 video track ही है, Voice Studio TTS preview MP4 से अलग है।
+- `docs/V0.95_AUDIO_MUX_ARCHITECTURE_HI.md` में dialogue manifest → Hindi TTS file staging → AAC encode → temporary video MP4 → PTS-ordered final remux → cleanup/verification का प्रस्तावित क्रम दर्ज किया।
+- इस चरण में कोई MP4 audio code लागू नहीं किया गया; यह architecture/documentation gate है। AAC track, TTS-to-file, ambience/music, audio mixing, lip-sync और Vivo Y16 audio test अभी बाकी हैं।
+- अगला सुरक्षित engineering gate: छोटे एक-scene/एक-dialogue clip पर TTS-to-file और AAC encoding अलग से implement/test करना; उसके बाद final mux integration।
