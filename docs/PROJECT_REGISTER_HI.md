@@ -613,3 +613,12 @@
 - स्वीकृति जाँच में MP4 audio stream, Hindi dialogue playback, sync, duration, cancellation cleanup और Vivo Y16 पर वास्तविक playback शामिल हैं।
 - Documentation: `docs/V0.89_AUDIO_PIPELINE_PLAN_HI.md`.
 - यह केवल तकनीकी योजना है; TTS/AAC/audio muxing अभी implement नहीं हुआ। कोई audio feature complete नहीं माना जाएगा।
+
+
+### v0.89 — Hindi TTS readiness सुधार
+
+- Voice Studio में TTS initialization को संभाला; Hindi locale support missing/unsupported होने पर अब default language में चुपचाप fallback नहीं होगा।
+- Hindi TTS तैयार होने तक repeated tap पर स्पष्ट संदेश; engine/voice अनुपलब्ध होने पर कारण बताने वाला संदेश।
+- TTS preview और MP4 audio export को अलग रखा है: इस बदलाव से MP4 में audio track नहीं जुड़ता।
+- Source commit: `1c8bc8646faef07c2f5aefe96d71a45f046a17a7`.
+- CI run इस commit पर अभी प्राप्त/सत्यापित नहीं; फोन पर हिंदी voice परीक्षण बाकी।
