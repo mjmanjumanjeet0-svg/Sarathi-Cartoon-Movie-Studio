@@ -724,3 +724,14 @@
 - ZIP डाउनलोड करके integrity test PASS; ZIP में `app-debug.apk` मौजूद, आकार 941,228 bytes; डाउनलोड किए गए ZIP का SHA256 GitHub digest से match हुआ।
 - यह CI build और archive/APK file verification है। Vivo Y16 पर install, v0.92 version label, सभी-dialogue captions, MP4 duration/playback और performance परीक्षण अभी बाकी हैं।
 - MP4 में वास्तविक dialogue TTS, AAC audio track और background music अभी नहीं हैं। यह final release नहीं है।
+
+
+## v0.93 — संवाद कैप्शन का समय और लंबा पाठ (31 दिसंबर 2026)
+
+- हर सीन की कुल timeline अवधि को सभी संवादों में बाँटा; कैप्शन अब fixed 4-second loop के बजाय क्रम से आगे बढ़ता है और अंतिम संवाद सीन के अंत तक रहता है।
+- कैप्शन को दो पंक्तियों में दिखाने का प्रयास; कुल अधिकतम 124 अक्षर, इससे लंबे संवाद अभी भी कटेंगे।
+- Source commit: `ac5dbfec9aeaa7e14ab1dd0166e1e57b377852d7`.
+- Documentation: `docs/V0.93_DIALOGUE_CAPTION_DURATION_WRAP_HI.md`.
+- App version metadata और home label को `0.93.0` / versionCode 93 किया।
+- यह केवल दृश्य caption timing/layout सुधार है; वास्तविक TTS, AAC audio track, lip-sync या background music अभी नहीं जोड़े गए।
+- CI build/APK verification लंबित; Vivo Y16 पर install/export/playback परीक्षण नहीं हुआ। ऐप final release नहीं है।
