@@ -807,4 +807,4 @@
 - WAV RIFF chunk parsing, mono/stereo और sample-rate/bit-depth सीमा validation, timestamped PCM input, encoder EOS, muxer cleanup तथा failure पर output cleanup शामिल हैं।
 - Helper अभी HindiDialogueAudioStager या StoryboardVideoExporter से wired नहीं है। Real device TTS WAV format, AAC output playback और A/V remux का परीक्षण बाकी है।
 - Source commit: `cd6bbab9f470c5f8a46052ddfd3c3759c06b8754`; minSdk 24 के साथ unsigned WAV chunk-size parsing compatibility fix commit: `ee58ff6b755a43282736c06dcde0c610580e44ad`।
-- इस encoder के बाद के CI runs `52936916561` और `52936931753` queued हैं; परिणाम आने तक compile success का दावा नहीं किया जाएगा।
+- इस encoder के बाद CI runs `52936916561` और `52936931753` अभी `in_progress` हैं; Java/Gradle/Android SDK setup सफल है, `Build debug APK` step चल रहा है। Docs run `52936969825` भी `in_progress` है। अभी compile success या नया APK artifact उपलब्ध होने का दावा नहीं किया जाएगा।
