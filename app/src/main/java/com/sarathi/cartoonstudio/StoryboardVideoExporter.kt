@@ -307,8 +307,17 @@ object StoryboardVideoExporter {
         val kurta = wardrobe.contains("कुर्ता") || wardrobe.contains("kurta", true)
         val dress = wardrobe.contains("फ्रॉक") || wardrobe.contains("dress", true) || wardrobe.contains("frock", true)
         val legSwing = sin(frame * 0.22f) * 14f
-        c.drawLine(x - 18, y - 45, x - 27 + legSwing, y, p(Color.rgb(42, 61, 105), 18f))
-        c.drawLine(x + 18, y - 45, x + 27 - legSwing, y, p(Color.rgb(42, 61, 105), 18f))
+        val leftFootX = x - 27f + legSwing
+        val rightFootX = x + 27f - legSwing
+        c.drawLine(x - 18f, y - 45f, leftFootX, y - 4f, p(Color.rgb(42, 61, 105), 18f))
+        c.drawLine(x + 18f, y - 45f, rightFootX, y - 4f, p(Color.rgb(42, 61, 105), 18f))
+        // Draw distinct shoes after the legs so the feet remain readable in the final MP4.
+        // The soles sit just above the ground band and follow the leg swing.
+        val shoePaint = Color.rgb(38, 43, 52)
+        c.drawRoundRect(RectF(leftFootX - 15f, y - 9f, leftFootX + 10f, y + 7f), 7f, 7f, p(shoePaint))
+        c.drawRoundRect(RectF(rightFootX - 10f, y - 9f, rightFootX + 15f, y + 7f), 7f, 7f, p(shoePaint))
+        c.drawLine(leftFootX - 10f, y + 4f, leftFootX + 5f, y + 4f, p(Color.rgb(205, 205, 195), 2f))
+        c.drawLine(rightFootX - 5f, y + 4f, rightFootX + 10f, y + 4f, p(Color.rgb(205, 205, 195), 2f))
         if (dress) {
             val skirt = Path().apply { moveTo(x - 48f, y - 155f); lineTo(x + 48f, y - 155f); lineTo(x + 76f, y - 42f); lineTo(x - 76f, y - 42f); close() }
             c.drawPath(skirt, p(shirtColor))
