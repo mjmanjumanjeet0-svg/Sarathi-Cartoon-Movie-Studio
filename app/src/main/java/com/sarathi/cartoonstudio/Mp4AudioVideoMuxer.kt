@@ -55,7 +55,7 @@ object Mp4AudioVideoMuxer {
             muxerStarted = true
 
             val videoSource = SampleSource(
-                videoExtractor, videoOutputTrack, ByteBuffer.allocate(1 shl 20),
+                videoExtractor, videoOutputTrack, ByteBuffer.allocate(4 * 1024 * 1024),
                 MediaCodec.BufferInfo(), videoExtractor.sampleTime >= 0L
             )
             val audioSource = SampleSource(
