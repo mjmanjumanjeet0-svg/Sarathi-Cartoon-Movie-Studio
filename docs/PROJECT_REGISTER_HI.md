@@ -808,3 +808,10 @@
 - Helper अभी HindiDialogueAudioStager या StoryboardVideoExporter से wired नहीं है। Real device TTS WAV format, AAC output playback और A/V remux का परीक्षण बाकी है।
 - Source commit: `cd6bbab9f470c5f8a46052ddfd3c3759c06b8754`; minSdk 24 के साथ unsigned WAV chunk-size parsing compatibility fix commit: `ee58ff6b755a43282736c06dcde0c610580e44ad`।
 - इस encoder के बाद CI runs `52936916561` और `52936931753` अभी `in_progress` हैं; Java/Gradle/Android SDK setup सफल है, `Build debug APK` step चल रहा है। Docs run `52936969825` भी `in_progress` है। अभी compile success या नया APK artifact उपलब्ध होने का दावा नहीं किया जाएगा।
+
+### v0.95 — AAC encoder CI/APK verification (31 दिसंबर 2026)
+
+- AAC helper source CI run `52936916561` सफल; Build debug APK और Upload APK सफल। Artifact `18318461641`, ZIP size 941,899 bytes, digest `sha256:6de47f39bd83891acdc1f64c04df48aec3647a5ae0d3aade2acce0bc752c351e`। Downloaded ZIP SHA256 match और ZIP integrity PASS; `app-debug.apk` 949,592 bytes, APK ZIP integrity PASS।
+- minSdk 24 compatibility fix CI run `52936931753` सफल; artifact `18317679489`, ZIP size 941,637 bytes, digest `sha256:2f912041646ce0014d098dfa18dcdf4b6a036baff88cc41bae1c5655b82b376e`। Downloaded ZIP SHA256 match; ZIP integrity PASS; contained APK 949,348 bytes, APK ZIP integrity PASS; APK SHA256 `4e33b29f1bc5b260bcc34519b1494355f77ccdeff9357558590ed69043b9e941`।
+- Register/docs CI run `52936969825` भी सफल; artifact `18316594423` उपलब्ध।
+- यह CI compile और archive integrity है; AAC का वास्तविक device encode/playback test, Hindi TTS WAV validation, exporter integration और MP4 audio/video remux अभी बाकी हैं। Vivo Y16 phone test नहीं हुआ।
