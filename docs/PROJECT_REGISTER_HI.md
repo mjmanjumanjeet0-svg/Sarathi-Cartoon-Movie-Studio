@@ -629,3 +629,11 @@
 - Source commit `fceb1ab6a09c990e59d5e6db44c925d37f43fc90` पर run `52897247019` completed success; Build debug APK और Upload APK steps दोनों सफल।
 - Artifact ID `18302540301`; ZIP 932,995 bytes; digest `sha256:a9e13a330dd70d7e9eb12e4d4f94e4bc1f1c1465c826bd6c4a5c3c79ed870ac0`।
 - यह CI build/artifact upload verification है। APK archive की अलग integrity जाँच, Vivo Y16 installation और वास्तविक MP4 playback अभी बाकी हैं।
+
+
+### v0.89 — MP4 ऑडियो स्थिति स्पष्ट करना
+
+- MP4 export confirmation स्क्रीन पर स्पष्ट चेतावनी जोड़ी: वर्तमान MP4 में dialogue audio और background music शामिल नहीं हैं; output silent होगा।
+- Voice Studio में अलग से TTS dialogue सुनना MP4 audio export के समान नहीं है।
+- Source commit: `8b031a105849553a16a249db712b302dbe55637c`.
+- CI run और फोन पर UI परीक्षण अभी बाकी।
