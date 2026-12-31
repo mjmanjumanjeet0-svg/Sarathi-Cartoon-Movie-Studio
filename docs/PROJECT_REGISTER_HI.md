@@ -815,3 +815,11 @@
 - minSdk 24 compatibility fix CI run `52936931753` सफल; artifact `18317679489`, ZIP size 941,637 bytes, digest `sha256:2f912041646ce0014d098dfa18dcdf4b6a036baff88cc41bae1c5655b82b376e`। Downloaded ZIP SHA256 match; ZIP integrity PASS; contained APK 949,348 bytes, APK ZIP integrity PASS; APK SHA256 `4e33b29f1bc5b260bcc34519b1494355f77ccdeff9357558590ed69043b9e941`।
 - Register/docs CI run `52936969825` भी सफल; artifact `18316594423` उपलब्ध।
 - यह CI compile और archive integrity है; AAC का वास्तविक device encode/playback test, Hindi TTS WAV validation, exporter integration और MP4 audio/video remux अभी बाकी हैं। Vivo Y16 phone test नहीं हुआ।
+
+### v0.95 — अलग वीडियो और AAC ऑडियो को MP4 में remux करने वाला helper (31 दिसंबर 2026)
+
+- नया source `Mp4AudioVideoMuxer.kt`: video-only MP4 और AAC audio-only M4A से video/audio tracks चुनकर presentation timestamp के क्रम में final MP4 में sample लिखने का isolated helper जोड़ा।
+- Missing track, input/output file failure और exception पर cleanup शामिल; video sample buffer 4 MiB रखा गया।
+- यह helper अभी StoryboardVideoExporter या HindiDialogueAudioStager/PcmWavToAacEncoder के साथ wired नहीं है। Timestamps, track compatibility, sample-size limits, duration mismatch, cancellation, real device playback और audio-video sync की जाँच बाकी है।
+- Source commit `73cce41d15c9efcd02161adb5aa353967a8447cb`; video sample buffer adjustment `a0e8bc956752df57d43eab08b7cb42d042bfdb87`।
+- इस remux helper के बाद CI run और APK artifact status अभी verify होना बाकी है।
