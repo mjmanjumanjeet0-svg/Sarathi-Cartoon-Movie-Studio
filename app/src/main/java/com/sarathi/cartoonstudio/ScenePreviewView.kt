@@ -323,8 +323,14 @@ class ScenePreviewView(
             c.drawLine(x + 9f, floor - 24f, x + 35f, floor - 5f, paint)
         } else {
             val legSwing = if (action == "run" || action == "walk") phase * 17f else 0f
-            c.drawLine(x - 9f, bodyTop + 66f, x - 15f - legSwing, floor, paint)
-            c.drawLine(x + 9f, bodyTop + 66f, x + 15f + legSwing, floor, paint)
+            val leftFoot = x - 15f - legSwing
+            val rightFoot = x + 15f + legSwing
+            c.drawLine(x - 9f, bodyTop + 66f, leftFoot, floor - 5f, paint)
+            c.drawLine(x + 9f, bodyTop + 66f, rightFoot, floor - 5f, paint)
+            // Keep the feet visible in the live preview as well as in MP4 export.
+            paint.color = Color.rgb(38, 43, 52)
+            c.drawRoundRect(leftFoot - 10f, floor - 9f, leftFoot + 8f, floor + 2f, 5f, 5f, paint)
+            c.drawRoundRect(rightFoot - 8f, floor - 9f, rightFoot + 10f, floor + 2f, 5f, 5f, paint)
         }
         // Small backpack cue, drawn behind the torso when requested in the saved look.
         val bagText = lookDetails.lowercase()
