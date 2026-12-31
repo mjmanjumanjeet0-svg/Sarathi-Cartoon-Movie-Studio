@@ -767,12 +767,19 @@ class MainActivity : Activity() {
             Toast.makeText(this, "हिंदी आवाज़ तैयार हो रही है। थोड़ी देर बाद फिर दबाएँ।", Toast.LENGTH_SHORT).show()
             return
         }
+        // Dispose of a previous failed/unusable engine before retrying initialization.
+        voiceEngine?.stop()
+        voiceEngine?.shutdown()
+        voiceEngine = null
+        voiceHindiReady = false
         voiceInitializing = true
         voiceEngine = TextToSpeech(this) { status ->
             voiceInitializing = false
             if (status != TextToSpeech.SUCCESS) {
                 voiceHindiReady = false
-                Toast.makeText(this, "फोन का Text-to-Speech इंजन उपलब्ध नहीं है।", Toast.LENGTH_LONG).show()
+                voiceEngine?.shutdown()
+                voiceEngine = null
+                Toast.makeText(this, "फोन का Text-to-Speech इंजन उपलब्ध नहीं है। TTS सेटिंग जाँचकर फिर कोशिश करें।", Toast.LENGTH_LONG).show()
                 return@TextToSpeech
             }
             val result = voiceEngine?.setLanguage(Locale("hi", "IN"))
@@ -782,7 +789,9 @@ class MainActivity : Activity() {
             if (voiceHindiReady) {
                 voiceEngine?.speak(words, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
             } else {
-                Toast.makeText(this, "फोन में हिंदी आवाज़ उपलब्ध नहीं है। TTS सेटिंग में हिंदी voice install करें।", Toast.LENGTH_LONG).show()
+                voiceEngine?.shutdown()
+                voiceEngine = null
+                Toast.makeText(this, "फोन में हिंदी आवाज़ उपलब्ध नहीं है। TTS सेटिंग में हिंदी voice install करें, फिर दोबारा कोशिश करें।", Toast.LENGTH_LONG).show()
             }
         }
     }
