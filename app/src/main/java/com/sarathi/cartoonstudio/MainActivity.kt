@@ -1140,7 +1140,7 @@ class MainActivity : Activity() {
             var totalDurationSeconds = 0
             for (sceneIndex in 0 until snapshot.length()) {
                 val scene = snapshot.optJSONObject(sceneIndex) ?: continue
-                totalDurationSeconds += scene.optInt("durationSeconds", 4).coerceIn(1, 30)
+                totalDurationSeconds += scene.optInt("plannedDurationSeconds", scene.optInt("durationSeconds", 4)).coerceIn(1, 600)
             }
             if (snapshot.length() == 0 || totalDurationSeconds == 0) {
                 Toast.makeText(this, "पहले कम-से-कम एक सीन जोड़ें।", Toast.LENGTH_LONG).show()
