@@ -595,9 +595,11 @@
 - उपयोगकर्ता के MP4 निरीक्षण में पैरों/जूते अस्पष्ट दिखने के बाद exporter के `drawStyledAvatar()` में leg endpoints अलग किए और दोनों पैरों के लिए अलग vector shoes तथा sole lines जोड़ीं।
 - `ScenePreviewView.drawPerson()` में भी दोनों पैरों के नीचे जूते जोड़े; walk/run preview में जूते पैर के swing के साथ चलते हैं।
 - बदलाव MP4 export और live storyboard preview दोनों में है।
+- Live preview में पात्र को ground contact point के आसपास 1.32× scale किया, ताकि छोटा दिखने वाला शरीर अधिक स्पष्ट हो; पैर/जूते जमीन के contact point के साथ बने रहें।
 - Documentation: `docs/V0.88_AVATAR_FEET_FRAMING_HI.md`।
 - Workflow में v0.88 branch जोड़ी गई।
-- CI build अभी लंबित; कोई नया APK verified नहीं है।
+- तीन source commits (`c81a3ba`, `2668891`, `fbbfd44`) पर CI build और APK artifact upload सफल; artifact ZIP IDs `18301114652`, `18301828253`, `18302135808`। ये अलग-अलग intermediate commits के artifacts हैं; latest preview scale change commit `fceb1ab6a09c990e59d5e6db44c925d37f43fc90` पर नया CI run `52897090481` अभी चल रहा है।
+- Latest preview scale change का APK अभी verified नहीं है।
 - Vivo Y16 पर install, export, playback, framing और performance परीक्षण बाकी हैं।
 - Audio/TTS/music अभी इस बदलाव में शामिल नहीं; पिछले user MP4 में audio stream नहीं थी। इसे ठीक हुआ नहीं माना जाएगा।
 - ऐप अभी final release नहीं है और अभी भी procedural 2D renderer है, वास्तविक generative AI/Google Flow जैसा video generator नहीं।
